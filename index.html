@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,9 +26,9 @@
       margin-bottom: 4px;
     }
     .container {
-      max-width: 720px;
+      max-width: 780px;
       margin: 0 auto;
-      padding-bottom: 24px;
+      padding-bottom: 32px;
     }
     .card {
       background: #fff;
@@ -42,16 +42,17 @@
       display: block;
       font-weight: 700;
       font-size: 13px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
-    input, textarea {
+    input, textarea, select {
       width: 100%;
       padding: 11px;
-      margin: 6px 0 8px;
+      margin: 6px 0 6px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       font-size: 15px;
       font-family: inherit;
+      background: #fff;
     }
     textarea { min-height: 76px; resize: vertical; }
     button {
@@ -70,8 +71,18 @@
     .yellow { background: #facc15; color: #0f172a; }
     .gray { background: #e2e8f0; color: #0f172a; }
     .blue { background: #2563eb; color: #fff; }
+    .dark { background: #1e293b; color: #fff; }
 
-    /* === ASSINATURA E BARRA DE META === */
+    /* === STATUS, META E ASSINATURA === */
+    .status-nuvem {
+      font-size: 12px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      color: #334155;
+    }
     .barra-fundo {
       background: #e2e8f0;
       height: 14px;
@@ -95,6 +106,14 @@
       display: block;
       margin-top: 6px;
     }
+    .preview-foto {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 10px;
+      margin-top: 8px;
+      display: none;
+      border: 1px solid #cbd5e1;
+    }
     .checkbox-linha {
       display: flex;
       align-items: center;
@@ -103,10 +122,7 @@
       font-weight: 700;
       font-size: 14px;
     }
-    .checkbox-linha input {
-      width: auto;
-      margin: 0;
-    }
+    .checkbox-linha input { width: auto; margin: 0; }
     .ok {
       background: #dcfce7;
       color: #14532d;
@@ -116,12 +132,45 @@
       margin-top: 10px;
       font-weight: 700;
     }
+
+    /* === LISTA DE ASSINATURAS E MURAL DE VÍDEOS === */
     .assinatura-item {
-      padding: 8px 0;
+      padding: 10px 0;
       border-bottom: 1px solid #e2e8f0;
       font-size: 14px;
     }
     .assinatura-item:last-child { border-bottom: 0; }
+    .assinatura-thumb {
+      height: 42px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      background: #fefce8;
+      margin-top: 6px;
+      display: inline-block;
+    }
+    .foto-anexo-thumb {
+      max-width: 180px;
+      max-height: 120px;
+      border-radius: 8px;
+      margin-top: 6px;
+      margin-left: 8px;
+      vertical-align: top;
+      border: 1px solid #cbd5e1;
+    }
+    .video-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 10px;
+      background: #f8fafc;
+    }
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 8px;
+      background: #000;
+    }
     .relatorio-box {
       display: none;
       background: #f8fafc;
@@ -133,19 +182,68 @@
       font-size: 13px;
       line-height: 1.45;
     }
+
+    /* === ÁREA DE IMPRESSÃO / PDF OFICIAL === */
+    #areaImpressao { display: none; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #areaImpressao, #areaImpressao * { visibility: visible; }
+      #areaImpressao {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 16px;
+        background: #fff;
+        color: #000;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .print-tabela {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 14px;
+        font-size: 12px;
+      }
+      .print-tabela th, .print-tabela td {
+        border: 1px solid #334155;
+        padding: 6px 8px;
+        text-align: left;
+        vertical-align: middle;
+      }
+      .print-assinatura-img {
+        height: 36px;
+        max-width: 110px;
+      }
+      .print-fotos-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .print-fotos-grid img {
+        max-width: 220px;
+        max-height: 160px;
+        border: 1px solid #475569;
+      }
+    }
   </style>
 </head>
 <body>
   <header>
     <b>A&amp;C • Uma Voz</b>
-    <span>Abaixo-Assinado Oficial</span>
+    <span>Abaixo-Assinado Oficial da Comunidade</span>
   </header>
 
   <div class="container">
-    <!-- LINK OFICIAL -->
+    <!-- LINK OFICIAL E STATUS DO SUPABASE -->
     <div class="card">
+      <div id="statusBanco" class="status-nuvem">
+        Modo local ativo (salva neste aparelho). Preencha SUPABASE_ANON_KEY no código para centralizar as assinaturas do grupo.
+      </div>
       <label for="linkOficial">🔗 LINK OFICIAL - Cole aqui o link gerado do GitHub:</label>
-      <input id="linkOficial" type="url" placeholder="Cole seu link do GitHub aqui">
+      <input id="linkOficial" type="url" placeholder="Ex: https://newcinechat-bot.github.io/Uma-Voz/">
       <button type="button" class="blue" onclick="copiarLink()">📋 COPIAR MEU LINK OFICIAL</button>
       <div id="ok" class="ok">Pronto!</div>
     </div>
@@ -155,17 +253,18 @@
       <h2 id="titulo">CHEGA DE LIXO E ENTULHO NA ENTRADA DE NOSSAS CASAS!</h2>
       <p id="desc">Pedimos limpeza, fiscalização e proibição de descarte irregular.</p>
       <p>
-        <b>Para:</b> <span id="destinoTxt">Administrador Regional Wagner Teixeira Lima de Souza</span><br>
-        <b>Cidade:</b> <span id="cidadeTxt">Sobradinho - DF</span> |
+        <b>Para:</b> <span id="destinoTxt">Administração Regional do Paranoá</span><br>
+        <b>Cidade:</b> <span id="cidadeTxt">Paranoá - DF</span> |
         <b>Meta:</b> <span id="metaTxt">40</span> |
         <b>Já temos:</b> <span id="total">0</span>
       </p>
       <div class="barra-fundo">
         <div id="barra" class="barra-progresso"></div>
       </div>
+      <button type="button" class="dark" onclick="imprimirPDF()">🖨️ BAIXAR / IMPRIMIR PDF OFICIAL</button>
     </div>
 
-    <!-- FORMULÁRIO DE ASSINATURA -->
+    <!-- FORMULÁRIO DE ASSINATURA + FOTO -->
     <div class="card">
       <h3>✍️ Assinar Agora</h3>
 
@@ -173,7 +272,7 @@
       <input id="nome" type="text" placeholder="Seu nome completo">
 
       <label for="bairro">Cidade / Bairro *</label>
-      <input id="bairro" type="text" placeholder="Ex: Sobradinho dos Melos">
+      <input id="bairro" type="text" placeholder="Ex: Paranoá / Quadra 4">
 
       <label for="doc">Documento - só últimos 4 dígitos</label>
       <input id="doc" type="text" maxlength="4" placeholder="Ex: 6320">
@@ -182,7 +281,11 @@
       <input id="zap" type="tel" placeholder="Ex: 619993479723">
 
       <label for="coment">Comentário</label>
-      <textarea id="coment" placeholder="Deixe seu comentário (opcional)"></textarea>
+      <textarea id="coment" placeholder="Relate o problema na rua, entulho, iluminação, etc."></textarea>
+
+      <label for="fotoInput">📷 Anexar Foto do Local (opcional — vai junto no PDF)</label>
+      <input id="fotoInput" type="file" accept="image/*" onchange="processarFoto(event)">
+      <img id="previewFoto" class="preview-foto" alt="Prévia da foto anexada">
 
       <label for="canvas">✍️ Assine com o dedo ou mouse aqui *</label>
       <canvas id="canvas" width="600" height="130"></canvas>
@@ -195,24 +298,41 @@
 
       <button type="button" class="green" onclick="assinar()">✍️ ASSINAR AGORA</button>
 
-      <h4>Assinaturas:</h4>
+      <h4>Assinaturas registradas:</h4>
       <div id="lista">Nenhuma ainda.</div>
 
       <button type="button" class="green" onclick="mandarZap()">💬 MANDAR NO WHATSAPP</button>
     </div>
 
+    <!-- MURAL DE VÍDEOS DA MANIFESTAÇÃO -->
+    <div class="card">
+      <h3>🎥 Vídeos da Manifestação</h3>
+      <p style="font-size:13px;color:#475569;margin-top:0">
+        Cole links do YouTube, Google Drive ou vídeo direto (.mp4) para reunir os registros em vídeo da comunidade.
+      </p>
+
+      <label for="vTitulo">Título ou relato curto do vídeo *</label>
+      <input id="vTitulo" type="text" placeholder="Ex: Entulho acumulado na entrada da quadra">
+
+      <label for="vLink">Link do vídeo (YouTube, Google Drive ou .mp4) *</label>
+      <input id="vLink" type="url" placeholder="https://...">
+
+      <button type="button" class="blue" onclick="adicionarVideo()">➕ PUBLICAR VÍDEO NO MURAL</button>
+      <div id="listaVideos">Nenhum vídeo publicado ainda.</div>
+    </div>
+
     <!-- CONFIGURAÇÃO E RELATÓRIO -->
     <div class="card">
-      <h3>⚙️ Criar Abaixo-Assinado Oficial</h3>
+      <h3>⚙️ Criar / Editar Abaixo-Assinado Oficial</h3>
 
       <label for="cTitulo">Título *</label>
       <input id="cTitulo" type="text" value="CHEGA DE LIXO E ENTULHO NA ENTRADA DE NOSSAS CASAS!">
 
       <label for="cDestino">Destino *</label>
-      <input id="cDestino" type="text" value="Administrador Regional Wagner Teixeira Lima de Souza">
+      <input id="cDestino" type="text" value="Administração Regional do Paranoá">
 
       <label for="cCidade">Cidade *</label>
-      <input id="cCidade" type="text" value="Sobradinho - DF">
+      <input id="cCidade" type="text" value="Paranoá - DF">
 
       <label for="cRep">Representante</label>
       <input id="cRep" type="text" placeholder="Seu nome">
@@ -221,65 +341,100 @@
       <input id="cMeta" type="number" min="1" value="40">
 
       <label for="cTexto">Texto *</label>
-      <textarea id="cTexto">Saúde e acesso livre é um direito de todos!!!</textarea>
+      <textarea id="cTexto">Saúde, limpeza e acesso livre são direitos de todos os moradores.</textarea>
 
-      <button type="button" class="yellow" onclick="criar()">+ CRIAR ABAIXO-ASSINADO OFICIAL</button>
-      <button type="button" class="blue" onclick="gerarRelatorio()">📄 GERAR RELATÓRIO</button>
+      <button type="button" class="yellow" onclick="criar()">+ ATUALIZAR ABAIXO-ASSINADO OFICIAL</button>
+      <button type="button" class="blue" onclick="gerarRelatorio()">📄 GERAR RESUMO EM TEXTO</button>
 
       <div id="relatorio" class="relatorio-box"></div>
 
-      <button type="button" class="gray" onclick="limparTudo()">🗑️ LIMPAR TUDO</button>
+      <button type="button" class="gray" onclick="limparTudo()">🗑️ LIMPAR DADOS LOCAIS</button>
     </div>
   </div>
 
+  <!-- DOCUMENTO PRONTO PARA PDF / IMPRESSÃO -->
+  <div id="areaImpressao"></div>
+
   <script>
-    /* === ESTADO E ARMAZENAMENTO LOCAL === */
+    /* === 1. CONFIGURAÇÃO DO SUPABASE === */
+    var SUPABASE_URL = "https://xvobzsemuaypwpiuooef.supabase.co";
+    var SUPABASE_ANON_KEY = "sb_publishable_qjEPKfOh3sLm5UpJ9pE_Sw_dkobezde";
+
+    var usandoSupabase = Boolean(
+      SUPABASE_URL &&
+      SUPABASE_ANON_KEY &&
+      SUPABASE_ANON_KEY !== "sb_publishable_qjEPKfOh3sLm5UpJ9pE_Sw_dkobezde"
+    );
+
+    var statusEl = document.getElementById('statusBanco');
+    if (usandoSupabase) {
+      statusEl.innerText = 'Conectado ao Supabase: assinaturas e vídeos compartilhados com o grupo.';
+    }
+
+    function sbHeaders() {
+      return {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=representation'
+      };
+    }
+
+    function sbBuscarTabela(tabela, ordem) {
+      var url = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/' + tabela + '?select=*&order=' + ordem;
+      return fetch(url, { headers: sbHeaders() }).then(function (res) {
+        if (!res.ok) throw new Error('Erro ao buscar ' + tabela);
+        return res.json();
+      });
+    }
+
+    function sbInserir(tabela, payload) {
+      var url = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/' + tabela;
+      return fetch(url, {
+        method: 'POST',
+        headers: sbHeaders(),
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        if (!res.ok) throw new Error('Erro ao salvar em ' + tabela);
+        return res.json();
+      });
+    }
+
+    /* === 2. ESTADO LOCAL === */
     var dados = [];
-    try {
-      dados = JSON.parse(localStorage.getItem('vozdoPovo') || '[]');
-      if (!Array.isArray(dados)) dados = [];
-    } catch (e) {
-      dados = [];
-    }
-
+    var videos = [];
+    var fotoAtualDataUrl = '';
     var config = null;
-    try {
-      config = JSON.parse(localStorage.getItem('vozConfig') || 'null');
-    } catch (e) {
-      config = null;
-    }
 
-    var linkSalvo = localStorage.getItem('vozLink') || '';
+    try {
+      dados = JSON.parse(localStorage.getItem('umaVozAssinaturas') || '[]');
+      if (!Array.isArray(dados)) dados = [];
+    } catch (e) { dados = []; }
+
+    try {
+      videos = JSON.parse(localStorage.getItem('umaVozVideos') || '[]');
+      if (!Array.isArray(videos)) videos = [];
+    } catch (e) { videos = []; }
+
+    try {
+      config = JSON.parse(localStorage.getItem('umaVozConfig') || 'null');
+    } catch (e) { config = null; }
+
+    var linkSalvo = localStorage.getItem('umaVozLink') || '';
     if (linkSalvo) {
       document.getElementById('linkOficial').value = linkSalvo;
     }
 
     if (config) {
-      if (config.t) {
-        document.getElementById('titulo').innerText = config.t;
-        document.getElementById('cTitulo').value = config.t;
-      }
-      if (config.d) {
-        document.getElementById('destinoTxt').innerText = config.d;
-        document.getElementById('cDestino').value = config.d;
-      }
-      if (config.c) {
-        document.getElementById('cidadeTxt').innerText = config.c;
-        document.getElementById('cCidade').value = config.c;
-      }
-      if (config.r) {
-        document.getElementById('cRep').value = config.r;
-      }
-      if (config.m) {
-        document.getElementById('metaTxt').innerText = config.m;
-        document.getElementById('cMeta').value = config.m;
-      }
-      if (config.x) {
-        document.getElementById('desc').innerText = config.x;
-        document.getElementById('cTexto').value = config.x;
-      }
+      if (config.t) { document.getElementById('titulo').innerText = config.t; document.getElementById('cTitulo').value = config.t; }
+      if (config.d) { document.getElementById('destinoTxt').innerText = config.d; document.getElementById('cDestino').value = config.d; }
+      if (config.c) { document.getElementById('cidadeTxt').innerText = config.c; document.getElementById('cCidade').value = config.c; }
+      if (config.r) { document.getElementById('cRep').value = config.r; }
+      if (config.m) { document.getElementById('metaTxt').innerText = config.m; document.getElementById('cMeta').value = config.m; }
+      if (config.x) { document.getElementById('desc').innerText = config.x; document.getElementById('cTexto').value = config.x; }
     }
 
+    /* === 3. UTILITÁRIOS === */
     function escapeHtml(texto) {
       return String(texto || '')
         .replace(/&/g, '&amp;')
@@ -295,7 +450,12 @@
       ok.innerText = mensagem;
     }
 
-    /* === ASSINATURA NO CANVAS === */
+    function salvarLocal() {
+      localStorage.setItem('umaVozAssinaturas', JSON.stringify(dados));
+      localStorage.setItem('umaVozVideos', JSON.stringify(videos));
+    }
+
+    /* === 4. CANVAS DE ASSINATURA === */
     var cv = document.getElementById('canvas');
     var ctx = cv.getContext('2d');
     var desenhando = false;
@@ -317,16 +477,11 @@
     function pegaPos(e) {
       var r = cv.getBoundingClientRect();
       var ponto = e;
-      if (e.touches && e.touches.length > 0) {
-        ponto = e.touches[0];
-      } else if (e.changedTouches && e.changedTouches.length > 0) {
-        ponto = e.changedTouches[0];
-      }
-      var escalaX = cv.width / (r.width || 1);
-      var escalaY = cv.height / (r.height || 1);
+      if (e.touches && e.touches.length > 0) ponto = e.touches[0];
+      else if (e.changedTouches && e.changedTouches.length > 0) ponto = e.changedTouches[0];
       return {
-        x: (ponto.clientX - r.left) * escalaX,
-        y: (ponto.clientY - r.top) * escalaY
+        x: (ponto.clientX - r.left) * (cv.width / (r.width || 1)),
+        y: (ponto.clientY - r.top) * (cv.height / (r.height || 1))
       };
     }
 
@@ -351,9 +506,7 @@
       ctx.stroke();
     }
 
-    function parar() {
-      desenhando = false;
-    }
+    function parar() { desenhando = false; }
 
     cv.addEventListener('touchstart', comecar, { passive: false });
     cv.addEventListener('touchmove', mover, { passive: false });
@@ -368,35 +521,69 @@
       temAssinatura = false;
     }
 
-    /* === AÇÕES PRINCIPAIS === */
-    function copiarLink() {
-      var l = document.getElementById('linkOficial').value.trim() || location.href;
-      localStorage.setItem('vozLink', l);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(l)
-          .then(function () { mostrarAviso('Link copiado: ' + l); })
-          .catch(function () { prompt('Copie o link abaixo:', l); });
-      } else {
-        prompt('Copie o link abaixo:', l);
-      }
+    /* === 5. COMPRESSÃO LEVE DE FOTO === */
+    function processarFoto(event) {
+      var arquivo = event.target.files && event.target.files[0];
+      var prev = document.getElementById('previewFoto');
+      fotoAtualDataUrl = '';
+      prev.style.display = 'none';
+      if (!arquivo) return;
+
+      var leitor = new FileReader();
+      leitor.onload = function (e) {
+        var img = new Image();
+        img.onload = function () {
+          var maxLado = 640;
+          var w = img.width;
+          var h = img.height;
+          if (w > maxLado || h > maxLado) {
+            if (w > h) { h = Math.round((h * maxLado) / w); w = maxLado; }
+            else { w = Math.round((w * maxLado) / h); h = maxLado; }
+          }
+          var tela = document.createElement('canvas');
+          tela.width = w;
+          tela.height = h;
+          tela.getContext('2d').drawImage(img, 0, 0, w, h);
+          fotoAtualDataUrl = tela.toDataURL('image/jpeg', 0.6);
+          prev.src = fotoAtualDataUrl;
+          prev.style.display = 'block';
+        };
+        img.src = e.target.result;
+      };
+      leitor.readAsDataURL(arquivo);
     }
 
-    function salvar() {
-      localStorage.setItem('vozdoPovo', JSON.stringify(dados));
-      render();
-    }
+    /* === 6. ASSINATURA E SINCRONIZAÇÃO === */
+    function sincronizarNuvem() {
+      if (!usandoSupabase) return;
+      sbBuscarTabela('assinaturas', 'criado_em.asc')
+        .then(function (linhas) {
+          dados = linhas.map(function (r) {
+            return {
+              nome: r.nome,
+              bairro: r.bairro,
+              doc: r.doc,
+              zap: r.zap,
+              coment: r.coment,
+              assinaturaImg: r.assinatura_img,
+              fotoImg: r.foto_img,
+              data: r.data
+            };
+          });
+          salvarLocal();
+          render();
+        })
+        .catch(function () {});
 
-    function render() {
-      document.getElementById('total').innerText = dados.length;
-      var m = parseInt(document.getElementById('metaTxt').innerText, 10) || 40;
-      var pct = Math.min(100, (dados.length / m) * 100);
-      document.getElementById('barra').style.width = pct + '%';
-
-      var h = '';
-      for (var i = 0; i < dados.length; i++) {
-        h += '<div class="assinatura-item"><b>' + (i + 1) + '. ' + escapeHtml(dados[i].nome) + '</b> - ' + escapeHtml(dados[i].bairro) + '</div>';
-      }
-      document.getElementById('lista').innerHTML = h || 'Nenhuma ainda.';
+      sbBuscarTabela('videos', 'criado_em.desc')
+        .then(function (linhas) {
+          videos = linhas.map(function (v) {
+            return { titulo: v.titulo, link: v.link };
+          });
+          salvarLocal();
+          renderVideos();
+        })
+        .catch(function () {});
     }
 
     function assinar() {
@@ -406,44 +593,155 @@
       var zap = document.getElementById('zap').value.trim();
       var coment = document.getElementById('coment').value.trim();
 
-      if (!n) {
-        alert('Escreva seu Nome Completo');
-        return;
-      }
-      if (!b) {
-        alert('Escreva sua Cidade / Bairro');
-        return;
-      }
-      if (!temAssinatura) {
-        alert('Assine na caixinha amarela antes de enviar!');
-        return;
-      }
-      if (!document.getElementById('concordo').checked) {
-        alert('Marque a caixa de concordância para assinar.');
-        return;
-      }
+      if (!n) { alert('Escreva seu Nome Completo'); return; }
+      if (!b) { alert('Escreva sua Cidade / Bairro'); return; }
+      if (!temAssinatura) { alert('Assine na caixinha amarela antes de enviar!'); return; }
+      if (!document.getElementById('concordo').checked) { alert('Marque a caixa de concordância.'); return; }
 
-      dados.push({
+      var itemLocal = {
         nome: n,
         bairro: b,
         doc: doc,
         zap: zap,
         coment: coment,
-        data: new Date().toLocaleString('pt-PT')
-      });
+        assinaturaImg: cv.toDataURL('image/png'),
+        fotoImg: fotoAtualDataUrl,
+        data: new Date().toLocaleString('pt-BR')
+      };
 
-      salvar();
-      mostrarAviso('Obrigado, ' + n + '! Sua assinatura foi registrada.');
+      var payloadSupabase = {
+        nome: itemLocal.nome,
+        bairro: itemLocal.bairro,
+        doc: itemLocal.doc,
+        zap: itemLocal.zap,
+        coment: itemLocal.coment,
+        assinatura_img: itemLocal.assinaturaImg,
+        foto_img: itemLocal.fotoImg,
+        data: itemLocal.data,
+        criado_em: Date.now()
+      };
+
+      if (usandoSupabase) {
+        sbInserir('assinaturas', payloadSupabase)
+          .then(function () {
+            sincronizarNuvem();
+            mostrarAviso('Obrigado, ' + n + '! Assinatura enviada ao Supabase.');
+          })
+          .catch(function () {
+            dados.push(itemLocal);
+            salvarLocal();
+            render();
+            mostrarAviso('Salvo neste aparelho (confira a chave anon e as políticas SQL no Supabase).');
+          });
+      } else {
+        dados.push(itemLocal);
+        salvarLocal();
+        render();
+        mostrarAviso('Obrigado, ' + n + '! Assinatura registrada neste aparelho.');
+      }
 
       document.getElementById('nome').value = '';
       document.getElementById('bairro').value = '';
       document.getElementById('doc').value = '';
       document.getElementById('zap').value = '';
       document.getElementById('coment').value = '';
+      document.getElementById('fotoInput').value = '';
+      document.getElementById('previewFoto').style.display = 'none';
+      fotoAtualDataUrl = '';
       limparAssinatura();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function render() {
+      document.getElementById('total').innerText = dados.length;
+      var m = parseInt(document.getElementById('metaTxt').innerText, 10) || 40;
+      document.getElementById('barra').style.width = Math.min(100, (dados.length / m) * 100) + '%';
+
+      var h = '';
+      for (var i = 0; i < dados.length; i++) {
+        var item = dados[i];
+        h += '<div class="assinatura-item">';
+        h += '<b>' + (i + 1) + '. ' + escapeHtml(item.nome) + '</b> - ' + escapeHtml(item.bairro);
+        if (item.coment) h += '<div style="font-size:13px;color:#334155;margin-top:4px;">“' + escapeHtml(item.coment) + '”</div>';
+        if (item.assinaturaImg) h += '<img class="assinatura-thumb" src="' + item.assinaturaImg + '" alt="Assinatura">';
+        if (item.fotoImg) h += '<img class="foto-anexo-thumb" src="' + item.fotoImg + '" alt="Foto anexada">';
+        h += '</div>';
+      }
+      document.getElementById('lista').innerHTML = h || 'Nenhuma ainda.';
+    }
+
+    /* === 7. MURAL DE VÍDEOS === */
+    function converterLinkVideo(url) {
+      try {
+        var u = new URL(url);
+        if (u.hostname.includes('youtu.be')) {
+          return { tipo: 'iframe', src: 'https://www.youtube.com/embed/' + u.pathname.replace('/', '') };
+        }
+        if (u.hostname.includes('youtube.com')) {
+          var v = u.searchParams.get('v');
+          if (v) return { tipo: 'iframe', src: 'https://www.youtube.com/embed/' + v };
+        }
+        if (u.hostname.includes('drive.google.com')) {
+          var match = u.pathname.match(/\/d\/([^/]+)/);
+          if (match && match[1]) return { tipo: 'iframe', src: 'https://drive.google.com/file/d/' + match[1] + '/preview' };
+        }
+        if (u.pathname.toLowerCase().endsWith('.mp4')) {
+          return { tipo: 'video', src: url };
+        }
+      } catch (e) {}
+      return { tipo: 'link', src: url };
+    }
+
+    function adicionarVideo() {
+      var tituloV = document.getElementById('vTitulo').value.trim();
+      var linkV = document.getElementById('vLink').value.trim();
+      if (!tituloV || !linkV) { alert('Preencha o título e o link do vídeo!'); return; }
+
+      var novoVideo = { titulo: tituloV, link: linkV };
+      if (usandoSupabase) {
+        sbInserir('videos', { titulo: tituloV, link: linkV, criado_em: Date.now() })
+          .then(function () {
+            sincronizarNuvem();
+            mostrarAviso('Vídeo publicado no Supabase!');
+          })
+          .catch(function () {
+            videos.unshift(novoVideo);
+            salvarLocal();
+            renderVideos();
+          });
+      } else {
+        videos.unshift(novoVideo);
+        salvarLocal();
+        renderVideos();
+        mostrarAviso('Vídeo adicionado ao mural!');
+      }
+
+      document.getElementById('vTitulo').value = '';
+      document.getElementById('vLink').value = '';
+    }
+
+    function renderVideos() {
+      var box = document.getElementById('listaVideos');
+      if (!videos.length) { box.innerHTML = 'Nenhum vídeo publicado ainda.'; return; }
+
+      var html = '';
+      for (var i = 0; i < videos.length; i++) {
+        var v = videos[i];
+        var emb = converterLinkVideo(v.link);
+        html += '<div class="video-card"><b>' + escapeHtml(v.titulo) + '</b>';
+        if (emb.tipo === 'iframe') {
+          html += '<iframe class="video-frame" style="margin-top:8px" src="' + escapeHtml(emb.src) + '" allowfullscreen></iframe>';
+        } else if (emb.tipo === 'video') {
+          html += '<video class="video-frame" style="margin-top:8px" controls src="' + escapeHtml(emb.src) + '"></video>';
+        } else {
+          html += '<div style="margin-top:6px"><a href="' + escapeHtml(v.link) + '" target="_blank" rel="noopener noreferrer">Abrir vídeo externo</a></div>';
+        }
+        html += '</div>';
+      }
+      box.innerHTML = html;
+    }
+
+    /* === 8. CONFIGURAÇÃO, RELATÓRIO E PDF OFICIAL === */
     function criar() {
       var t = document.getElementById('cTitulo').value.trim();
       var d = document.getElementById('cDestino').value.trim();
@@ -452,13 +750,10 @@
       var m = document.getElementById('cMeta').value.trim();
       var x = document.getElementById('cTexto').value.trim();
 
-      if (!t || !d || !c || !m || !x) {
-        alert('Preencha Título, Destino, Cidade, Meta e Texto!');
-        return;
-      }
+      if (!t || !d || !c || !m || !x) { alert('Preencha Título, Destino, Cidade, Meta e Texto!'); return; }
 
-      var novaConfig = { t: t, d: d, c: c, r: r, m: m, x: x };
-      localStorage.setItem('vozConfig', JSON.stringify(novaConfig));
+      config = { t: t, d: d, c: c, r: r, m: m, x: x };
+      localStorage.setItem('umaVozConfig', JSON.stringify(config));
 
       document.getElementById('titulo').innerText = t;
       document.getElementById('destinoTxt').innerText = d;
@@ -466,7 +761,7 @@
       document.getElementById('metaTxt').innerText = m;
       document.getElementById('desc').innerText = x;
 
-      mostrarAviso('Abaixo-assinado atualizado com sucesso!');
+      mostrarAviso('Abaixo-assinado atualizado!');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       render();
     }
@@ -490,6 +785,58 @@
       rel.innerText = txt;
     }
 
+    function imprimirPDF() {
+      var rep = document.getElementById('cRep').value.trim();
+      var area = document.getElementById('areaImpressao');
+
+      var html = '<h2>' + escapeHtml(document.getElementById('titulo').innerText) + '</h2>';
+      html += '<p><b>Destinatário:</b> ' + escapeHtml(document.getElementById('destinoTxt').innerText) + '<br>';
+      html += '<b>Localidade:</b> ' + escapeHtml(document.getElementById('cidadeTxt').innerText) + '<br>';
+      if (rep) html += '<b>Representante:</b> ' + escapeHtml(rep) + '<br>';
+      html += '<b>Total de apoiadores:</b> ' + dados.length + ' / ' + escapeHtml(document.getElementById('metaTxt').innerText) + '</p>';
+      html += '<p>' + escapeHtml(document.getElementById('desc').innerText) + '</p>';
+
+      html += '<table class="print-tabela"><thead><tr>';
+      html += '<th>#</th><th>Nome Completo</th><th>Bairro / Cidade</th><th>Final Doc.</th><th>Assinatura</th>';
+      html += '</tr></thead><tbody>';
+
+      for (var i = 0; i < dados.length; i++) {
+        var dItem = dados[i];
+        html += '<tr>';
+        html += '<td>' + (i + 1) + '</td>';
+        html += '<td>' + escapeHtml(dItem.nome) + '</td>';
+        html += '<td>' + escapeHtml(dItem.bairro) + '</td>';
+        html += '<td>' + escapeHtml(dItem.doc || '-') + '</td>';
+        html += '<td>' + (dItem.assinaturaImg ? '<img class="print-assinatura-img" src="' + dItem.assinaturaImg + '" alt="Assinatura">' : '') + '</td>';
+        html += '</tr>';
+      }
+      html += '</tbody></table>';
+
+      var fotos = dados.filter(function (item) { return Boolean(item.fotoImg); });
+      if (fotos.length > 0) {
+        html += '<h3 style="margin-top:18px">Registros Fotográficos Anexados (' + fotos.length + ')</h3><div class="print-fotos-grid">';
+        for (var f = 0; f < fotos.length; f++) {
+          html += '<div><img src="' + fotos[f].fotoImg + '" alt="Foto"><div style="font-size:11px">' + escapeHtml(fotos[f].nome) + ' - ' + escapeHtml(fotos[f].bairro) + '</div></div>';
+        }
+        html += '</div>';
+      }
+
+      area.innerHTML = html;
+      window.print();
+    }
+
+    function copiarLink() {
+      var l = document.getElementById('linkOficial').value.trim() || location.href;
+      localStorage.setItem('umaVozLink', l);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(l)
+          .then(function () { mostrarAviso('Link copiado: ' + l); })
+          .catch(function () { prompt('Copie o link abaixo:', l); });
+      } else {
+        prompt('Copie o link abaixo:', l);
+      }
+    }
+
     function mandarZap() {
       var l = document.getElementById('linkOficial').value.trim() || location.href;
       var msg = 'ASSINE AGORA! ' + document.getElementById('titulo').innerText +
@@ -499,20 +846,24 @@
     }
 
     function limparTudo() {
-      if (confirm('Tem a certeza de que deseja apagar todas as assinaturas e configurações salvas neste navegador?')) {
+      if (confirm('Apagar assinaturas, vídeos e configurações salvas neste navegador?')) {
         dados = [];
-        localStorage.removeItem('vozdoPovo');
-        localStorage.removeItem('vozConfig');
+        videos = [];
+        localStorage.removeItem('umaVozAssinaturas');
+        localStorage.removeItem('umaVozVideos');
+        localStorage.removeItem('umaVozConfig');
         location.reload();
       }
     }
 
     document.getElementById('linkOficial').addEventListener('change', function () {
-      localStorage.setItem('vozLink', this.value.trim());
+      localStorage.setItem('umaVozLink', this.value.trim());
     });
 
     ajustarResolucaoCanvas();
     render();
+    renderVideos();
+    sincronizarNuvem();
   </script>
 </body>
 </html>
