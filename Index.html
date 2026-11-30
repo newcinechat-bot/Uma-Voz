@@ -1,75 +1,518 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A&C Voz do Povo</title>
-<style>
-body{font-family:Arial;margin:0;background:#eef2f7}
-header{background:#0f172a;color:#fff;padding:14px;text-align:center}
-header b{color:#facc15;font-size:22px}
-.card{background:#fff;margin:12px;padding:14px;border-radius:14px;box-shadow:0 2px 8px #0001}
-input,textarea{width:100%;padding:11px;margin:6px 0 10px;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box;font-size:15px}
-label{font-weight:700;font-size:13px}
-button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer;margin-top:6px}
-.green{background:#16a34a;color:#fff}.yellow{background:#facc15}.gray{background:#e2e8f0}.blue{background:#2563eb;color:#fff}
-.sig{border:2px dashed #eab308;background:#fefce8;border-radius:10px;width:100%;height:130px;touch-action:none;display:block}
-.ok{background:#dcfce7;padding:10px;border-radius:10px;display:none}
-</style></head><body>
-<header><b>A&C • Voz do Povo</b><br>Abaixo-Assinado Oficial</header>
-<div class="card"><label>🔗 LINK OFICIAL - Cole aqui o link gerado do GitHub:</label>
-<input id="linkOficial" placeholder="https://newcinechat-bot.github.io/Voz-do-povo/" onchange="salvarLink()">
-<button class="blue" onclick="copiarLink()">📋 COPIAR MEU LINK OFICIAL</button>
-<div id="ok" class="ok">Pronto!</div></div>
-<div class="card">
-<h2 id="titulo">CHEGA DE LIXO E ENTULHO NA ENTRADA DE NOSSAS CASAS!</h2>
-<p id="desc">Pedimos limpeza, fiscalizacao e proibicao de descarte irregular. Saude e acesso livre, e um direito de todos!!!</p>
-<p><b>Para:</b> <span id="destinoTxt">Administrador Regional Wagner Teixeira Lima de Souza</span><br>
-<b>Cidade:</b> <span id="cidadeTxt">Sobradinho - DF</span> | <b>Meta:</b> <span id="metaTxt">40</span> | <b>Ja temos:</b> <span id="total">0</span></p>
-<div style="background:#e2e8f0;height:14px;border-radius:99px;overflow:hidden"><div id="barra" style="background:#16a34a;height:14px;width:0%"></div></div></div>
-  <div class="card"><h3>✍️ Assinar Agora</h3>
-<label>Nome Completo *</label><input id="nome" placeholder="Seu nome completo">
-<label>Cidade / Bairro *</label><input id="bairro" placeholder="Ex: Sobradinho dos Melos">
-<label>Documento - so ultimos 4 digitos (opcional)</label><input id="doc" placeholder="Ex: 6320">
-<label>WhatsApp (opcional)</label><input id="zap" placeholder="Ex: 619993479723">
-<label>Comentario (opcional)</label><textarea id="coment" placeholder="Escreva seu comentario"></textarea>
-<label>✍️ Assine com o dedo aqui *</label>
-<canvas id="canvas" class="sig" width="320" height="130"></canvas>
-<button class="gray" onclick="limparAssinatura()">🧹 APAGAR ASSINATURA E ASSINAR DE NOVO</button>
-<label><input type="checkbox" id="concordo" checked style="width:auto"> Concordo em assinar e autorizo meu nome no relatorio oficial.</label>
-<button class="green" onclick="assinar()">✍️ ASSINAR AGORA</button>
-<h4>Assinaturas:</h4><div id="lista">Nenhuma ainda.</div>
-<button class="green" onclick="mandarZap()">💬 MANDAR NO WHATSAPP</button></div>
-<div class="card"><h3>⚙️ Criar Abaixo-Assinado Oficial</h3>
-<label>Titulo *</label><input id="cTitulo" value="CHEGA DE LIXO E ENTULHO NA ENTRADA DE NOSSAS CASAS!">
-<label>Destino - Nome / Cargo *</label><input id="cDestino" value="Administrador Regional Wagner Teixeira Lima de Souza">
-<label>Cidade *</label><input id="cCidade" value="Sobradinho - DF">
-<label>Representante *</label><input id="cRep" placeholder="Seu nome">
-<label>Meta *</label><input id="cMeta" type="number" value="40">
-<label>Texto / Justificativa *</label><textarea id="cTexto">Saude e acesso livre, e um direito de todos!!!</textarea>
-<button class="yellow" onclick="criar()">+ CRIAR ABAIXO-ASSINADO OFICIAL</button>
-<button class="blue" onclick="gerarRelatorio()">📄 GERAR RELATORIO PARA O WAGNER</button>
-<div id="relatorio" style="display:none;background:#f8fafc;padding:10px;border-radius:10px;margin-top:10px;white-space:pre-wrap;font-size:13px"></div>
-<button class="gray" onclick="limparTudo()">🗑️ LIMPAR TUDO</button></div>
-<script>
-let dados=JSON.parse(localStorage.getItem('vozdoPovo')||'[]');
-let config=JSON.parse(localStorage.getItem('vozConfig')||'null');
-let linkSalvo=localStorage.getItem('vozLink')||'';
-if(linkSalvo)linkOficial.value=linkSalvo;
-if(config){titulo.innerText=config.t;destinoTxt.innerText=config.d;cidadeTxt.innerText=config.c;metaTxt.innerText=config.m;desc.innerText=config.x;}
-let cv=document.getElementById('canvas'),ctx=cv.getContext('2d'),desenhando=false,temAssinatura=false;
-function pos(e){let r=cv.getBoundingClientRect();let t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top};}
-cv.addEventListener('pointerdown',e=>{desenhando=true;temAssinatura=true;let p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);});
-cv.addEventListener('pointermove',e=>{if(!desenhando)return;let p=pos(e);ctx.lineWidth=2;ctx.strokeStyle='#000';ctx.lineTo(p.x,p.y);ctx.stroke();});
-['pointerup','pointerleave'].forEach(ev=>cv.addEventListener(ev,()=>desenhando=false));
-cv.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
-function limparAssinatura(){ctx.clearRect(0,0,cv.width,cv.height);temAssinatura=false;}
-function salvarLink(){localStorage.setItem('vozLink',linkOficial.value);}
-function copiarLink(){let l=linkOficial.value||location.href;try{navigator.clipboard.writeText(l);alert('Link copiado! '+l)}catch(e){prompt('Copie:',l)}}
-function salvar(){localStorage.setItem('vozdoPovo',JSON.stringify(dados));render();}
-function render(){total.innerText=dados.length;let m=parseInt(metaTxt.innerText)||40;barra.style.width=Math.min(100,dados.length/m*100)+'%';lista.innerHTML=dados.length?dados.map((s,i)=>'<div><b>'+(i+1)+'. '+s.nome+'</b> - '+s.bairro+(s.coment?' <br>'+s.coment:'')+'</div>').join('<hr>'):'Nenhuma ainda.';}
-function assinar(){let n=nome.value.trim(),b=bairro.value.trim();if(!n){alert('Escreva seu Nome Completo');return}if(!b){alert('Escreva sua Cidade / Bairro');return}if(!temAssinatura){alert('Assine com o dedo na caixinha amarela!');return}if(!concordo.checked){alert('Marque concordo');return}dados.push({nome:n,bairro:b,doc:doc.value,zap:zap.value,coment:coment.value});salvar();ok.style.display='block';ok.innerText='Obrigado '+n+'! Assinatura registrada!';nome.value='';bairro.value='';doc.value='';zap.value='';coment.value='';limparAssinatura();window.scrollTo(0,0);}
-function criar(){let t=cTitulo.value.trim(),d=cDestino.value.trim(),c=cCidade.value.trim(),m=cMeta.value.trim(),x=cTexto.value.trim();if(!t||!d||!c||!m||!x){alert('Preencha Titulo, Destino, Cidade, Meta e Texto!');return}localStorage.setItem('vozConfig',JSON.stringify({t:t,d:d,c:c,m:m,x:x}));titulo.innerText=t;destinoTxt.innerText=d;cidadeTxt.innerText=c;metaTxt.innerText=m;desc.innerText=x;ok.style.display='block';ok.innerText='Abaixo-assinado criado!';window.scrollTo(0,0);render();}
-function gerarRelatorio(){let txt='ABAIXO-ASSINADO - '+titulo.innerText+'\nPara: '+destinoTxt.innerText+'\nCidade: '+cidadeTxt.innerText+'\nTotal: '+dados.length+' assinaturas\n\n'+dados.map((s,i)=>(i+1)+'. '+s.nome+' - '+s.bairro+' - Doc: '+s.doc).join('\n');relatorio.style.display='block';relatorio.innerText=txt;}
-function mandarZap(){let l=linkOficial.value||location.href;let msg='ASSINE AGORA! '+titulo.innerText+' Para: '+destinoTxt.innerText+' 👉 '+l;window.open('https://wa.me/?text='+encodeURIComponent(msg));}
-function limparTudo(){if(confirm('Apagar tudo?')){dados=[];localStorage.removeItem('vozdoPovo');localStorage.removeItem('vozConfig');location.reload();}}
-render();
-</script></body></html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A&amp;C • Uma Voz</title>
+  <style>
+    /* === ESTILOS GERAIS === */
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      background: #eef2f7;
+      color: #0f172a;
+    }
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 16px 14px;
+      text-align: center;
+    }
+    header b {
+      color: #facc15;
+      font-size: 22px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding-bottom: 24px;
+    }
+    .card {
+      background: #fff;
+      margin: 12px;
+      padding: 16px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    h2, h3, h4 { margin-top: 0; }
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 11px;
+      margin: 6px 0 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    button {
+      width: 100%;
+      padding: 13px;
+      border: 0;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: opacity 0.15s ease;
+    }
+    button:hover { opacity: 0.92; }
+    .green { background: #16a34a; color: #fff; }
+    .yellow { background: #facc15; color: #0f172a; }
+    .gray { background: #e2e8f0; color: #0f172a; }
+    .blue { background: #2563eb; color: #fff; }
+
+    /* === ASSINATURA E BARRA DE META === */
+    .barra-fundo {
+      background: #e2e8f0;
+      height: 14px;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .barra-progresso {
+      background: #16a34a;
+      height: 14px;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    #canvas {
+      border: 2px dashed #eab308;
+      background: #fefce8;
+      border-radius: 10px;
+      width: 100%;
+      height: 130px;
+      touch-action: none;
+      display: block;
+      margin-top: 6px;
+    }
+    .checkbox-linha {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .checkbox-linha input {
+      width: auto;
+      margin: 0;
+    }
+    .ok {
+      background: #dcfce7;
+      color: #14532d;
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: none;
+      margin-top: 10px;
+      font-weight: 700;
+    }
+    .assinatura-item {
+      padding: 8px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+    }
+    .assinatura-item:last-child { border-bottom: 0; }
+    .relatorio-box {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 12px;
+      white-space: pre-wrap;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <b>A&amp;C • Uma Voz</b>
+    <span>Abaixo-Assinado Oficial</span>
+  </header>
+
+  <div class="container">
+    <!-- LINK OFICIAL -->
+    <div class="card">
+      <label for="linkOficial">🔗 LINK OFICIAL - Cole aqui o link gerado do GitHub:</label>
+      <input id="linkOficial" type="url" placeholder="Cole seu link do GitHub aqui">
+      <button type="button" class="blue" onclick="copiarLink()">📋 COPIAR MEU LINK OFICIAL</button>
+      <div id="ok" class="ok">Pronto!</div>
+    </div>
+
+    <!-- CABEÇALHO DO ABAIXO-ASSINADO -->
+    <div class="card">
+      <h2 id="titulo">CHEGA DE LIXO E ENTULHO NA ENTRADA DE NOSSAS CASAS!</h2>
+      <p id="desc">Pedimos limpeza, fiscalização e proibição de descarte irregular.</p>
+      <p>
+        <b>Para:</b> <span id="destinoTxt">Administrador Regional Wagner Teixeira Lima de Souza</span><br>
+        <b>Cidade:</b> <span id="cidadeTxt">Sobradinho - DF</span> |
+        <b>Meta:</b> <span id="metaTxt">40</span> |
+        <b>Já temos:</b> <span id="total">0</span>
+      </p>
+      <div class="barra-fundo">
+        <div id="barra" class="barra-progresso"></div>
+      </div>
+    </div>
+
+    <!-- FORMULÁRIO DE ASSINATURA -->
+    <div class="card">
+      <h3>✍️ Assinar Agora</h3>
+
+      <label for="nome">Nome Completo *</label>
+      <input id="nome" type="text" placeholder="Seu nome completo">
+
+      <label for="bairro">Cidade / Bairro *</label>
+      <input id="bairro" type="text" placeholder="Ex: Sobradinho dos Melos">
+
+      <label for="doc">Documento - só últimos 4 dígitos</label>
+      <input id="doc" type="text" maxlength="4" placeholder="Ex: 6320">
+
+      <label for="zap">WhatsApp</label>
+      <input id="zap" type="tel" placeholder="Ex: 619993479723">
+
+      <label for="coment">Comentário</label>
+      <textarea id="coment" placeholder="Deixe seu comentário (opcional)"></textarea>
+
+      <label for="canvas">✍️ Assine com o dedo ou mouse aqui *</label>
+      <canvas id="canvas" width="600" height="130"></canvas>
+      <button type="button" class="gray" onclick="limparAssinatura()">🧹 APAGAR E ASSINAR DE NOVO</button>
+
+      <label class="checkbox-linha" for="concordo">
+        <input type="checkbox" id="concordo" checked>
+        <span>Concordo em assinar este abaixo-assinado.</span>
+      </label>
+
+      <button type="button" class="green" onclick="assinar()">✍️ ASSINAR AGORA</button>
+
+      <h4>Assinaturas:</h4>
+      <div id="lista">Nenhuma ainda.</div>
+
+      <button type="button" class="green" onclick="mandarZap()">💬 MANDAR NO WHATSAPP</button>
+    </div>
+
+    <!-- CONFIGURAÇÃO E RELATÓRIO -->
+    <div class="card">
+      <h3>⚙️ Criar Abaixo-Assinado Oficial</h3>
+
+      <label for="cTitulo">Título *</label>
+      <input id="cTitulo" type="text" value="CHEGA DE LIXO E ENTULHO NA ENTRADA DE NOSSAS CASAS!">
+
+      <label for="cDestino">Destino *</label>
+      <input id="cDestino" type="text" value="Administrador Regional Wagner Teixeira Lima de Souza">
+
+      <label for="cCidade">Cidade *</label>
+      <input id="cCidade" type="text" value="Sobradinho - DF">
+
+      <label for="cRep">Representante</label>
+      <input id="cRep" type="text" placeholder="Seu nome">
+
+      <label for="cMeta">Meta *</label>
+      <input id="cMeta" type="number" min="1" value="40">
+
+      <label for="cTexto">Texto *</label>
+      <textarea id="cTexto">Saúde e acesso livre é um direito de todos!!!</textarea>
+
+      <button type="button" class="yellow" onclick="criar()">+ CRIAR ABAIXO-ASSINADO OFICIAL</button>
+      <button type="button" class="blue" onclick="gerarRelatorio()">📄 GERAR RELATÓRIO</button>
+
+      <div id="relatorio" class="relatorio-box"></div>
+
+      <button type="button" class="gray" onclick="limparTudo()">🗑️ LIMPAR TUDO</button>
+    </div>
+  </div>
+
+  <script>
+    /* === ESTADO E ARMAZENAMENTO LOCAL === */
+    var dados = [];
+    try {
+      dados = JSON.parse(localStorage.getItem('vozdoPovo') || '[]');
+      if (!Array.isArray(dados)) dados = [];
+    } catch (e) {
+      dados = [];
+    }
+
+    var config = null;
+    try {
+      config = JSON.parse(localStorage.getItem('vozConfig') || 'null');
+    } catch (e) {
+      config = null;
+    }
+
+    var linkSalvo = localStorage.getItem('vozLink') || '';
+    if (linkSalvo) {
+      document.getElementById('linkOficial').value = linkSalvo;
+    }
+
+    if (config) {
+      if (config.t) {
+        document.getElementById('titulo').innerText = config.t;
+        document.getElementById('cTitulo').value = config.t;
+      }
+      if (config.d) {
+        document.getElementById('destinoTxt').innerText = config.d;
+        document.getElementById('cDestino').value = config.d;
+      }
+      if (config.c) {
+        document.getElementById('cidadeTxt').innerText = config.c;
+        document.getElementById('cCidade').value = config.c;
+      }
+      if (config.r) {
+        document.getElementById('cRep').value = config.r;
+      }
+      if (config.m) {
+        document.getElementById('metaTxt').innerText = config.m;
+        document.getElementById('cMeta').value = config.m;
+      }
+      if (config.x) {
+        document.getElementById('desc').innerText = config.x;
+        document.getElementById('cTexto').value = config.x;
+      }
+    }
+
+    function escapeHtml(texto) {
+      return String(texto || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function mostrarAviso(mensagem) {
+      var ok = document.getElementById('ok');
+      ok.style.display = 'block';
+      ok.innerText = mensagem;
+    }
+
+    /* === ASSINATURA NO CANVAS === */
+    var cv = document.getElementById('canvas');
+    var ctx = cv.getContext('2d');
+    var desenhando = false;
+    var temAssinatura = false;
+
+    function ajustarResolucaoCanvas() {
+      var r = cv.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        var novaLargura = Math.round(r.width);
+        var novaAltura = Math.round(r.height);
+        if (cv.width !== novaLargura || cv.height !== novaAltura) {
+          cv.width = novaLargura;
+          cv.height = novaAltura;
+          temAssinatura = false;
+        }
+      }
+    }
+
+    function pegaPos(e) {
+      var r = cv.getBoundingClientRect();
+      var ponto = e;
+      if (e.touches && e.touches.length > 0) {
+        ponto = e.touches[0];
+      } else if (e.changedTouches && e.changedTouches.length > 0) {
+        ponto = e.changedTouches[0];
+      }
+      var escalaX = cv.width / (r.width || 1);
+      var escalaY = cv.height / (r.height || 1);
+      return {
+        x: (ponto.clientX - r.left) * escalaX,
+        y: (ponto.clientY - r.top) * escalaY
+      };
+    }
+
+    function comecar(e) {
+      if (e.cancelable) e.preventDefault();
+      ajustarResolucaoCanvas();
+      desenhando = true;
+      var p = pegaPos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+    }
+
+    function mover(e) {
+      if (!desenhando) return;
+      if (e.cancelable) e.preventDefault();
+      var p = pegaPos(e);
+      temAssinatura = true;
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    }
+
+    function parar() {
+      desenhando = false;
+    }
+
+    cv.addEventListener('touchstart', comecar, { passive: false });
+    cv.addEventListener('touchmove', mover, { passive: false });
+    cv.addEventListener('touchend', parar);
+    cv.addEventListener('mousedown', comecar);
+    cv.addEventListener('mousemove', mover);
+    window.addEventListener('mouseup', parar);
+    window.addEventListener('resize', ajustarResolucaoCanvas);
+
+    function limparAssinatura() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      temAssinatura = false;
+    }
+
+    /* === AÇÕES PRINCIPAIS === */
+    function copiarLink() {
+      var l = document.getElementById('linkOficial').value.trim() || location.href;
+      localStorage.setItem('vozLink', l);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(l)
+          .then(function () { mostrarAviso('Link copiado: ' + l); })
+          .catch(function () { prompt('Copie o link abaixo:', l); });
+      } else {
+        prompt('Copie o link abaixo:', l);
+      }
+    }
+
+    function salvar() {
+      localStorage.setItem('vozdoPovo', JSON.stringify(dados));
+      render();
+    }
+
+    function render() {
+      document.getElementById('total').innerText = dados.length;
+      var m = parseInt(document.getElementById('metaTxt').innerText, 10) || 40;
+      var pct = Math.min(100, (dados.length / m) * 100);
+      document.getElementById('barra').style.width = pct + '%';
+
+      var h = '';
+      for (var i = 0; i < dados.length; i++) {
+        h += '<div class="assinatura-item"><b>' + (i + 1) + '. ' + escapeHtml(dados[i].nome) + '</b> - ' + escapeHtml(dados[i].bairro) + '</div>';
+      }
+      document.getElementById('lista').innerHTML = h || 'Nenhuma ainda.';
+    }
+
+    function assinar() {
+      var n = document.getElementById('nome').value.trim();
+      var b = document.getElementById('bairro').value.trim();
+      var doc = document.getElementById('doc').value.trim();
+      var zap = document.getElementById('zap').value.trim();
+      var coment = document.getElementById('coment').value.trim();
+
+      if (!n) {
+        alert('Escreva seu Nome Completo');
+        return;
+      }
+      if (!b) {
+        alert('Escreva sua Cidade / Bairro');
+        return;
+      }
+      if (!temAssinatura) {
+        alert('Assine na caixinha amarela antes de enviar!');
+        return;
+      }
+      if (!document.getElementById('concordo').checked) {
+        alert('Marque a caixa de concordância para assinar.');
+        return;
+      }
+
+      dados.push({
+        nome: n,
+        bairro: b,
+        doc: doc,
+        zap: zap,
+        coment: coment,
+        data: new Date().toLocaleString('pt-PT')
+      });
+
+      salvar();
+      mostrarAviso('Obrigado, ' + n + '! Sua assinatura foi registrada.');
+
+      document.getElementById('nome').value = '';
+      document.getElementById('bairro').value = '';
+      document.getElementById('doc').value = '';
+      document.getElementById('zap').value = '';
+      document.getElementById('coment').value = '';
+      limparAssinatura();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function criar() {
+      var t = document.getElementById('cTitulo').value.trim();
+      var d = document.getElementById('cDestino').value.trim();
+      var c = document.getElementById('cCidade').value.trim();
+      var r = document.getElementById('cRep').value.trim();
+      var m = document.getElementById('cMeta').value.trim();
+      var x = document.getElementById('cTexto').value.trim();
+
+      if (!t || !d || !c || !m || !x) {
+        alert('Preencha Título, Destino, Cidade, Meta e Texto!');
+        return;
+      }
+
+      var novaConfig = { t: t, d: d, c: c, r: r, m: m, x: x };
+      localStorage.setItem('vozConfig', JSON.stringify(novaConfig));
+
+      document.getElementById('titulo').innerText = t;
+      document.getElementById('destinoTxt').innerText = d;
+      document.getElementById('cidadeTxt').innerText = c;
+      document.getElementById('metaTxt').innerText = m;
+      document.getElementById('desc').innerText = x;
+
+      mostrarAviso('Abaixo-assinado atualizado com sucesso!');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function gerarRelatorio() {
+      var rep = document.getElementById('cRep').value.trim();
+      var txt = 'ABAIXO-ASSINADO - ' + document.getElementById('titulo').innerText + '\n';
+      txt += 'Para: ' + document.getElementById('destinoTxt').innerText + '\n';
+      txt += 'Cidade: ' + document.getElementById('cidadeTxt').innerText + '\n';
+      if (rep) txt += 'Representante: ' + rep + '\n';
+      txt += 'Total de assinaturas: ' + dados.length + '\n\n';
+
+      for (var i = 0; i < dados.length; i++) {
+        txt += (i + 1) + '. ' + dados[i].nome + ' - ' + dados[i].bairro;
+        if (dados[i].doc) txt += ' (Doc: ' + dados[i].doc + ')';
+        txt += '\n';
+      }
+
+      var rel = document.getElementById('relatorio');
+      rel.style.display = 'block';
+      rel.innerText = txt;
+    }
+
+    function mandarZap() {
+      var l = document.getElementById('linkOficial').value.trim() || location.href;
+      var msg = 'ASSINE AGORA! ' + document.getElementById('titulo').innerText +
+                ' | Para: ' + document.getElementById('destinoTxt').innerText +
+                ' 👉 ' + l;
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    function limparTudo() {
+      if (confirm('Tem a certeza de que deseja apagar todas as assinaturas e configurações salvas neste navegador?')) {
+        dados = [];
+        localStorage.removeItem('vozdoPovo');
+        localStorage.removeItem('vozConfig');
+        location.reload();
+      }
+    }
+
+    document.getElementById('linkOficial').addEventListener('change', function () {
+      localStorage.setItem('vozLink', this.value.trim());
+    });
+
+    ajustarResolucaoCanvas();
+    render();
+  </script>
+</body>
+</html>
