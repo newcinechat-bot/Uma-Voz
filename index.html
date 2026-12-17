@@ -72,17 +72,80 @@
     .gray { background: #e2e8f0; color: #0f172a; }
     .blue { background: #2563eb; color: #fff; }
     .dark { background: #1e293b; color: #fff; }
+    .red { background: #dc2626; color: #fff; }
 
-    /* === STATUS, META E ASSINATURA === */
-    .status-nuvem {
-      font-size: 12px;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      padding: 8px 10px;
-      border-radius: 8px;
-      margin-bottom: 10px;
-      color: #334155;
+    /* Botões discretos de edição e exclusão individual */
+    .acoes-item {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
     }
+    .btn-editar-mini {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 8px;
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      margin-top: 0;
+      display: inline-block;
+    }
+    .btn-editar-mini:hover { background: #bfdbfe; }
+    .btn-apagar-mini {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 8px;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      margin-top: 0;
+      display: inline-block;
+    }
+    .btn-apagar-mini:hover { background: #fecaca; }
+
+    /* === BARRA COMPACTA DE ATALHOS RÁPIDOS === */
+    .atalhos-card {
+      background: #fff;
+      margin: 10px 12px 0;
+      padding: 8px 10px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+    .atalhos-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .atalho-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      margin: 0;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 999px;
+      text-decoration: none;
+      line-height: 1;
+      transition: opacity 0.15s ease;
+    }
+    .atalho-btn:hover { opacity: 0.85; }
+    .at-zap { background: #dcfce7; color: #166534; }
+    .at-insta { background: #fce7f3; color: #9d174d; }
+    .at-fb { background: #dbeafe; color: #1e40af; }
+    .at-tt { background: #f1f5f9; color: #0f172a; }
+    .at-samu { background: #fee2e2; color: #991b1b; }
+    .at-pm { background: #e0e7ff; color: #3730a3; }
+    .at-neo { background: #fef9c3; color: #854d0e; }
+
+    /* === META E ASSINATURA === */
     .barra-fundo {
       background: #e2e8f0;
       height: 14px;
@@ -102,6 +165,16 @@
       border-radius: 10px;
       width: 100%;
       height: 130px;
+      touch-action: none;
+      display: block;
+      margin-top: 6px;
+    }
+    #editCanvas {
+      border: 2px dashed #eab308;
+      background: #fefce8;
+      border-radius: 10px;
+      width: 100%;
+      height: 120px;
       touch-action: none;
       display: block;
       margin-top: 6px;
@@ -140,6 +213,13 @@
       font-size: 14px;
     }
     .assinatura-item:last-child { border-bottom: 0; }
+    .assinatura-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .assinatura-thumb {
       height: 42px;
       border: 1px solid #e2e8f0;
@@ -164,6 +244,13 @@
       margin-top: 10px;
       background: #f8fafc;
     }
+    .video-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .video-frame {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -182,6 +269,54 @@
       font-size: 13px;
       line-height: 1.45;
     }
+
+    /* === MODAIS PRÓPRIOS (SEM ALERT/CONFIRM) === */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+    .modal-overlay.aberto { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+    }
+    .modal-box h4 {
+      margin: 0 0 8px 0;
+      font-size: 17px;
+      color: #0f172a;
+    }
+    .modal-box p {
+      margin: 0 0 12px 0;
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.45;
+    }
+    .modal-erro {
+      color: #b91c1c;
+      background: #fee2e2;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 6px;
+      display: none;
+    }
+    .modal-botoes {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .modal-botoes button { margin-top: 0; }
 
     /* === ÁREA DE IMPRESSÃO / PDF OFICIAL === */
     #areaImpressao { display: none; }
@@ -237,11 +372,21 @@
   </header>
 
   <div class="container">
-    <!-- LINK OFICIAL E STATUS DO SUPABASE -->
-    <div class="card">
-      <div id="statusBanco" class="status-nuvem">
-        Modo local ativo (salva neste aparelho). Preencha SUPABASE_ANON_KEY no código para centralizar as assinaturas do grupo.
+    <!-- ATALHOS RÁPIDOS COMPACTOS -->
+    <div class="atalhos-card">
+      <div class="atalhos-grid">
+        <a class="atalho-btn at-zap" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="atalho-btn at-insta" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="atalho-btn at-fb" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a class="atalho-btn at-tt" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a class="atalho-btn at-samu" href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/samu-192" target="_blank" rel="noopener noreferrer">SAMU 192</a>
+        <a class="atalho-btn at-pm" href="https://www.pmdf.df.gov.br/" target="_blank" rel="noopener noreferrer">PM 190</a>
+        <a class="atalho-btn at-neo" href="https://www.neoenergia.com/brasilia" target="_blank" rel="noopener noreferrer">Neoenergia</a>
       </div>
+    </div>
+
+    <!-- LINK OFICIAL -->
+    <div class="card">
       <label for="linkOficial">🔗 LINK OFICIAL - Cole aqui o link gerado do GitHub:</label>
       <input id="linkOficial" type="url" placeholder="Ex: https://newcinechat-bot.github.io/Uma-Voz/">
       <button type="button" class="blue" onclick="copiarLink()">📋 COPIAR MEU LINK OFICIAL</button>
@@ -255,7 +400,7 @@
       <p>
         <b>Para:</b> <span id="destinoTxt">Administração Regional do Paranoá</span><br>
         <b>Cidade:</b> <span id="cidadeTxt">Paranoá - DF</span> |
-        <b>Meta:</b> <span id="metaTxt">40</span> |
+        <b>Meta:</b> <span id="metaTxt">60</span> |
         <b>Já temos:</b> <span id="total">0</span>
       </p>
       <div class="barra-fundo">
@@ -338,7 +483,7 @@
       <input id="cRep" type="text" placeholder="Seu nome">
 
       <label for="cMeta">Meta *</label>
-      <input id="cMeta" type="number" min="1" value="40">
+      <input id="cMeta" type="number" min="1" value="60">
 
       <label for="cTexto">Texto *</label>
       <textarea id="cTexto">Saúde, limpeza e acesso livre são direitos de todos os moradores.</textarea>
@@ -348,7 +493,46 @@
 
       <div id="relatorio" class="relatorio-box"></div>
 
-      <button type="button" class="gray" onclick="limparTudo()">🗑️ LIMPAR DADOS LOCAIS</button>
+      <button type="button" class="red" onclick="apagarAbaixoAssinadoCompleto()">🗑️ APAGAR ABAIXO-ASSINADO E COMEÇAR NOVO</button>
+    </div>
+  </div>
+
+  <!-- MODAL PRÓPRIO DE AVISO / SENHA / CONFIRMAÇÃO -->
+  <div id="modalOverlay" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h4 id="modalTitulo">Aviso</h4>
+      <p id="modalMensagem"></p>
+      <input id="modalInput" type="password" placeholder="Digite a senha do administrador" style="display:none">
+      <div id="modalErro" class="modal-erro"></div>
+      <div class="modal-botoes">
+        <button type="button" id="modalBtnCancelar" class="gray" style="display:none">Cancelar</button>
+        <button type="button" id="modalBtnConfirmar" class="blue">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PRÓPRIO PARA EDITAR ASSINATURA -->
+  <div id="modalEditarOverlay" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h4>✏️ Editar Assinatura</h4>
+      <label for="editNome">Nome Completo *</label>
+      <input id="editNome" type="text" placeholder="Nome completo">
+
+      <label for="editBairro">Cidade / Bairro *</label>
+      <input id="editBairro" type="text" placeholder="Cidade / Bairro">
+
+      <label for="editComent">Comentário / Opinião</label>
+      <textarea id="editComent" placeholder="Escreva ou edite o comentário..."></textarea>
+
+      <label for="editCanvas">✍️ Assinatura Digital (desenhe com o dedo ou mouse)</label>
+      <canvas id="editCanvas" width="380" height="120"></canvas>
+      <button type="button" class="gray" onclick="limparAssinaturaEdicao()">🧹 LIMPAR ASSINATURA DO MODAL</button>
+
+      <div id="editErro" class="modal-erro"></div>
+      <div class="modal-botoes">
+        <button type="button" class="gray" onclick="fecharModalEditar()">Cancelar</button>
+        <button type="button" class="green" onclick="salvarEdicaoAssinatura()">Salvar</button>
+      </div>
     </div>
   </div>
 
@@ -356,21 +540,245 @@
   <div id="areaImpressao"></div>
 
   <script>
-    /* === 1. CONFIGURAÇÃO DO SUPABASE === */
-    var SUPABASE_URL = "https://xvobzsemuaypwpiuooef.supabase.co";
-    var SUPABASE_ANON_KEY = "sb_publishable_qjEPKfOh3sLm5UpJ9pE_Sw_dkobezde";
+    /* =====================================================================
+       1. CONFIGURAÇÃO DE ADMINISTRADOR E SUPABASE
+       ===================================================================== */
+    var ADMIN_SENHA = "1234";
 
+    var SUPABASE_URL = "https://xvobzsemuaypwpiuooef.supabase.co";
+    var SUPABASE_ANON_KEY = "COLE_SUA_CHAVE_AQUI";
+
+    // Ativa o envio para a nuvem apenas quando uma chave válida estiver preenchida
     var usandoSupabase = Boolean(
       SUPABASE_URL &&
       SUPABASE_ANON_KEY &&
-      SUPABASE_ANON_KEY !== "COLE_SUA_CHAVE_AQUI"
+      SUPABASE_ANON_KEY !== "COLE_SUA_CHAVE_AQUI" &&
+      SUPABASE_ANON_KEY.trim().length > 20
     );
 
-    var statusEl = document.getElementById('statusBanco');
-    if (usandoSupabase) {
-      statusEl.innerText = 'Conectado ao Supabase: assinaturas e vídeos compartilhados com o grupo.';
+    /* === MODAIS PRÓPRIOS (SUBSTITUEM alert/confirm) === */
+    var modalOverlay = document.getElementById('modalOverlay');
+    var modalTitulo = document.getElementById('modalTitulo');
+    var modalMensagem = document.getElementById('modalMensagem');
+    var modalInput = document.getElementById('modalInput');
+    var modalErro = document.getElementById('modalErro');
+    var modalBtnCancelar = document.getElementById('modalBtnCancelar');
+    var modalBtnConfirmar = document.getElementById('modalBtnConfirmar');
+
+    function fecharModal() {
+      modalOverlay.classList.remove('aberto');
+      modalInput.style.display = 'none';
+      modalInput.value = '';
+      modalErro.style.display = 'none';
+      modalBtnCancelar.style.display = 'none';
+      modalBtnConfirmar.className = 'blue';
+      modalBtnConfirmar.innerText = 'OK';
     }
 
+    function mostrarAlerta(mensagem, titulo) {
+      modalTitulo.innerText = titulo || 'Aviso';
+      modalMensagem.innerText = mensagem;
+      modalInput.style.display = 'none';
+      modalErro.style.display = 'none';
+      modalBtnCancelar.style.display = 'none';
+      modalBtnConfirmar.className = 'blue';
+      modalBtnConfirmar.innerText = 'OK';
+      modalOverlay.classList.add('aberto');
+      modalBtnConfirmar.onclick = fecharModal;
+    }
+
+    function mostrarConfirmacao(mensagem, aoConfirmar, textoBotao) {
+      modalTitulo.innerText = 'Confirmar Exclusão';
+      modalMensagem.innerText = mensagem;
+      modalInput.style.display = 'none';
+      modalErro.style.display = 'none';
+      modalBtnCancelar.style.display = 'block';
+      modalBtnConfirmar.className = 'red';
+      modalBtnConfirmar.innerText = textoBotao || 'Confirmar';
+      modalOverlay.classList.add('aberto');
+      modalBtnCancelar.onclick = fecharModal;
+      modalBtnConfirmar.onclick = function () {
+        fecharModal();
+        if (typeof aoConfirmar === 'function') aoConfirmar();
+      };
+    }
+
+    // Pede a senha do administrador apenas no momento da exclusão
+    function exigirSenhaAdmin(mensagem, aoAutorizar) {
+      modalTitulo.innerText = '🔒 Permissão do Administrador';
+      modalMensagem.innerText = mensagem || 'Somente o administrador pode apagar este item. Digite a senha:';
+      modalInput.style.display = 'block';
+      modalInput.type = 'password';
+      modalInput.placeholder = 'Digite a senha do administrador';
+      modalInput.value = '';
+      modalErro.style.display = 'none';
+      modalBtnCancelar.style.display = 'block';
+      modalBtnConfirmar.className = 'dark';
+      modalBtnConfirmar.innerText = 'Continuar';
+      modalOverlay.classList.add('aberto');
+      setTimeout(function () { modalInput.focus(); }, 60);
+
+      modalBtnCancelar.onclick = fecharModal;
+      modalBtnConfirmar.onclick = function () {
+        if (modalInput.value === ADMIN_SENHA) {
+          fecharModal();
+          aoAutorizar();
+        } else {
+          modalErro.innerText = 'Senha incorreta.';
+          modalErro.style.display = 'block';
+          modalInput.value = '';
+          modalInput.focus();
+        }
+      };
+    }
+
+    modalInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && modalBtnConfirmar.onclick) {
+        e.preventDefault();
+        modalBtnConfirmar.onclick();
+      }
+    });
+
+    /* === MODAL DE EDIÇÃO DE ASSINATURA === */
+    var modalEditarOverlay = document.getElementById('modalEditarOverlay');
+    var editIndexAtual = -1;
+    var editCv = document.getElementById('editCanvas');
+    var editCtx = editCv.getContext('2d');
+    var editDesenhando = false;
+    var editTemAssinatura = false;
+
+    function ajustarResolucaoCanvasEdicao() {
+      var r = editCv.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        var novaLargura = Math.round(r.width);
+        var novaAltura = Math.round(r.height);
+        if (editCv.width !== novaLargura || editCv.height !== novaAltura) {
+          editCv.width = novaLargura;
+          editCv.height = novaAltura;
+          editTemAssinatura = false;
+        }
+      }
+    }
+
+    function limparAssinaturaEdicao() {
+      editCtx.clearRect(0, 0, editCv.width, editCv.height);
+      editTemAssinatura = false;
+    }
+
+    function pegaPosEdicao(e) {
+      var r = editCv.getBoundingClientRect();
+      var ponto = e;
+      if (e.touches && e.touches.length > 0) ponto = e.touches[0];
+      else if (e.changedTouches && e.changedTouches.length > 0) ponto = e.changedTouches[0];
+      return {
+        x: (ponto.clientX - r.left) * (editCv.width / (r.width || 1)),
+        y: (ponto.clientY - r.top) * (editCv.height / (r.height || 1))
+      };
+    }
+
+    function comecarEdicao(e) {
+      if (e.cancelable) e.preventDefault();
+      ajustarResolucaoCanvasEdicao();
+      editDesenhando = true;
+      var p = pegaPosEdicao(e);
+      editCtx.beginPath();
+      editCtx.moveTo(p.x, p.y);
+    }
+
+    function moverEdicao(e) {
+      if (!editDesenhando) return;
+      if (e.cancelable) e.preventDefault();
+      var p = pegaPosEdicao(e);
+      editTemAssinatura = true;
+      editCtx.lineWidth = 2.5;
+      editCtx.lineCap = 'round';
+      editCtx.strokeStyle = '#0f172a';
+      editCtx.lineTo(p.x, p.y);
+      editCtx.stroke();
+    }
+
+    function pararEdicao() {
+      editDesenhando = false;
+    }
+
+    editCv.addEventListener('touchstart', comecarEdicao, { passive: false });
+    editCv.addEventListener('touchmove', moverEdicao, { passive: false });
+    editCv.addEventListener('touchend', pararEdicao);
+    editCv.addEventListener('mousedown', comecarEdicao);
+    editCv.addEventListener('mousemove', moverEdicao);
+    window.addEventListener('mouseup', pararEdicao);
+    window.addEventListener('resize', ajustarResolucaoCanvasEdicao);
+
+    function abrirModalEditar(index) {
+      var item = dados[index];
+      if (!item) return;
+      editIndexAtual = index;
+      document.getElementById('editNome').value = item.nome || '';
+      document.getElementById('editBairro').value = item.bairro || '';
+      document.getElementById('editComent').value = item.coment || '';
+      document.getElementById('editErro').style.display = 'none';
+      modalEditarOverlay.classList.add('aberto');
+      setTimeout(function () {
+        ajustarResolucaoCanvasEdicao();
+        limparAssinaturaEdicao();
+        document.getElementById('editComent').focus();
+      }, 60);
+    }
+
+    function fecharModalEditar() {
+      modalEditarOverlay.classList.remove('aberto');
+      limparAssinaturaEdicao();
+      editIndexAtual = -1;
+    }
+
+    function salvarEdicaoAssinatura() {
+      if (editIndexAtual < 0 || !dados[editIndexAtual]) return;
+
+      var novoNome = document.getElementById('editNome').value.trim();
+      var novoBairro = document.getElementById('editBairro').value.trim();
+      var novoComent = document.getElementById('editComent').value.trim();
+      var errEl = document.getElementById('editErro');
+
+      if (!novoNome || !novoBairro) {
+        errEl.innerText = 'Preencha Nome Completo e Cidade / Bairro.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      var item = dados[editIndexAtual];
+      var novaAssinaturaImg = editTemAssinatura ? editCv.toDataURL('image/png') : (item.assinaturaImg || '');
+
+      item.nome = novoNome;
+      item.bairro = novoBairro;
+      item.coment = novoComent;
+      item.assinaturaImg = novaAssinaturaImg;
+
+      var payloadSupabase = {
+        nome: novoNome,
+        bairro: novoBairro,
+        coment: novoComent
+      };
+      if (editTemAssinatura) {
+        payloadSupabase.assinatura_img = novaAssinaturaImg;
+      }
+
+      var finalizarLocal = function () {
+        salvarLocal();
+        render();
+        fecharModalEditar();
+        mostrarAviso('Assinatura atualizada com sucesso.');
+      };
+
+      if (usandoSupabase && item.id && String(item.id).indexOf('inicial_') !== 0 && String(item.id).indexOf('local_') !== 0) {
+        sbAtualizarPorId('assinaturas', item.id, payloadSupabase)
+          .then(finalizarLocal)
+          .catch(finalizarLocal);
+      } else {
+        finalizarLocal();
+      }
+    }
+
+    /* === FUNÇÕES DE INTEGRAÇÃO COM SUPABASE === */
     function sbHeaders() {
       return {
         'apikey': SUPABASE_ANON_KEY,
@@ -400,16 +808,118 @@
       });
     }
 
-    /* === 2. ESTADO LOCAL === */
+    function sbAtualizarPorId(tabela, id, payload) {
+      var url = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/' + tabela + '?id=eq.' + encodeURIComponent(id);
+      return fetch(url, {
+        method: 'PATCH',
+        headers: sbHeaders(),
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        if (!res.ok) throw new Error('Erro ao atualizar em ' + tabela);
+        return res.json();
+      });
+    }
+
+    function sbApagarPorId(tabela, id) {
+      var url = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/' + tabela + '?id=eq.' + encodeURIComponent(id);
+      return fetch(url, {
+        method: 'DELETE',
+        headers: sbHeaders()
+      }).then(function (res) {
+        if (!res.ok) throw new Error('Erro ao apagar em ' + tabela);
+        return res.text();
+      });
+    }
+
+    function sbApagarTodos(tabela) {
+      var url = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/' + tabela + '?id=not.is.null';
+      return fetch(url, {
+        method: 'DELETE',
+        headers: sbHeaders()
+      }).then(function (res) {
+        if (!res.ok) throw new Error('Erro ao limpar ' + tabela);
+        return res.text();
+      });
+    }
+
+    /* === 2. AS 55 ASSINATURAS INICIAIS IMPORTADAS === */
+    var dadosIniciais = [
+      { id: "inicial_1", nome: "ANTONIO CARLOS DOS SANTOS", bairro: "Sobradinho dos Melos", coment: "" },
+      { id: "inicial_2", nome: "SILVIA HELENA ALVES DE OLIVEIRA", bairro: "Sobradinho dos Melos chácara Brachot Éden", coment: "Muito entulho, carcaças de animais mortos, muitas águas paradas..." },
+      { id: "inicial_3", nome: "Marcelo Geovano Didonet", bairro: "Chácara Nossa Senhora Aparecida, DF 250 Km 9,5", coment: "" },
+      { id: "inicial_4", nome: "Raimundo Nonato Pereira dos Santos", bairro: "Sobrinho dos melos DF", coment: "Muito lixo na entrada que dá acesso a nossa casa" },
+      { id: "inicial_5", nome: "Alan Oliveira da Silva", bairro: "Sobradinho dos Melos", coment: "Entulho" },
+      { id: "inicial_6", nome: "Alan Oliveira da Silva", bairro: "Sobradinho dos Melos", coment: "Entulho" },
+      { id: "inicial_7", nome: "Bruna dos anjos ferreira", bairro: "Paranoa Df", coment: "Entulho muito lixo e mosquito da dengue tão jogando até animais mortos." },
+      { id: "inicial_8", nome: "Joelton oliveira Sousa Rios", bairro: "Paranoá Df 250 km 10/11 chácara santo Antônio", coment: "Muito lixo,com muito foco de dengue," },
+      { id: "inicial_9", nome: "José Geraldo de Araújo Pereira", bairro: "Chácara São Francisco, DF-250 km 10", coment: "Muito lixo descartado" },
+      { id: "inicial_10", nome: "Ana Luiza Soares", bairro: "Itapoã DF", coment: "" },
+      { id: "inicial_11", nome: "Maria Aparecida Pereira de Carvalho", bairro: "Itapoã DF", coment: "Entrada perigosa" },
+      { id: "inicial_12", nome: "Carlos Eduardo Pires Brandão", bairro: "Itapoã DF", coment: "Entulho demais" },
+      { id: "inicial_13", nome: "Rafaela Pereira de Araújo", bairro: "Chácara São Francisco, DF-250 km 10", coment: "Entulho" },
+      { id: "inicial_14", nome: "Kelson Hermínio Santos Silva", bairro: "chácara Df 250", coment: "Entrada com bastante entulho, poluiçao e perigo ambiental. Precisamos já da Intervenção da ADM Paranoá" },
+      { id: "inicial_15", nome: "Vanderleia Pereira de Araújo", bairro: "Chácara São Francisco, DF-250 km 10", coment: "Entulho" },
+      { id: "inicial_16", nome: "Rafael Luiz Pereira de Araújo", bairro: "Chácara São Francisco, DF-250 km 10", coment: "Muito lixo na entrada q dá acesso as residências" },
+      { id: "inicial_17", nome: "Fernanda Regina Silva Lima", bairro: "Paranoá", coment: "Lixo e entulho em lugar indevido." },
+      { id: "inicial_18", nome: "Luiz Fernando bispo dos anjos", bairro: "Paranoá", coment: "" },
+      { id: "inicial_19", nome: "Ronilson Neves Barbosa", bairro: "Sobradinho dos Melos, DF 250 km10/11", coment: "Acabar de vez com o entulho na entrada da rua , e fazer um acostamento para entrar com segurança" },
+      { id: "inicial_20", nome: "Marivânia Dos Santos Vieira", bairro: "Sobradinho dos Melos DF 250 Km10/11", coment: "Acabar com o entulho na entrada da rua e fazer um acostamento para entrar com segurança" },
+      { id: "inicial_21", nome: "WELLINGTON JESUS DA SILVA", bairro: "Sobradinho dos melo", coment: "" },
+      { id: "inicial_22", nome: "Lucas Conde Beserra", bairro: "Chácara São Francisco, Df 250 km 9,5", coment: "Descartes ilegais de lixos, animais mortos e todo tipo de sujeira na entrada das nossas chácaras." },
+      { id: "inicial_23", nome: "Sirlene Alves Gonçalves", bairro: "Fazenda velha Paranoá", coment: "Chega de ter lixão na frente das casas" },
+      { id: "inicial_24", nome: "Ana Patrícia da silva", bairro: "Brasília fazenda velha", coment: "Chega de lixão nas entradas de chácaras e casas" },
+      { id: "inicial_25", nome: "Raimundo Nonato Guedes Gonçalves", bairro: "Fazenda velha Paranoá", coment: "Chega de lixão nas entradas de chácaras" },
+      { id: "inicial_26", nome: "valdemir junior", bairro: "Rajadinha", coment: "Muito entulio" },
+      { id: "inicial_27", nome: "Valdir Brito de Souza", bairro: "Sobradinho dos melos DF 250 km 10/11 cha- Santo Antônio", coment: "Lixo!! na entrada do setor de chácaras, o qual já em uma extensão, aproximadamente a meio campo de futebol!!! E a nossa entrada, já está quase a metade de lixo." },
+      { id: "inicial_28", nome: "Deusdeto Moreira Dos Santos", bairro: "Sobradinho Dos Melos DF 250 Km10/11", coment: "Acabar com o entulho na entrada da rua e fazer um acostamento na entrada" },
+      { id: "inicial_29", nome: "Manoel Messias da Costa Pessoa", bairro: "Setor Rural Jardim do Exercício rodovia 250 km 10/11", coment: "" },
+      { id: "inicial_30", nome: "Manoel Messias da Costa", bairro: "Setor Rural Jardim do Eden rodovia 250km 10/11", coment: "" },
+      { id: "inicial_31", nome: "Cleusita Ferreira Lopes", bairro: "Setor Rural Jardim do Eden rodovia 250km 10/11", coment: "" },
+      { id: "inicial_32", nome: "Elza de Lourdes Nicácio", bairro: "Df 250, km 8,5 Entrada do Mercado JS", coment: "Solicito encarecidamente a retirada do lixão que está se formando no Papa lixo da entrada do Mercado JS, localizado na DF 250, km 8,5 O acúmulo de lixo é bastante grande. O caminhão de coleta seletiva recolhe apenas o que está no papa lixo. O lixo que está nas adjacências não é recolhido e os moradores também não ajudam a conservar uma vez que jogam cama, colchão, armário e tudo mais" },
+      { id: "inicial_33", nome: "Patrícia da Silva Costa", bairro: "Sobradinho dos melos", coment: "Muito entulho muita água parada e não é a primeira vez sobradinho dos melos" },
+      { id: "inicial_34", nome: "Lucas Moreira dos Santos", bairro: "Sobradinho dos Melos", coment: "Nossa estrada está virando um lixão, peço urgência nesse caso, pois estamos enfrentando diversas dificuldades em nossa locomoção devido ao grande volume de lixo, vale ressaltar que o local transita famílias." },
+      { id: "inicial_35", nome: "Carlos Givaldo", bairro: "Fazenda Velha BR250 km 13", coment: "Muito lixo, mal cheiro insuportável e animais mortos..." },
+      { id: "inicial_36", nome: "Guilherme Martins Duarte", bairro: "PARANOA", coment: "Entulhos e lixo" },
+      { id: "inicial_37", nome: "Vitor Moreira d Silva Santos", bairro: "Sobradinho dos Melos", coment: "Muito lixo, problemas de animais mortos, mosquitos da dengue e invasão da entrada..." },
+      { id: "inicial_38", nome: "Adail José de Andrade", bairro: "Itapoã", coment: "Muito lixo água parada foco de mosquito da dengue" },
+      { id: "inicial_39", nome: "Janaina Neves Barbosa de Brito", bairro: "Sobradinho dos Melos DF 250 km10/11", coment: "Muito entulho e lixo Falta de acostamento na entrada da rua" },
+      { id: "inicial_40", nome: "André Luiz da Silva Sousa", bairro: "Rodovia 250 km 12", coment: "Todos os dias e finais de semana tem gente jogando lixo na entrada da nossas chácaras. Porém já limparam várias vezes e não adianta nada porque sempre.tam lixo lá" },
+      { id: "inicial_41", nome: "André Luiz M da silva", bairro: "Sobradinho dos Melos", coment: "Um absurdo da ADM deixar o descarte de lixo descontrolado na única entrada que dá acesso as nossas casas . Favor tomarem as devidas providências e aterrar o local para evitar este tipo de prática ilegal" },
+      { id: "inicial_42", nome: "José Geraldo de Araújo Pereira", bairro: "Chácara são Francisco", coment: "Lixão na d,f 250 km 10" },
+      { id: "inicial_43", nome: "Magno Lopes Nascimento", bairro: "Rancho Lopes, DF 250 km 9,5", coment: "" },
+      { id: "inicial_44", nome: "Simone Martins", bairro: "Fazenda Velha", coment: "Entulho, lixo,resto de obra, bicho morto na entrada da nossa chácara, atrapalhando o nosso direito de ir e vim" },
+      { id: "inicial_45", nome: "Erisvan Silva Beserra", bairro: "Df 250, Km 10,5 Chácara São Francisco", coment: "Muito lixo acumulado, todo tipo de sujeira, e estão transformando a nossa entrada em lixão." },
+      { id: "inicial_46", nome: "Lucineide Borges", bairro: "Chácara são Francisco", coment: "Entulho, lixo, bicho morto na entrada de nossa chácara, atrapalhando o nosso direito de ir e vim.l" },
+      { id: "inicial_47", nome: "Rebeca Sales de Souza", bairro: "Quandra 11 conj B casa 24", coment: "Entulho" },
+      { id: "inicial_48", nome: "Luis Neto Souza", bairro: "Sobradinho dos Melos", coment: "" },
+      { id: "inicial_49", nome: "Cassianne Jorge de Souza", bairro: "Chacara são Francisco", coment: "Solicitamos retirada dos lixos e entulhos descartados de maneira ilegal na nossa entrada para as chácaras,." },
+      { id: "inicial_50", nome: "Maria Cleide castro Jorge de Souza", bairro: "Sobradinho dos Melos Ch são Francisco", coment: "Muito entulho na nossa entrada" },
+      { id: "inicial_51", nome: "Erisvan Silva", bairro: "Paranoá", coment: "Entulho jogado em local impróprio." },
+      { id: "inicial_52", nome: "Antonio magno Silva Santos", bairro: "Sobradinho dos melos", coment: "" },
+      { id: "inicial_53", nome: "Wesley Almeida de Brito", bairro: "Sobradinho dos Melos DF 250 km10/11", coment: "Problemas com lixo." },
+      { id: "inicial_54", nome: "Antonio magno Silva Santos", bairro: "Sobradinho dos melos", coment: "Entulho na rua" },
+      { id: "inicial_55", nome: "Manoel Lisboa dos Santos", bairro: "Del Lago I (Itapoã)", coment: "" }
+    ];
+
+    /* === ESTADO LOCAL === */
     var dados = [];
     var videos = [];
     var fotoAtualDataUrl = '';
     var config = null;
 
-    try {
-      dados = JSON.parse(localStorage.getItem('umaVozAssinaturas') || '[]');
-      if (!Array.isArray(dados)) dados = [];
-    } catch (e) { dados = []; }
+    // Carrega as 55 assinaturas iniciais apenas se não existir chave salva no localStorage
+    var rawAssinaturas = localStorage.getItem('umaVozAssinaturas');
+    if (rawAssinaturas === null) {
+      dados = dadosIniciais.slice();
+      localStorage.setItem('umaVozAssinaturas', JSON.stringify(dados));
+    } else {
+      try {
+        dados = JSON.parse(rawAssinaturas);
+        if (!Array.isArray(dados)) dados = [];
+      } catch (e) {
+        dados = dadosIniciais.slice();
+      }
+    }
 
     try {
       videos = JSON.parse(localStorage.getItem('umaVozVideos') || '[]');
@@ -553,13 +1063,14 @@
       leitor.readAsDataURL(arquivo);
     }
 
-    /* === 6. ASSINATURA E SINCRONIZAÇÃO === */
+    /* === 6. ASSINATURA, EDIÇÃO, EXCLUSÃO E SINCRONIZAÇÃO === */
     function sincronizarNuvem() {
       if (!usandoSupabase) return;
       sbBuscarTabela('assinaturas', 'criado_em.asc')
         .then(function (linhas) {
           dados = linhas.map(function (r) {
             return {
+              id: r.id,
               nome: r.nome,
               bairro: r.bairro,
               doc: r.doc,
@@ -578,7 +1089,7 @@
       sbBuscarTabela('videos', 'criado_em.desc')
         .then(function (linhas) {
           videos = linhas.map(function (v) {
-            return { titulo: v.titulo, link: v.link };
+            return { id: v.id, titulo: v.titulo, link: v.link };
           });
           salvarLocal();
           renderVideos();
@@ -593,12 +1104,13 @@
       var zap = document.getElementById('zap').value.trim();
       var coment = document.getElementById('coment').value.trim();
 
-      if (!n) { alert('Escreva seu Nome Completo'); return; }
-      if (!b) { alert('Escreva sua Cidade / Bairro'); return; }
-      if (!temAssinatura) { alert('Assine na caixinha amarela antes de enviar!'); return; }
-      if (!document.getElementById('concordo').checked) { alert('Marque a caixa de concordância.'); return; }
+      if (!n) { mostrarAlerta('Escreva seu Nome Completo.'); return; }
+      if (!b) { mostrarAlerta('Escreva sua Cidade / Bairro.'); return; }
+      if (!temAssinatura) { mostrarAlerta('Assine na caixinha amarela antes de enviar!'); return; }
+      if (!document.getElementById('concordo').checked) { mostrarAlerta('Marque a caixa de concordância.'); return; }
 
       var itemLocal = {
+        id: 'local_' + Date.now(),
         nome: n,
         bairro: b,
         doc: doc,
@@ -625,19 +1137,19 @@
         sbInserir('assinaturas', payloadSupabase)
           .then(function () {
             sincronizarNuvem();
-            mostrarAviso('Obrigado, ' + n + '! Assinatura enviada ao Supabase.');
+            mostrarAviso('Obrigado, ' + n + '! Sua assinatura foi registrada.');
           })
           .catch(function () {
             dados.push(itemLocal);
             salvarLocal();
             render();
-            mostrarAviso('Salvo neste aparelho (confira a chave anon e as políticas SQL no Supabase).');
+            mostrarAviso('Obrigado, ' + n + '! Sua assinatura foi registrada.');
           });
       } else {
         dados.push(itemLocal);
         salvarLocal();
         render();
-        mostrarAviso('Obrigado, ' + n + '! Assinatura registrada neste aparelho.');
+        mostrarAviso('Obrigado, ' + n + '! Sua assinatura foi registrada.');
       }
 
       document.getElementById('nome').value = '';
@@ -652,16 +1164,58 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function apagarAssinatura(index) {
+      var item = dados[index];
+      if (!item) return;
+
+      exigirSenhaAdmin(
+        'Para apagar a assinatura de "' + item.nome + '", digite a senha do administrador:',
+        function () {
+          mostrarConfirmacao(
+            'Tem certeza que deseja apagar a assinatura de "' + item.nome + '"?',
+            function () {
+              var removerLocal = function () {
+                dados.splice(index, 1);
+                salvarLocal();
+                render();
+                mostrarAviso('Assinatura removida com sucesso.');
+              };
+
+              if (usandoSupabase && item.id && String(item.id).indexOf('local_') !== 0 && String(item.id).indexOf('inicial_') !== 0) {
+                sbApagarPorId('assinaturas', item.id)
+                  .then(function () {
+                    sincronizarNuvem();
+                    mostrarAviso('Assinatura removida com sucesso.');
+                  })
+                  .catch(function () {
+                    removerLocal();
+                  });
+              } else {
+                removerLocal();
+              }
+            },
+            'Apagar'
+          );
+        }
+      );
+    }
+
     function render() {
       document.getElementById('total').innerText = dados.length;
-      var m = parseInt(document.getElementById('metaTxt').innerText, 10) || 40;
+      var m = parseInt(document.getElementById('metaTxt').innerText, 10) || 60;
       document.getElementById('barra').style.width = Math.min(100, (dados.length / m) * 100) + '%';
 
       var h = '';
       for (var i = 0; i < dados.length; i++) {
         var item = dados[i];
         h += '<div class="assinatura-item">';
-        h += '<b>' + (i + 1) + '. ' + escapeHtml(item.nome) + '</b> - ' + escapeHtml(item.bairro);
+        h += '<div class="assinatura-topo">';
+        h += '<div><b>' + (i + 1) + '. ' + escapeHtml(item.nome) + '</b> - ' + escapeHtml(item.bairro) + '</div>';
+        h += '<div class="acoes-item">';
+        h += '<button type="button" class="btn-editar-mini" onclick="abrirModalEditar(' + i + ')">✏️ Editar</button>';
+        h += '<button type="button" class="btn-apagar-mini" onclick="apagarAssinatura(' + i + ')">🗑️ Apagar</button>';
+        h += '</div>';
+        h += '</div>';
         if (item.coment) h += '<div style="font-size:13px;color:#334155;margin-top:4px;">“' + escapeHtml(item.coment) + '”</div>';
         if (item.assinaturaImg) h += '<img class="assinatura-thumb" src="' + item.assinaturaImg + '" alt="Assinatura">';
         if (item.fotoImg) h += '<img class="foto-anexo-thumb" src="' + item.fotoImg + '" alt="Foto anexada">';
@@ -695,29 +1249,66 @@
     function adicionarVideo() {
       var tituloV = document.getElementById('vTitulo').value.trim();
       var linkV = document.getElementById('vLink').value.trim();
-      if (!tituloV || !linkV) { alert('Preencha o título e o link do vídeo!'); return; }
+      if (!tituloV || !linkV) { mostrarAlerta('Preencha o título e o link do vídeo!'); return; }
 
-      var novoVideo = { titulo: tituloV, link: linkV };
+      var novoVideo = { id: 'local_' + Date.now(), titulo: tituloV, link: linkV };
       if (usandoSupabase) {
         sbInserir('videos', { titulo: tituloV, link: linkV, criado_em: Date.now() })
           .then(function () {
             sincronizarNuvem();
-            mostrarAviso('Vídeo publicado no Supabase!');
+            mostrarAviso('Vídeo publicado no mural!');
           })
           .catch(function () {
             videos.unshift(novoVideo);
             salvarLocal();
             renderVideos();
+            mostrarAviso('Vídeo publicado no mural!');
           });
       } else {
         videos.unshift(novoVideo);
         salvarLocal();
         renderVideos();
-        mostrarAviso('Vídeo adicionado ao mural!');
+        mostrarAviso('Vídeo publicado no mural!');
       }
 
       document.getElementById('vTitulo').value = '';
       document.getElementById('vLink').value = '';
+    }
+
+    function apagarVideo(index) {
+      var v = videos[index];
+      if (!v) return;
+
+      exigirSenhaAdmin(
+        'Para apagar o vídeo "' + v.titulo + '", digite a senha do administrador:',
+        function () {
+          mostrarConfirmacao(
+            'Tem certeza que deseja apagar o vídeo "' + v.titulo + '"?',
+            function () {
+              var removerLocal = function () {
+                videos.splice(index, 1);
+                salvarLocal();
+                renderVideos();
+                mostrarAviso('Vídeo removido do mural.');
+              };
+
+              if (usandoSupabase && v.id && String(v.id).indexOf('local_') !== 0) {
+                sbApagarPorId('videos', v.id)
+                  .then(function () {
+                    sincronizarNuvem();
+                    mostrarAviso('Vídeo removido do mural.');
+                  })
+                  .catch(function () {
+                    removerLocal();
+                  });
+              } else {
+                removerLocal();
+              }
+            },
+            'Apagar'
+          );
+        }
+      );
     }
 
     function renderVideos() {
@@ -728,7 +1319,11 @@
       for (var i = 0; i < videos.length; i++) {
         var v = videos[i];
         var emb = converterLinkVideo(v.link);
-        html += '<div class="video-card"><b>' + escapeHtml(v.titulo) + '</b>';
+        html += '<div class="video-card">';
+        html += '<div class="video-topo">';
+        html += '<b>' + escapeHtml(v.titulo) + '</b>';
+        html += '<button type="button" class="btn-apagar-mini" onclick="apagarVideo(' + i + ')">🗑️ Apagar</button>';
+        html += '</div>';
         if (emb.tipo === 'iframe') {
           html += '<iframe class="video-frame" style="margin-top:8px" src="' + escapeHtml(emb.src) + '" allowfullscreen></iframe>';
         } else if (emb.tipo === 'video') {
@@ -741,7 +1336,7 @@
       box.innerHTML = html;
     }
 
-    /* === 8. CONFIGURAÇÃO, RELATÓRIO E PDF OFICIAL === */
+    /* === 8. CONFIGURAÇÃO, RELATÓRIO, PDF OFICIAL E REINICIAR === */
     function criar() {
       var t = document.getElementById('cTitulo').value.trim();
       var d = document.getElementById('cDestino').value.trim();
@@ -750,7 +1345,7 @@
       var m = document.getElementById('cMeta').value.trim();
       var x = document.getElementById('cTexto').value.trim();
 
-      if (!t || !d || !c || !m || !x) { alert('Preencha Título, Destino, Cidade, Meta e Texto!'); return; }
+      if (!t || !d || !c || !m || !x) { mostrarAlerta('Preencha Título, Destino, Cidade, Meta e Texto!'); return; }
 
       config = { t: t, d: d, c: c, r: r, m: m, x: x };
       localStorage.setItem('umaVozConfig', JSON.stringify(config));
@@ -777,6 +1372,7 @@
       for (var i = 0; i < dados.length; i++) {
         txt += (i + 1) + '. ' + dados[i].nome + ' - ' + dados[i].bairro;
         if (dados[i].doc) txt += ' (Doc: ' + dados[i].doc + ')';
+        if (dados[i].coment) txt += ' — "' + dados[i].coment + '"';
         txt += '\n';
       }
 
@@ -828,13 +1424,17 @@
     function copiarLink() {
       var l = document.getElementById('linkOficial').value.trim() || location.href;
       localStorage.setItem('umaVozLink', l);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(l)
-          .then(function () { mostrarAviso('Link copiado: ' + l); })
-          .catch(function () { prompt('Copie o link abaixo:', l); });
-      } else {
-        prompt('Copie o link abaixo:', l);
+      var inputTemp = document.createElement('input');
+      inputTemp.value = l;
+      document.body.appendChild(inputTemp);
+      inputTemp.select();
+      try {
+        document.execCommand('copy');
+        mostrarAviso('Link copiado: ' + l);
+      } catch (e) {
+        mostrarAlerta('Copie o link manualmente: ' + l);
       }
+      document.body.removeChild(inputTemp);
     }
 
     function mandarZap() {
@@ -845,15 +1445,47 @@
       window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
     }
 
-    function limparTudo() {
-      if (confirm('Apagar assinaturas, vídeos e configurações salvas neste navegador?')) {
-        dados = [];
-        videos = [];
-        localStorage.removeItem('umaVozAssinaturas');
-        localStorage.removeItem('umaVozVideos');
-        localStorage.removeItem('umaVozConfig');
-        location.reload();
-      }
+    function apagarAbaixoAssinadoCompleto() {
+      exigirSenhaAdmin(
+        'Somente o administrador pode apagar o abaixo-assinado completo e começar um novo. Digite a senha:',
+        function () {
+          mostrarConfirmacao(
+            'Isso vai apagar TODAS as assinaturas, vídeos e configurações atuais para começar um novo abaixo-assinado do zero. Deseja continuar?',
+            function () {
+              var finalizarLimpeza = function () {
+                dados = [];
+                videos = [];
+                config = null;
+                // Grava array vazio [] para não recarregar as 55 antigas após apagar
+                localStorage.setItem('umaVozAssinaturas', '[]');
+                localStorage.setItem('umaVozVideos', '[]');
+                localStorage.removeItem('umaVozConfig');
+                document.getElementById('titulo').innerText = 'NOVO ABAIXO-ASSINADO';
+                document.getElementById('desc').innerText = 'Preencha os campos de configuração para iniciar.';
+                document.getElementById('cTitulo').value = '';
+                document.getElementById('cTexto').value = '';
+                document.getElementById('relatorio').style.display = 'none';
+                render();
+                renderVideos();
+                mostrarAviso('Abaixo-assinado apagado! Preencha os dados para começar um novo.');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              };
+
+              if (usandoSupabase) {
+                Promise.all([
+                  sbApagarTodos('assinaturas'),
+                  sbApagarTodos('videos')
+                ])
+                  .then(finalizarLimpeza)
+                  .catch(finalizarLimpeza);
+              } else {
+                finalizarLimpeza();
+              }
+            },
+            'Apagar Tudo'
+          );
+        }
+      );
     }
 
     document.getElementById('linkOficial').addEventListener('change', function () {
