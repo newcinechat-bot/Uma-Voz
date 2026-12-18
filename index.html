@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A&amp;C • Uma Voz</title>
+  <title>UNNO • Único administrativo, foco e liderança</title>
   <style>
     /* === ESTILOS GERAIS === */
     * { box-sizing: border-box; }
@@ -12,30 +12,92 @@
       margin: 0;
       background: #eef2f7;
       color: #0f172a;
+      padding-bottom: 24px;
+      overflow-x: hidden;
+    }
+    html {
+      overflow-x: hidden;
     }
     header {
       background: #0f172a;
       color: #fff;
-      padding: 16px 14px;
+      padding: 13px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.22);
+      display: grid;
+      grid-template-columns: 42px 1fr 42px;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-brand {
       text-align: center;
+      min-width: 0;
     }
     header b {
       color: #facc15;
-      font-size: 22px;
+      font-size: 24px;
+      letter-spacing: 2px;
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
+      line-height: 1.05;
+    }
+    header span {
+      font-size: 11px;
+      color: #cbd5e1;
+      font-weight: 600;
+      display: block;
+    }
+    .btn-menu-topo {
+      width: 40px;
+      height: 40px;
+      margin: 0;
+      padding: 0;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .btn-menu-topo:hover {
+      background: rgba(250, 204, 21, 0.16);
+      color: #facc15;
+      opacity: 1;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
     .container {
       max-width: 780px;
       margin: 0 auto;
-      padding-bottom: 32px;
+      padding-bottom: 16px;
     }
+    .aba-view { display: none; }
+    .aba-view.ativa {
+      display: block;
+      animation: tabFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .card {
       background: #fff;
       margin: 12px;
       padding: 16px;
       border-radius: 14px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(15, 23, 42, 0.04);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover {
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
     }
     h2, h3, h4 { margin-top: 0; }
     label {
@@ -53,68 +115,71 @@
       font-size: 15px;
       font-family: inherit;
       background: #fff;
+      color: #0f172a;
     }
     textarea { min-height: 76px; resize: vertical; }
     button {
       width: 100%;
-      padding: 13px;
+      padding: 12px;
       border: 0;
       border-radius: 12px;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
       margin-top: 8px;
-      transition: opacity 0.15s ease;
+      transition: opacity 0.15s ease, transform 0.1s ease;
     }
     button:hover { opacity: 0.92; }
+    button:active { transform: scale(0.99); }
     .green { background: #16a34a; color: #fff; }
     .yellow { background: #facc15; color: #0f172a; }
     .gray { background: #e2e8f0; color: #0f172a; }
     .blue { background: #2563eb; color: #fff; }
-    .dark { background: #1e293b; color: #fff; }
+    .dark { background: #0f172a; color: #fff; }
     .red { background: #dc2626; color: #fff; }
 
-    /* Botões discretos de edição e exclusão individual */
+    /* Botões compactos de ação */
     .acoes-item {
       display: flex;
       gap: 6px;
       align-items: center;
       flex-wrap: wrap;
     }
-    .btn-editar-mini {
+    .btn-editar-mini, .btn-apagar-mini, .btn-info-mini, .btn-zap-mini {
       width: auto;
       padding: 6px 10px;
       font-size: 12px;
       font-weight: 700;
       border-radius: 8px;
-      background: #dbeafe;
-      color: #1e40af;
-      border: 1px solid #bfdbfe;
       margin-top: 0;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      line-height: 1.2;
     }
-    .btn-editar-mini:hover { background: #bfdbfe; }
-    .btn-apagar-mini {
-      width: auto;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      border-radius: 8px;
-      background: #fee2e2;
-      color: #b91c1c;
-      border: 1px solid #fecaca;
-      margin-top: 0;
+    .btn-editar-mini { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
+    .btn-apagar-mini { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    .btn-info-mini { background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; }
+    .btn-zap-mini { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge-parcela {
+      background: #e0e7ff;
+      color: #3730a3;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
       display: inline-block;
+      margin-left: 4px;
     }
-    .btn-apagar-mini:hover { background: #fecaca; }
 
-    /* === BARRA COMPACTA DE ATALHOS RÁPIDOS === */
+    /* === BARRA COMPACTA DE ATALHOS RÁPIDOS (MODELO PÍLULA) === */
     .atalhos-card {
-      background: #fff;
+      background: #f8fafc;
       margin: 10px 12px 0;
       padding: 8px 10px;
       border-radius: 12px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e2e8f0;
     }
     .atalhos-grid {
       display: flex;
@@ -128,24 +193,114 @@
       justify-content: center;
       width: auto;
       margin: 0;
-      padding: 6px 10px;
+      padding: 6px 11px;
       font-size: 11px;
       font-weight: 700;
       border-radius: 999px;
       text-decoration: none;
       line-height: 1;
-      transition: opacity 0.15s ease;
+      background: #fff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-    .atalho-btn:hover { opacity: 0.85; }
-    .at-zap { background: #dcfce7; color: #166534; }
-    .at-insta { background: #fce7f3; color: #9d174d; }
-    .at-fb { background: #dbeafe; color: #1e40af; }
-    .at-tt { background: #f1f5f9; color: #0f172a; }
-    .at-samu { background: #fee2e2; color: #991b1b; }
-    .at-pm { background: #e0e7ff; color: #3730a3; }
-    .at-neo { background: #fef9c3; color: #854d0e; }
+    .atalho-btn:hover {
+      background: #0f172a;
+      color: #facc15;
+      border-color: #0f172a;
+      opacity: 1;
+    }
+    .at-zap, .at-insta, .at-fb, .at-tt, .at-samu, .at-pm, .at-neo {
+      background: #fff;
+      color: #334155;
+    }
 
-    /* === META E ASSINATURA === */
+    /* === FAIXA ROLANTE DE ANÚNCIOS (CLASSIFICADOS DE SERVIÇOS) === */
+    .ticker-wrap {
+      margin: 8px 12px 0;
+      background: #fff;
+      color: #334155;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+    }
+    .ticker-label {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-right: 1px solid #e2e8f0;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 8px 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+    .ticker-viewport {
+      overflow: hidden;
+      white-space: nowrap;
+      flex: 1;
+      padding: 7px 0;
+    }
+    .ticker-track {
+      display: inline-block;
+      white-space: nowrap;
+      padding-left: 100%;
+      animation: marqueeScroll 22s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+    .ticker-item {
+      display: inline-block;
+      margin-right: 36px;
+      font-size: 12px;
+      color: #475569;
+      cursor: pointer;
+    }
+    .ticker-item b { color: #0f172a; }
+    .ticker-item span { color: #64748b; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* === BANNER DE FEEDBACK === */
+    .ok {
+      background: #dcfce7;
+      color: #14532d;
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: none;
+      margin: 8px 12px 0;
+      font-weight: 700;
+      font-size: 13px;
+      border-left: 4px solid #16a34a;
+      animation: toastSlide 0.22s ease-out;
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === BARRA DE PROGRESSO E ASSINATURAS === */
+    .barra-fundo {
+      background: #e2e8f0;
+      height: 14px;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .barra-progresso {
+      background: linear-gradient(90deg, #15803d, #22c55e);
+      height: 14px;
+      width: 0%;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* === BARRA DE PROGRESSO E ASSINATURAS === */
     .barra-fundo {
       background: #e2e8f0;
       height: 14px;
@@ -159,22 +314,12 @@
       width: 0%;
       transition: width 0.25s ease;
     }
-    #canvas {
+    canvas.assinatura-pad {
       border: 2px dashed #eab308;
       background: #fefce8;
       border-radius: 10px;
       width: 100%;
-      height: 130px;
-      touch-action: none;
-      display: block;
-      margin-top: 6px;
-    }
-    #editCanvas {
-      border: 2px dashed #eab308;
-      background: #fefce8;
-      border-radius: 10px;
-      width: 100%;
-      height: 120px;
+      height: 125px;
       touch-action: none;
       display: block;
       margin-top: 6px;
@@ -186,6 +331,7 @@
       margin-top: 8px;
       display: none;
       border: 1px solid #cbd5e1;
+      object-fit: cover;
     }
     .checkbox-linha {
       display: flex;
@@ -193,20 +339,57 @@
       gap: 8px;
       margin-top: 10px;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
     }
     .checkbox-linha input { width: auto; margin: 0; }
-    .ok {
-      background: #dcfce7;
-      color: #14532d;
-      padding: 10px 12px;
-      border-radius: 10px;
-      display: none;
-      margin-top: 10px;
-      font-weight: 700;
+    .lista-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
     }
-
-    /* === LISTA DE ASSINATURAS E MURAL DE VÍDEOS === */
+    .lista-header h4 { margin: 0; }
+    .btn-toggle-lista {
+      width: auto;
+      margin: 0;
+      padding: 6px 10px;
+      font-size: 12px;
+      line-height: 1;
+      border-radius: 999px;
+      background: transparent;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .btn-toggle-lista:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+      opacity: 1;
+    }
+    .btn-lixeira-icone {
+      width: 32px;
+      height: 32px;
+      margin: 0;
+      padding: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .btn-lixeira-icone:hover {
+      background: #fee2e2;
+      color: #b91c1c;
+      opacity: 1;
+    }
     .assinatura-item {
       padding: 10px 0;
       border-bottom: 1px solid #e2e8f0;
@@ -236,7 +419,20 @@
       margin-left: 8px;
       vertical-align: top;
       border: 1px solid #cbd5e1;
+      object-fit: cover;
     }
+    .vazio-box {
+      background: #f8fafc;
+      color: #64748b;
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px dashed #cbd5e1;
+    }
+
+    /* === VÍDEOS === */
     .video-card {
       border: 1px solid #e2e8f0;
       border-radius: 10px;
@@ -270,7 +466,495 @@
       line-height: 1.45;
     }
 
-    /* === MODAIS PRÓPRIOS (SEM ALERT/CONFIRM) === */
+    /* === METAS A CUMPRIR === */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 10px 0;
+    }
+    @media (min-width: 560px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .kpi-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .kpi-box .kpi-val {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f172a;
+      display: block;
+    }
+    .kpi-box .kpi-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+    }
+    .kpi-box.destaque {
+      background: #dcfce7;
+      border-color: #86efac;
+    }
+    .kpi-box.destaque .kpi-val { color: #166534; }
+    .pagador-item {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .pagador-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge-pago {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
+      display: inline-block;
+    }
+    .ideia-item {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* === SERVIÇOS (DIRETÓRIO DE PROFISSIONAIS) === */
+    .prof-card {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .prof-foto {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+      background: #e2e8f0;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .prof-foto-placeholder {
+      width: 84px;
+      height: 84px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      padding: 6px;
+      flex-shrink: 0;
+    }
+    .prof-info {
+      flex: 1;
+      min-width: 190px;
+    }
+    .prof-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin: 4px 0 6px;
+    }
+    .prof-detalhes {
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    /* === SALA DE BATE-PAPO ESTILO WHATSAPP === */
+    .chat-shell {
+      background: #efeae2;
+      margin: 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 210px);
+      min-height: 460px;
+      max-height: 740px;
+    }
+    .chat-header {
+      background: #075e54;
+      color: #fff;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .chat-header-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .chat-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+    .chat-title b { display: block; font-size: 14px; line-height: 1.2; }
+    .chat-title small { font-size: 11px; color: #d1fae5; }
+    .chat-header-actions { display: flex; gap: 6px; }
+    .chat-icon-btn {
+      width: auto;
+      margin: 0;
+      padding: 6px 9px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      font-size: 13px;
+    }
+    .chat-search-bar {
+      background: #fff;
+      padding: 6px 10px;
+      border-bottom: 1px solid #cbd5e1;
+      display: none;
+    }
+    .chat-search-bar.aberto { display: block; }
+    .chat-search-bar input { margin: 0; padding: 8px 10px; font-size: 13px; }
+    .chat-pinned-bar {
+      background: #fef9c3;
+      color: #713f12;
+      padding: 7px 12px;
+      font-size: 12px;
+      border-bottom: 1px solid #fde047;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .chat-pinned-bar.ativo { display: flex; }
+    .chat-rules-bar {
+      background: #f8fafc;
+      color: #334155;
+      padding: 6px 12px;
+      font-size: 11px;
+      border-bottom: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .chat-rules-bar b { color: #0f172a; }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .msg-row { display: flex; flex-direction: column; max-width: 84%; }
+    .msg-row.eu { align-self: flex-end; }
+    .msg-row.outro { align-self: flex-start; }
+    .msg-bubble {
+      padding: 8px 11px;
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+      word-wrap: break-word;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .msg-row.eu .msg-bubble { background: #d9fdd3; border-top-right-radius: 2px; }
+    .msg-row.outro .msg-bubble { background: #fff; border-top-left-radius: 2px; }
+    .msg-author { font-size: 11px; font-weight: 800; color: #075e54; margin-bottom: 2px; }
+    .msg-quote {
+      background: rgba(15, 23, 42, 0.06);
+      border-left: 3px solid #16a34a;
+      padding: 4px 7px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+    .msg-mention { background: #dbeafe; color: #1d4ed8; padding: 0 4px; border-radius: 4px; font-weight: 700; }
+    .msg-img { max-width: 100%; max-height: 220px; border-radius: 8px; margin-top: 5px; display: block; }
+    .msg-audio-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.06);
+      padding: 7px 10px;
+      border-radius: 99px;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .msg-meta {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      color: #64748b;
+      margin-top: 3px;
+    }
+    .msg-ticks { color: #0284c7; font-weight: 900; }
+    .msg-reactions { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 3px; }
+    .reaction-pill {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 99px;
+      padding: 2px 6px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .msg-tools { display: flex; gap: 4px; margin-top: 3px; flex-wrap: wrap; }
+    .msg-tool-btn {
+      width: auto;
+      margin: 0;
+      padding: 2px 6px;
+      font-size: 10px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.85);
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      font-weight: 700;
+    }
+    .chat-reply-preview, .chat-attach-preview, .chat-mention-popup, .chat-emoji-picker {
+      background: #fff;
+      border-top: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      font-size: 12px;
+      display: none;
+    }
+    .chat-reply-preview.aberto,
+    .chat-attach-preview.aberto,
+    .chat-mention-popup.aberto,
+    .chat-emoji-picker.aberto { display: block; }
+    .mention-chip {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin: 2px 4px 2px 0;
+      cursor: pointer;
+    }
+    .emoji-btn {
+      width: auto;
+      margin: 2px;
+      padding: 5px 7px;
+      font-size: 18px;
+      line-height: 1;
+      background: transparent;
+      border-radius: 8px;
+    }
+    .emoji-btn:hover {
+      background: #f1f5f9;
+      opacity: 1;
+    }
+    .chat-input-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      background: #f0f2f5;
+      border-top: 1px solid #cbd5e1;
+    }
+    .chat-input-bar input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 14px;
+    }
+    .chat-circle-btn {
+      width: 38px;
+      height: 38px;
+      margin: 0;
+      padding: 0;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #fff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      line-height: 1;
+    }
+    .chat-circle-btn:hover {
+      background: #e2e8f0;
+      opacity: 1;
+    }
+    .chat-circle-btn.enviar {
+      background: #075e54;
+      color: #fff;
+      border-color: #075e54;
+    }
+    .chat-circle-btn.enviar:hover {
+      background: #064e46;
+    }
+    .chat-circle-btn.gravando {
+      background: #dc2626;
+      color: #fff;
+      border-color: #dc2626;
+      animation: pulseRec 1s infinite;
+    }
+    @keyframes pulseRec {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    /* === MENU LATERAL HAMBÚRGUER (DRAWER) === */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+      z-index: 9500;
+    }
+    .drawer-overlay.aberto {
+      display: block;
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(300px, 84vw);
+      max-width: 100%;
+      background: #fff;
+      color: #0f172a;
+      padding: 18px 14px;
+      box-shadow: 8px 0 28px rgba(15, 23, 42, 0.22);
+      transform: translate3d(-100%, 0, 0);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+      z-index: 9501;
+    }
+    .drawer-overlay.aberto .drawer-panel {
+      transform: translate3d(0, 0, 0);
+    }
+    .drawer-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 6px;
+    }
+    .drawer-topo b {
+      font-size: 18px;
+      letter-spacing: 1.5px;
+      color: #0f172a;
+    }
+    .drawer-topo small {
+      display: block;
+      font-size: 11px;
+      color: #64748b;
+    }
+    .drawer-fechar {
+      width: 34px;
+      height: 34px;
+      margin: 0;
+      padding: 0;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 15px;
+      line-height: 1;
+    }
+    .drawer-secao {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #64748b;
+      margin: 10px 4px 2px;
+    }
+    .drawer-item {
+      width: 100%;
+      margin: 0;
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: transparent;
+      color: #1e293b;
+      border: 1px solid transparent;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-item:hover {
+      background: #f1f5f9;
+      opacity: 1;
+    }
+    .drawer-item.ativo {
+      background: #0f172a;
+      color: #facc15;
+      border-color: #0f172a;
+    }
+    .drawer-item.sutil {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      color: #334155;
+    }
+
+    /* === MODAIS PRÓPRIOS === */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -285,22 +969,15 @@
     .modal-box {
       background: #fff;
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
+      max-height: 92vh;
+      overflow-y: auto;
       border-radius: 14px;
       padding: 18px;
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
     }
-    .modal-box h4 {
-      margin: 0 0 8px 0;
-      font-size: 17px;
-      color: #0f172a;
-    }
-    .modal-box p {
-      margin: 0 0 12px 0;
-      font-size: 14px;
-      color: #334155;
-      line-height: 1.45;
-    }
+    .modal-box h4 { margin: 0 0 8px 0; font-size: 17px; color: #0f172a; }
+    .modal-box p { margin: 0 0 12px 0; font-size: 14px; color: #334155; line-height: 1.45; }
     .modal-erro {
       color: #b91c1c;
       background: #fee2e2;
@@ -311,17 +988,20 @@
       margin-top: 6px;
       display: none;
     }
-    .modal-botoes {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
+    .modal-botoes { display: flex; gap: 8px; margin-top: 12px; }
     .modal-botoes button { margin-top: 0; }
+    .modal-foto-grande {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #0f172a;
+    }
 
-    /* === ÁREA DE IMPRESSÃO / PDF OFICIAL === */
+    /* === IMPRESSÃO / PDF OFICIAL === */
     #areaImpressao { display: none; }
-
     @media print {
+      body { padding-bottom: 0; }
       body * { visibility: hidden; }
       #areaImpressao, #areaImpressao * { visibility: visible; }
       #areaImpressao {
@@ -335,41 +1015,70 @@
         color: #000;
         font-family: Arial, Helvetica, sans-serif;
       }
-      .print-tabela {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 14px;
-        font-size: 12px;
-      }
-      .print-tabela th, .print-tabela td {
-        border: 1px solid #334155;
-        padding: 6px 8px;
-        text-align: left;
-        vertical-align: middle;
-      }
-      .print-assinatura-img {
-        height: 36px;
-        max-width: 110px;
-      }
-      .print-fotos-grid {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 12px;
-      }
-      .print-fotos-grid img {
-        max-width: 220px;
-        max-height: 160px;
-        border: 1px solid #475569;
+      .print-tabela { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 12px; }
+      .print-tabela th, .print-tabela td { border: 1px solid #334155; padding: 6px 8px; text-align: left; vertical-align: middle; }
+      .print-assinatura-img { height: 36px; max-width: 110px; }
+      .print-fotos-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+      .print-fotos-grid img { max-width: 220px; max-height: 160px; border: 1px solid #475569; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .aba-view.ativa, .ok, .barra-progresso, .ticker-track, .chat-circle-btn.gravando {
+        animation: none !important;
+        transition: none !important;
       }
     }
   </style>
 </head>
 <body>
   <header>
-    <b>A&amp;C • Uma Voz</b>
-    <span>Abaixo-Assinado Oficial da Comunidade</span>
+    <button type="button" class="btn-menu-topo" aria-label="Abrir menu lateral" title="Menu" onclick="abrirDrawer()">☰</button>
+    <div class="header-brand">
+      <b>UNNO</b>
+      <span>Único administrativo, foco e liderança</span>
+    </div>
+    <span aria-hidden="true"></span>
   </header>
+
+  <!-- MENU LATERAL HAMBÚRGUER -->
+  <div id="drawerOverlay" class="drawer-overlay" onclick="fecharDrawer()">
+    <aside class="drawer-panel" role="navigation" aria-label="Menu principal" onclick="event.stopPropagation()">
+      <div class="drawer-topo">
+        <div>
+          <b>UNNO</b>
+          <small>Navegação e backups</small>
+        </div>
+        <button type="button" class="drawer-fechar" aria-label="Fechar menu" onclick="fecharDrawer()">✕</button>
+      </div>
+
+      <div class="drawer-secao">Seções</div>
+      <button type="button" id="navAbaixo" class="drawer-item ativo" onclick="trocarAba('abaAbaixo', 'navAbaixo')">
+        <span>Abaixo-Assinado</span>
+        <span>→</span>
+      </button>
+      <button type="button" id="navMetas" class="drawer-item" onclick="trocarAba('abaMetas', 'navMetas')">
+        <span>Metas a cumprir</span>
+        <span>→</span>
+      </button>
+      <button type="button" id="navServicos" class="drawer-item" onclick="trocarAba('abaServicos', 'navServicos')">
+        <span>Serviços</span>
+        <span>→</span>
+      </button>
+      <button type="button" id="navChat" class="drawer-item" onclick="trocarAba('abaChat', 'navChat')">
+        <span>Bate-Papo</span>
+        <span>→</span>
+      </button>
+
+      <div class="drawer-secao">Dados e Backup</div>
+      <button type="button" class="drawer-item sutil" onclick="fecharDrawer(); exportarBackupJSON();">
+        <span>Exportar Backup (.json)</span>
+        <span>↓</span>
+      </button>
+      <button type="button" class="drawer-item sutil" onclick="fecharDrawer(); document.getElementById('importBackupInput').click();">
+        <span>Restaurar Backup (.json)</span>
+        <span>↑</span>
+      </button>
+    </aside>
+  </div>
 
   <div class="container">
     <!-- ATALHOS RÁPIDOS COMPACTOS -->
@@ -385,124 +1094,289 @@
       </div>
     </div>
 
-    <!-- LINK OFICIAL -->
-    <div class="card">
-      <label for="linkOficial">🔗 LINK OFICIAL - Cole aqui o link gerado do GitHub:</label>
-      <input id="linkOficial" type="url" placeholder="Ex: https://newcinechat-bot.github.io/Uma-Voz/">
-      <button type="button" class="blue" onclick="copiarLink()">📋 COPIAR MEU LINK OFICIAL</button>
-      <div id="ok" class="ok">Pronto!</div>
-    </div>
-
-    <!-- CABEÇALHO DO ABAIXO-ASSINADO -->
-    <div class="card">
-      <h2 id="titulo">CHEGA DE LIXO E ENTULHO NA ENTRADA DE NOSSAS CASAS!</h2>
-      <p id="desc">Pedimos limpeza, fiscalização e proibição de descarte irregular.</p>
-      <p>
-        <b>Para:</b> <span id="destinoTxt">Administração Regional do Paranoá</span><br>
-        <b>Cidade:</b> <span id="cidadeTxt">Paranoá - DF</span> |
-        <b>Meta:</b> <span id="metaTxt">60</span> |
-        <b>Já temos:</b> <span id="total">0</span>
-      </p>
-      <div class="barra-fundo">
-        <div id="barra" class="barra-progresso"></div>
+    <!-- FAIXA ROLANTE DE ANÚNCIOS DE PROFISSIONAIS -->
+    <div class="ticker-wrap" title="Passe o mouse para pausar">
+      <div class="ticker-label">Serviços</div>
+      <div class="ticker-viewport">
+        <div id="tickerTrack" class="ticker-track"></div>
       </div>
-      <button type="button" class="dark" onclick="imprimirPDF()">🖨️ BAIXAR / IMPRIMIR PDF OFICIAL</button>
     </div>
 
-    <!-- FORMULÁRIO DE ASSINATURA + FOTO -->
-    <div class="card">
-      <h3>✍️ Assinar Agora</h3>
+    <!-- FEEDBACK -->
+    <div id="ok" class="ok"></div>
 
-      <label for="nome">Nome Completo *</label>
-      <input id="nome" type="text" placeholder="Seu nome completo">
+    <!-- =========================================================
+         ABA 1: ABAIXO-ASSINADO
+         ========================================================= -->
+    <section id="abaAbaixo" class="aba-view ativa">
+      <div class="card">
+        <label for="linkOficial">Link Oficial (GitHub Pages)</label>
+        <input id="linkOficial" type="url" placeholder="Cole o link oficial da página">
+        <button type="button" class="blue" onclick="copiarLink()">Copiar Link Oficial</button>
+      </div>
 
-      <label for="bairro">Cidade / Bairro *</label>
-      <input id="bairro" type="text" placeholder="Ex: Paranoá / Quadra 4">
+      <div class="card">
+        <h2 id="titulo">Abaixo-Assinado Oficial</h2>
+        <p id="desc" style="color:#334155">Configure o título, texto e destinatário na seção de edição abaixo.</p>
+        <p class="tabular-nums" style="font-size:14px">
+          <b>Para:</b> <span id="destinoTxt">Não definido</span><br>
+          <b>Cidade:</b> <span id="cidadeTxt">Não definida</span> |
+          <b>Meta:</b> <span id="metaTxt">0</span> |
+          <b>Já temos:</b> <span id="total">0</span>
+        </p>
+        <div class="barra-fundo"><div id="barra" class="barra-progresso"></div></div>
+        <label class="checkbox-linha" for="filtroPdfEvidencias">
+          <input type="checkbox" id="filtroPdfEvidencias">
+          <span>PDF: incluir apenas registros com foto / comprovante</span>
+        </label>
+        <button type="button" class="dark" onclick="imprimirPDF()">Baixar / Imprimir PDF Oficial</button>
+      </div>
 
-      <label for="doc">Documento - só últimos 4 dígitos</label>
-      <input id="doc" type="text" maxlength="4" placeholder="Ex: 6320">
+      <div class="card">
+        <h3>Assinar Agora</h3>
+        <label for="nome">Nome Completo *</label>
+        <input id="nome" type="text" placeholder="Digite seu nome completo">
 
-      <label for="zap">WhatsApp</label>
-      <input id="zap" type="tel" placeholder="Ex: 619993479723">
+        <label for="bairro">Cidade / Bairro *</label>
+        <input id="bairro" type="text" placeholder="Digite sua cidade ou bairro">
 
-      <label for="coment">Comentário</label>
-      <textarea id="coment" placeholder="Relate o problema na rua, entulho, iluminação, etc."></textarea>
+        <label for="doc">Documento (últimos 4 dígitos)</label>
+        <input id="doc" type="text" maxlength="4" placeholder="Últimos 4 dígitos">
 
-      <label for="fotoInput">📷 Anexar Foto do Local (opcional — vai junto no PDF)</label>
-      <input id="fotoInput" type="file" accept="image/*" onchange="processarFoto(event)">
-      <img id="previewFoto" class="preview-foto" alt="Prévia da foto anexada">
+        <label for="zap">WhatsApp</label>
+        <input id="zap" type="tel" placeholder="DDD + número">
 
-      <label for="canvas">✍️ Assine com o dedo ou mouse aqui *</label>
-      <canvas id="canvas" width="600" height="130"></canvas>
-      <button type="button" class="gray" onclick="limparAssinatura()">🧹 APAGAR E ASSINAR DE NOVO</button>
+        <label for="coment">Comentário</label>
+        <textarea id="coment" placeholder="Escreva seu relato ou apoio"></textarea>
 
-      <label class="checkbox-linha" for="concordo">
-        <input type="checkbox" id="concordo" checked>
-        <span>Concordo em assinar este abaixo-assinado.</span>
-      </label>
+        <label for="fotoInput">Anexar Foto do Local (opcional)</label>
+        <input id="fotoInput" type="file" accept="image/*" onchange="processarFoto(event)">
+        <img id="previewFoto" class="preview-foto" alt="Prévia da foto">
 
-      <button type="button" class="green" onclick="assinar()">✍️ ASSINAR AGORA</button>
+        <label for="canvas">Assinatura Digital *</label>
+        <canvas id="canvas" class="assinatura-pad" width="600" height="125"></canvas>
+        <button type="button" class="gray" onclick="limparAssinatura()">Limpar Assinatura</button>
 
-      <h4>Assinaturas registradas:</h4>
-      <div id="lista">Nenhuma ainda.</div>
+        <label class="checkbox-linha" for="concordo">
+          <input type="checkbox" id="concordo" checked>
+          <span>Concordo em assinar este abaixo-assinado.</span>
+        </label>
 
-      <button type="button" class="green" onclick="mandarZap()">💬 MANDAR NO WHATSAPP</button>
-    </div>
+        <button type="button" class="green" onclick="assinar()">ASSINAR AGORA</button>
+      </div>
 
-    <!-- MURAL DE VÍDEOS DA MANIFESTAÇÃO -->
-    <div class="card">
-      <h3>🎥 Vídeos da Manifestação</h3>
-      <p style="font-size:13px;color:#475569;margin-top:0">
-        Cole links do YouTube, Google Drive ou vídeo direto (.mp4) para reunir os registros em vídeo da comunidade.
-      </p>
+      <div class="card">
+        <div class="lista-header">
+          <h4>Assinaturas Registradas (<span id="totalLista" class="tabular-nums">0</span>)</h4>
+          <button type="button" id="btnToggleLista" class="btn-toggle-lista" aria-label="Alternar lista de assinaturas" title="Recolher ou expandir assinaturas" onclick="alternarListaAssinaturas()">▾</button>
+        </div>
+        <input id="buscaAssinatura" type="text" placeholder="Buscar por nome ou bairro..." oninput="render()">
+        <div id="lista"></div>
+        <button type="button" class="green" onclick="mandarZap()">Mandar no WhatsApp</button>
+      </div>
+<!-- ... existing code -->
+        <button type="button" class="yellow" onclick="criar()">Atualizar Abaixo-Assinado</button>
+        <button type="button" class="blue" onclick="gerarRelatorio()">Gerar Resumo em Texto</button>
+        <div id="relatorio" class="relatorio-box"></div>
+        <input id="importBackupInput" type="file" accept=".json,application/json" style="display:none" onchange="importarBackupJSON(event)">
 
-      <label for="vTitulo">Título ou relato curto do vídeo *</label>
-      <input id="vTitulo" type="text" placeholder="Ex: Entulho acumulado na entrada da quadra">
+        <button type="button" class="red" onclick="apagarAbaixoAssinadoCompleto()">Apagar Abaixo-Assinado e Começar Novo</button>
+      </div>
+    </section>
 
-      <label for="vLink">Link do vídeo (YouTube, Google Drive ou .mp4) *</label>
-      <input id="vLink" type="url" placeholder="https://...">
+    <!-- =========================================================
+         ABA 2: METAS A CUMPRIR
+         ========================================================= -->
+    <section id="abaMetas" class="aba-view">
+      <div class="card">
+        <h2>Metas a Cumprir</h2>
+        <div class="kpi-grid tabular-nums">
+          <div class="kpi-box">
+            <span class="kpi-val" id="metaValorTotalTxt">R$ 0,00</span>
+            <span class="kpi-lbl">Valor Total</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-val" id="metaValorParcelaTxt">R$ 0,00</span>
+            <span class="kpi-lbl">Valor Parcelado</span>
+          </div>
+          <div class="kpi-box destaque">
+            <span class="kpi-val" id="metaQtdPagantesTxt">0</span>
+            <span class="kpi-lbl">Total de Pagantes</span>
+          </div>
+          <div class="kpi-box destaque">
+            <span class="kpi-val" id="metaArrecadadoTxt">R$ 0,00</span>
+            <span class="kpi-lbl">Valor Arrecadado</span>
+          </div>
+        </div>
 
-      <button type="button" class="blue" onclick="adicionarVideo()">➕ PUBLICAR VÍDEO NO MURAL</button>
-      <div id="listaVideos">Nenhum vídeo publicado ainda.</div>
-    </div>
+        <h4 id="metaNomeAtualTxt" style="margin:8px 0 4px">Nenhuma meta definida</h4>
+        <div id="metaObsAtualTxt" style="font-size:13px;color:#475569">Configure a meta compartilhada abaixo.</div>
+        <div class="barra-fundo"><div id="metaBarra" class="barra-progresso"></div></div>
 
-    <!-- CONFIGURAÇÃO E RELATÓRIO -->
-    <div class="card">
-      <h3>⚙️ Criar / Editar Abaixo-Assinado Oficial</h3>
+        <div class="acoes-item" style="margin-top:12px">
+          <button type="button" class="dark" style="flex:2;margin-top:0" onclick="abrirConfigMeta()">Configurar Meta Atual</button>
+          <button type="button" class="blue" style="flex:1;margin-top:0" onclick="copiarResumoMeta()">Copiar Resumo</button>
+        </div>
+      </div>
 
-      <label for="cTitulo">Título *</label>
-      <input id="cTitulo" type="text" value="CHEGA DE LIXO E ENTULHO NA ENTRADA DE NOSSAS CASAS!">
+      <div class="card">
+        <h3>Registrar Pagamento da Meta</h3>
+        <label for="mNome">Nome Completo *</label>
+        <input id="mNome" type="text" placeholder="Digite seu nome completo">
 
-      <label for="cDestino">Destino *</label>
-      <input id="cDestino" type="text" value="Administração Regional do Paranoá">
+        <label for="mTel">Telefone / WhatsApp *</label>
+        <input id="mTel" type="tel" placeholder="DDD + número">
 
-      <label for="cCidade">Cidade *</label>
-      <input id="cCidade" type="text" value="Paranoá - DF">
+        <label for="mValorPago">Valor Pago (R$) *</label>
+        <input id="mValorPago" type="number" step="0.01" min="0" placeholder="0.00">
 
-      <label for="cRep">Representante</label>
-      <input id="cRep" type="text" placeholder="Seu nome">
+        <label for="mStatusParcela">Status / Parcela (opcional)</label>
+        <input id="mStatusParcela" type="text" maxlength="24" placeholder="Ex: 1/3, 2/3, Quitado">
 
-      <label for="cMeta">Meta *</label>
-      <input id="cMeta" type="number" min="1" value="60">
+        <label for="mComprovante">Anexar Comprovante de Pagamento (imagem)</label>
+        <input id="mComprovante" type="file" accept="image/*" onchange="processarComprovante(event)">
+        <img id="previewComprovante" class="preview-foto" alt="Prévia do comprovante">
 
-      <label for="cTexto">Texto *</label>
-      <textarea id="cTexto">Saúde, limpeza e acesso livre são direitos de todos os moradores.</textarea>
+        <label for="metaCanvas">Assinatura Digital *</label>
+        <canvas id="metaCanvas" class="assinatura-pad" width="600" height="120"></canvas>
+        <button type="button" class="gray" onclick="limparAssinaturaMeta()">Limpar Assinatura</button>
 
-      <button type="button" class="yellow" onclick="criar()">+ ATUALIZAR ABAIXO-ASSINADO OFICIAL</button>
-      <button type="button" class="blue" onclick="gerarRelatorio()">📄 GERAR RESUMO EM TEXTO</button>
+        <button type="button" class="green" onclick="registrarPagamentoMeta()">Salvar Pagamento</button>
+      </div>
 
-      <div id="relatorio" class="relatorio-box"></div>
+      <div class="card">
+        <div class="lista-header">
+          <h4>Lista de Pagantes (<span id="metaListaCount" class="tabular-nums">0</span>)</h4>
+          <button type="button" class="btn-lixeira-icone" title="Limpar lista de metas" aria-label="Limpar lista de metas" onclick="apagarTodaListaMetas()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+            </svg>
+          </button>
+        </div>
+        <div id="listaPagantes"></div>
+      </div>
 
-      <button type="button" class="red" onclick="apagarAbaixoAssinadoCompleto()">🗑️ APAGAR ABAIXO-ASSINADO E COMEÇAR NOVO</button>
-    </div>
+      <div class="card">
+        <h3>Ideias e Opiniões para Novas Metas</h3>
+        <label for="ideiaAutor">Seu Nome *</label>
+        <input id="ideiaAutor" type="text" placeholder="Digite seu nome">
+        <label for="ideiaTexto">Sua ideia ou sugestão *</label>
+        <textarea id="ideiaTexto" placeholder="Descreva sua sugestão de meta"></textarea>
+        <button type="button" class="blue" onclick="adicionarIdeiaMeta()">Enviar Ideia</button>
+        <div id="listaIdeias" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABA 3: SERVIÇOS (DIRETÓRIO DE PROFISSIONAIS)
+         ========================================================= -->
+    <section id="abaServicos" class="aba-view">
+      <div class="card">
+        <h3>Cadastrar Profissional / Serviço</h3>
+        <label for="sNome">Nome Completo *</label>
+        <input id="sNome" type="text" placeholder="Digite seu nome completo">
+
+        <label for="sTel">Telefone / WhatsApp *</label>
+        <input id="sTel" type="tel" placeholder="DDD + número">
+
+        <label for="sEmail">E-mail *</label>
+        <input id="sEmail" type="email" placeholder="seu@email.com">
+
+        <label for="sProf">Profissão / Especialidade *</label>
+        <input id="sProf" type="text" placeholder="Ex: Eletricista, Pedreiro, Diarista">
+
+        <label for="sFoto">Foto do Trabalho / Serviço (opcional)</label>
+        <input id="sFoto" type="file" accept="image/*" onchange="processarFotoServico(event)">
+        <img id="previewFotoServico" class="preview-foto" alt="Prévia da foto do serviço">
+
+        <button type="button" class="green" onclick="cadastrarServico()">CADASTRAR SERVIÇO</button>
+      </div>
+
+      <div class="card">
+        <div class="lista-header">
+          <h4>Profissionais Cadastrados (<span id="totalServicos" class="tabular-nums">0</span>)</h4>
+          <button type="button" class="btn-apagar-mini" onclick="apagarTodosServicos()">Apagar Lista</button>
+        </div>
+        <input id="buscaServico" type="text" placeholder="Buscar por nome ou profissão..." oninput="renderServicos()">
+        <div id="listaServicos"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABA 4: BATE-PAPO
+         ========================================================= -->
+    <section id="abaChat" class="aba-view">
+      <div class="chat-shell">
+        <div class="chat-header">
+          <div class="chat-header-info">
+            <div class="chat-avatar">UNNO</div>
+            <div class="chat-title">
+              <b>UNNO • Bate-Papo</b>
+              <small id="chatUserTxt">Usuário: Morador</small>
+            </div>
+          </div>
+          <div class="chat-header-actions">
+            <button type="button" class="chat-icon-btn" title="Buscar mensagens" onclick="toggleBuscaChat()">🔍</button>
+            <button type="button" class="chat-icon-btn" title="Alterar seu nome" onclick="alterarNomeChat()">👤</button>
+          </div>
+        </div>
+
+        <div id="chatSearchBar" class="chat-search-bar">
+          <input id="chatSearchInput" type="text" placeholder="Buscar na conversa..." oninput="renderChat()">
+        </div>
+
+        <div id="chatRulesBar" class="chat-rules-bar">
+          <span><b>Regras UNNO:</b> Respeito mútuo, foco na comunidade e sem spam.</span>
+          <button type="button" class="msg-tool-btn" onclick="ocultarRegrasChat()">Ocultar</button>
+        </div>
+
+        <div id="chatPinnedBar" class="chat-pinned-bar">
+          <span id="chatPinnedTxt"></span>
+          <button type="button" class="btn-apagar-mini" style="padding:2px 6px" onclick="desafixarMensagem()">✕</button>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <div id="chatMentionPopup" class="chat-mention-popup"></div>
+
+        <div id="chatReplyPreview" class="chat-reply-preview">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span id="chatReplyTxt"></span>
+            <button type="button" class="msg-tool-btn" onclick="cancelarResposta()">✕</button>
+          </div>
+        </div>
+
+        <div id="chatAttachPreview" class="chat-attach-preview">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span id="chatAttachName">Imagem anexada</span>
+            <button type="button" class="msg-tool-btn" onclick="cancelarAnexoChat()">✕</button>
+          </div>
+        </div>
+
+        <div id="chatEmojiPicker" class="chat-emoji-picker"></div>
+
+        <div class="chat-input-bar">
+          <button type="button" class="chat-circle-btn" title="Emojis" onclick="toggleEmojiPicker()">😊</button>
+          <input id="chatFileInput" type="file" accept="image/*" style="display:none" onchange="anexarImagemChat(event)">
+          <button type="button" class="chat-circle-btn" title="Anexar foto" onclick="document.getElementById('chatFileInput').click()">📎</button>
+          <input id="chatInput" type="text" placeholder="Mensagem... (use @ para marcar)" oninput="checarMencaoChat()" onkeydown="if(event.key==='Enter'){enviarMensagemChat();}">
+          <button type="button" id="btnAudioChat" class="chat-circle-btn" title="Gravar áudio" onclick="alternarAudioChat()">🎤</button>
+          <button type="button" class="chat-circle-btn enviar" title="Enviar" onclick="enviarMensagemChat()">➤</button>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <!-- MODAL PRÓPRIO DE AVISO / SENHA / CONFIRMAÇÃO -->
+  <!-- MODAL GENÉRICO DE AVISO / SENHA / CONFIRMAÇÃO -->
   <div id="modalOverlay" class="modal-overlay" role="dialog" aria-modal="true">
     <div class="modal-box">
       <h4 id="modalTitulo">Aviso</h4>
       <p id="modalMensagem"></p>
-      <input id="modalInput" type="password" placeholder="Digite a senha do administrador" style="display:none">
+      <input id="modalInput" type="password" style="display:none">
       <div id="modalErro" class="modal-erro"></div>
       <div class="modal-botoes">
         <button type="button" id="modalBtnCancelar" class="gray" style="display:none">Cancelar</button>
@@ -511,23 +1385,19 @@
     </div>
   </div>
 
-  <!-- MODAL PRÓPRIO PARA EDITAR ASSINATURA -->
+  <!-- MODAL DE EDIÇÃO DE ASSINATURA -->
   <div id="modalEditarOverlay" class="modal-overlay" role="dialog" aria-modal="true">
     <div class="modal-box">
-      <h4>✏️ Editar Assinatura</h4>
+      <h4>Editar Assinatura</h4>
       <label for="editNome">Nome Completo *</label>
-      <input id="editNome" type="text" placeholder="Nome completo">
-
+      <input id="editNome" type="text">
       <label for="editBairro">Cidade / Bairro *</label>
-      <input id="editBairro" type="text" placeholder="Cidade / Bairro">
-
-      <label for="editComent">Comentário / Opinião</label>
-      <textarea id="editComent" placeholder="Escreva ou edite o comentário..."></textarea>
-
-      <label for="editCanvas">✍️ Assinatura Digital (desenhe com o dedo ou mouse)</label>
-      <canvas id="editCanvas" width="380" height="120"></canvas>
-      <button type="button" class="gray" onclick="limparAssinaturaEdicao()">🧹 LIMPAR ASSINATURA DO MODAL</button>
-
+      <input id="editBairro" type="text">
+      <label for="editComent">Comentário</label>
+      <textarea id="editComent"></textarea>
+      <label for="editCanvas">Assinatura Digital (opcional para substituir)</label>
+      <canvas id="editCanvas" class="assinatura-pad" width="380" height="120"></canvas>
+      <button type="button" class="gray" onclick="limparAssinaturaEdicao()">Limpar Assinatura</button>
       <div id="editErro" class="modal-erro"></div>
       <div class="modal-botoes">
         <button type="button" class="gray" onclick="fecharModalEditar()">Cancelar</button>
@@ -536,27 +1406,113 @@
     </div>
   </div>
 
-  <!-- DOCUMENTO PRONTO PARA PDF / IMPRESSÃO -->
+  <!-- MODAL DE CONFIGURAÇÃO DA META -->
+  <div id="modalMetaConfig" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h4>Configurar Meta Compartilhada</h4>
+      <label for="cfgMetaNome">Nome da Meta *</label>
+      <input id="cfgMetaNome" type="text" placeholder="Ex: Nome do objetivo">
+      <label for="cfgMetaTotal">Valor Total (R$) *</label>
+      <input id="cfgMetaTotal" type="number" step="0.01" min="0" placeholder="0.00">
+      <label for="cfgMetaParcela">Valor Parcelado por Pessoa (R$)</label>
+      <input id="cfgMetaParcela" type="number" step="0.01" min="0" placeholder="0.00">
+      <label for="cfgMetaObs">Descrição / Observações</label>
+      <textarea id="cfgMetaObs" placeholder="Detalhes da meta"></textarea>
+      <div class="modal-botoes">
+        <button type="button" class="gray" onclick="fecharConfigMeta()">Cancelar</button>
+        <button type="button" class="green" onclick="salvarConfigMeta()">Salvar Meta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE FOTO AMPLIADA -->
+  <div id="modalFotoOverlay" class="modal-overlay" role="dialog" aria-modal="true" onclick="fecharModalFoto()">
+    <div class="modal-box" style="max-width:560px" onclick="event.stopPropagation()">
+      <h4 id="modalFotoTitulo">Imagem</h4>
+      <img id="modalFotoImg" class="modal-foto-grande" src="" alt="Foto ampliada">
+      <button type="button" class="gray" onclick="fecharModalFoto()">Fechar</button>
+    </div>
+  </div>
+
+  <!-- ÁREA DE IMPRESSÃO PDF -->
   <div id="areaImpressao"></div>
 
   <script>
     /* =====================================================================
-       1. CONFIGURAÇÃO DE ADMINISTRADOR E SUPABASE
+       1. CONFIGURAÇÃO E SEGURANÇA (100% LOCALSTORAGE, SEM API EXTERNA)
        ===================================================================== */
     var ADMIN_SENHA = "252580acs";
 
-    var SUPABASE_URL = "https://xvobzsemuaypwpiuooef.supabase.co";
-    var SUPABASE_ANON_KEY = "sb_publishable_qjEPKfOh3sLm5UpJ9pE_Sw_dkobezde";
+    function lerLS(chave, padrao) {
+      try {
+        var raw = localStorage.getItem(chave);
+        return raw ? JSON.parse(raw) : padrao;
+      } catch (e) {
+        return padrao;
+      }
+    }
+    function gravarLS(chave, valor) {
+      try { localStorage.setItem(chave, JSON.stringify(valor)); } catch (e) {}
+    }
 
-    // Ativa o envio para a nuvem apenas quando uma chave válida estiver preenchida
-    var usandoSupabase = Boolean(
-      SUPABASE_URL &&
-      SUPABASE_ANON_KEY &&
-      SUPABASE_ANON_KEY !== "COLE_SUA_CHAVE_AQUI" &&
-      SUPABASE_ANON_KEY.trim().length > 20
-    );
+    /* === UTILITÁRIOS === */
+    function escapeHtml(texto) {
+      return String(texto || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+    function formatarMoeda(v) {
+      var n = parseFloat(v) || 0;
+      return 'R$ ' + n.toFixed(2).replace('.', ',');
+    }
+    function mostrarAviso(mensagem) {
+      var ok = document.getElementById('ok');
+      ok.style.display = 'block';
+      ok.innerText = mensagem;
+      clearTimeout(window._avisoTimer);
+      window._avisoTimer = setTimeout(function () { ok.style.display = 'none'; }, 4000);
+    }
 
-    /* === MODAIS PRÓPRIOS (SUBSTITUEM alert/confirm) === */
+    /* === NAVEGAÇÃO ENTRE ABAS === */
+    function abrirDrawer() {
+      document.getElementById('drawerOverlay').classList.add('aberto');
+    }
+    function fecharDrawer() {
+      document.getElementById('drawerOverlay').classList.remove('aberto');
+    }
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        fecharDrawer();
+        fecharModal();
+        fecharModalEditar();
+        fecharConfigMeta();
+        fecharModalFoto();
+      }
+    });
+    function trocarAba(idAba, idBtn) {
+      fecharDrawer();
+      var abas = document.querySelectorAll('.aba-view');
+      for (var i = 0; i < abas.length; i++) abas[i].classList.remove('ativa');
+      document.getElementById(idAba).classList.add('ativa');
+
+      var btns = document.querySelectorAll('.drawer-item[id^="nav"]');
+      for (var j = 0; j < btns.length; j++) btns[j].classList.remove('ativo');
+      document.getElementById(idBtn).classList.add('ativo');
+
+      if (idAba === 'abaAbaixo') setTimeout(function () { padPrincipal.ajustar(); }, 50);
+      if (idAba === 'abaMetas') setTimeout(function () { padMeta.ajustar(); }, 50);
+      if (idAba === 'abaChat') {
+        renderChat();
+        var cm = document.getElementById('chatMessages');
+        cm.scrollTop = cm.scrollHeight;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* === MODAIS PRÓPRIOS === */
     var modalOverlay = document.getElementById('modalOverlay');
     var modalTitulo = document.getElementById('modalTitulo');
     var modalMensagem = document.getElementById('modalMensagem');
@@ -574,7 +1530,6 @@
       modalBtnConfirmar.className = 'blue';
       modalBtnConfirmar.innerText = 'OK';
     }
-
     function mostrarAlerta(mensagem, titulo) {
       modalTitulo.innerText = titulo || 'Aviso';
       modalMensagem.innerText = mensagem;
@@ -586,9 +1541,8 @@
       modalOverlay.classList.add('aberto');
       modalBtnConfirmar.onclick = fecharModal;
     }
-
     function mostrarConfirmacao(mensagem, aoConfirmar, textoBotao) {
-      modalTitulo.innerText = 'Confirmar Exclusão';
+      modalTitulo.innerText = 'Confirmar Ação';
       modalMensagem.innerText = mensagem;
       modalInput.style.display = 'none';
       modalErro.style.display = 'none';
@@ -602,22 +1556,19 @@
         if (typeof aoConfirmar === 'function') aoConfirmar();
       };
     }
-
-    // Pede a senha do administrador apenas no momento da exclusão
     function exigirSenhaAdmin(mensagem, aoAutorizar) {
       modalTitulo.innerText = '🔒 Permissão do Administrador';
-      modalMensagem.innerText = mensagem || 'Somente o administrador pode apagar este item. Digite a senha:';
+      modalMensagem.innerText = mensagem || 'Digite a senha do administrador para continuar:';
       modalInput.style.display = 'block';
       modalInput.type = 'password';
-      modalInput.placeholder = 'Digite a senha do administrador';
+      modalInput.placeholder = 'Senha do administrador';
       modalInput.value = '';
       modalErro.style.display = 'none';
       modalBtnCancelar.style.display = 'block';
       modalBtnConfirmar.className = 'dark';
-      modalBtnConfirmar.innerText = 'Continuar';
+      modalBtnConfirmar.innerText = 'Confirmar';
       modalOverlay.classList.add('aberto');
       setTimeout(function () { modalInput.focus(); }, 60);
-
       modalBtnCancelar.onclick = fecharModal;
       modalBtnConfirmar.onclick = function () {
         if (modalInput.value === ADMIN_SENHA) {
@@ -631,7 +1582,6 @@
         }
       };
     }
-
     modalInput.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && modalBtnConfirmar.onclick) {
         e.preventDefault();
@@ -639,210 +1589,109 @@
       }
     });
 
-    /* === MODAL DE EDIÇÃO DE ASSINATURA === */
-    var modalEditarOverlay = document.getElementById('modalEditarOverlay');
-    var editIndexAtual = -1;
-    var editCv = document.getElementById('editCanvas');
-    var editCtx = editCv.getContext('2d');
-    var editDesenhando = false;
-    var editTemAssinatura = false;
+    function abrirModalFoto(src, titulo) {
+      document.getElementById('modalFotoTitulo').innerText = titulo || 'Imagem';
+      document.getElementById('modalFotoImg').src = src;
+      document.getElementById('modalFotoOverlay').classList.add('aberto');
+    }
+    function fecharModalFoto() {
+      document.getElementById('modalFotoOverlay').classList.remove('aberto');
+    }
 
-    function ajustarResolucaoCanvasEdicao() {
-      var r = editCv.getBoundingClientRect();
-      if (r.width > 0 && r.height > 0) {
-        var novaLargura = Math.round(r.width);
-        var novaAltura = Math.round(r.height);
-        if (editCv.width !== novaLargura || editCv.height !== novaAltura) {
-          editCv.width = novaLargura;
-          editCv.height = novaAltura;
-          editTemAssinatura = false;
+    /* === COMPRESSÃO DE IMAGEM === */
+    function comprimirImagem(file, callback) {
+      var leitor = new FileReader();
+      leitor.onload = function (e) {
+        var img = new Image();
+        img.onload = function () {
+          var maxLado = 700;
+          var w = img.width, h = img.height;
+          if (w > maxLado || h > maxLado) {
+            if (w > h) { h = Math.round((h * maxLado) / w); w = maxLado; }
+            else { w = Math.round((w * maxLado) / h); h = maxLado; }
+          }
+          var tela = document.createElement('canvas');
+          tela.width = w;
+          tela.height = h;
+          tela.getContext('2d').drawImage(img, 0, 0, w, h);
+          callback(tela.toDataURL('image/jpeg', 0.68));
+        };
+        img.src = e.target.result;
+      };
+      leitor.readAsDataURL(file);
+    }
+
+    /* === HELPER DE CANVAS DE ASSINATURA === */
+    function criarPadAssinatura(canvasId) {
+      var canvasEl = document.getElementById(canvasId);
+      var context = canvasEl.getContext('2d');
+      var state = { desenhando: false, tem: false };
+
+      function ajustar() {
+        var r = canvasEl.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) {
+          var w = Math.round(r.width), h = Math.round(r.height);
+          if (canvasEl.width !== w || canvasEl.height !== h) {
+            canvasEl.width = w;
+            canvasEl.height = h;
+            state.tem = false;
+          }
         }
       }
-    }
+      function pos(e) {
+        var r = canvasEl.getBoundingClientRect();
+        var p = e.touches && e.touches.length ? e.touches[0] : (e.changedTouches && e.changedTouches.length ? e.changedTouches[0] : e);
+        return {
+          x: (p.clientX - r.left) * (canvasEl.width / (r.width || 1)),
+          y: (p.clientY - r.top) * (canvasEl.height / (r.height || 1))
+        };
+      }
+      function down(e) {
+        if (e.cancelable) e.preventDefault();
+        ajustar();
+        state.desenhando = true;
+        var p = pos(e);
+        context.beginPath();
+        context.moveTo(p.x, p.y);
+      }
+      function move(e) {
+        if (!state.desenhando) return;
+        if (e.cancelable) e.preventDefault();
+        var p = pos(e);
+        state.tem = true;
+        context.lineWidth = 2.5;
+        context.lineCap = 'round';
+        context.strokeStyle = '#0f172a';
+        context.lineTo(p.x, p.y);
+        context.stroke();
+      }
+      function up() { state.desenhando = false; }
 
-    function limparAssinaturaEdicao() {
-      editCtx.clearRect(0, 0, editCv.width, editCv.height);
-      editTemAssinatura = false;
-    }
+      canvasEl.addEventListener('touchstart', down, { passive: false });
+      canvasEl.addEventListener('touchmove', move, { passive: false });
+      canvasEl.addEventListener('touchend', up);
+      canvasEl.addEventListener('mousedown', down);
+      canvasEl.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', up);
 
-    function pegaPosEdicao(e) {
-      var r = editCv.getBoundingClientRect();
-      var ponto = e;
-      if (e.touches && e.touches.length > 0) ponto = e.touches[0];
-      else if (e.changedTouches && e.changedTouches.length > 0) ponto = e.changedTouches[0];
       return {
-        x: (ponto.clientX - r.left) * (editCv.width / (r.width || 1)),
-        y: (ponto.clientY - r.top) * (editCv.height / (r.height || 1))
+        ajustar: ajustar,
+        limpar: function () { context.clearRect(0, 0, canvasEl.width, canvasEl.height); state.tem = false; },
+        temAssinatura: function () { return state.tem; },
+        dataUrl: function () { return canvasEl.toDataURL('image/png'); }
       };
     }
 
-    function comecarEdicao(e) {
-      if (e.cancelable) e.preventDefault();
-      ajustarResolucaoCanvasEdicao();
-      editDesenhando = true;
-      var p = pegaPosEdicao(e);
-      editCtx.beginPath();
-      editCtx.moveTo(p.x, p.y);
-    }
+    var padPrincipal = criarPadAssinatura('canvas');
+    var padEdicao = criarPadAssinatura('editCanvas');
+    var padMeta = criarPadAssinatura('metaCanvas');
+    function limparAssinatura() { padPrincipal.limpar(); }
+    function limparAssinaturaEdicao() { padEdicao.limpar(); }
+    function limparAssinaturaMeta() { padMeta.limpar(); }
 
-    function moverEdicao(e) {
-      if (!editDesenhando) return;
-      if (e.cancelable) e.preventDefault();
-      var p = pegaPosEdicao(e);
-      editTemAssinatura = true;
-      editCtx.lineWidth = 2.5;
-      editCtx.lineCap = 'round';
-      editCtx.strokeStyle = '#0f172a';
-      editCtx.lineTo(p.x, p.y);
-      editCtx.stroke();
-    }
-
-    function pararEdicao() {
-      editDesenhando = false;
-    }
-
-    editCv.addEventListener('touchstart', comecarEdicao, { passive: false });
-    editCv.addEventListener('touchmove', moverEdicao, { passive: false });
-    editCv.addEventListener('touchend', pararEdicao);
-    editCv.addEventListener('mousedown', comecarEdicao);
-    editCv.addEventListener('mousemove', moverEdicao);
-    window.addEventListener('mouseup', pararEdicao);
-    window.addEventListener('resize', ajustarResolucaoCanvasEdicao);
-
-    function abrirModalEditar(index) {
-      var item = dados[index];
-      if (!item) return;
-      editIndexAtual = index;
-      document.getElementById('editNome').value = item.nome || '';
-      document.getElementById('editBairro').value = item.bairro || '';
-      document.getElementById('editComent').value = item.coment || '';
-      document.getElementById('editErro').style.display = 'none';
-      modalEditarOverlay.classList.add('aberto');
-      setTimeout(function () {
-        ajustarResolucaoCanvasEdicao();
-        limparAssinaturaEdicao();
-        document.getElementById('editComent').focus();
-      }, 60);
-    }
-
-    function fecharModalEditar() {
-      modalEditarOverlay.classList.remove('aberto');
-      limparAssinaturaEdicao();
-      editIndexAtual = -1;
-    }
-
-    function salvarEdicaoAssinatura() {
-      if (editIndexAtual < 0 || !dados[editIndexAtual]) return;
-
-      var novoNome = document.getElementById('editNome').value.trim();
-      var novoBairro = document.getElementById('editBairro').value.trim();
-      var novoComent = document.getElementById('editComent').value.trim();
-      var errEl = document.getElementById('editErro');
-
-      if (!novoNome || !novoBairro) {
-        errEl.innerText = 'Preencha Nome Completo e Cidade / Bairro.';
-        errEl.style.display = 'block';
-        return;
-      }
-
-      var item = dados[editIndexAtual];
-      var novaAssinaturaImg = editTemAssinatura ? editCv.toDataURL('image/png') : (item.assinaturaImg || '');
-
-      item.nome = novoNome;
-      item.bairro = novoBairro;
-      item.coment = novoComent;
-      item.assinaturaImg = novaAssinaturaImg;
-
-      var payloadSupabase = {
-        nome: novoNome,
-        bairro: novoBairro,
-        coment: novoComent
-      };
-      if (editTemAssinatura) {
-        payloadSupabase.assinatura_img = novaAssinaturaImg;
-      }
-
-      var finalizarLocal = function () {
-        salvarLocal();
-        render();
-        fecharModalEditar();
-        mostrarAviso('Assinatura atualizada com sucesso.');
-      };
-
-      if (usandoSupabase && item.id && String(item.id).indexOf('inicial_') !== 0 && String(item.id).indexOf('local_') !== 0) {
-        sbAtualizarPorId('assinaturas', item.id, payloadSupabase)
-          .then(finalizarLocal)
-          .catch(finalizarLocal);
-      } else {
-        finalizarLocal();
-      }
-    }
-
-    /* === FUNÇÕES DE INTEGRAÇÃO COM SUPABASE === */
-    function sbHeaders() {
-      return {
-        'apikey': SUPABASE_ANON_KEY,
-        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=representation'
-      };
-    }
-
-    function sbBuscarTabela(tabela, ordem) {
-      var url = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/' + tabela + '?select=*&order=' + ordem;
-      return fetch(url, { headers: sbHeaders() }).then(function (res) {
-        if (!res.ok) throw new Error('Erro ao buscar ' + tabela);
-        return res.json();
-      });
-    }
-
-    function sbInserir(tabela, payload) {
-      var url = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/' + tabela;
-      return fetch(url, {
-        method: 'POST',
-        headers: sbHeaders(),
-        body: JSON.stringify(payload)
-      }).then(function (res) {
-        if (!res.ok) throw new Error('Erro ao salvar em ' + tabela);
-        return res.json();
-      });
-    }
-
-    function sbAtualizarPorId(tabela, id, payload) {
-      var url = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/' + tabela + '?id=eq.' + encodeURIComponent(id);
-      return fetch(url, {
-        method: 'PATCH',
-        headers: sbHeaders(),
-        body: JSON.stringify(payload)
-      }).then(function (res) {
-        if (!res.ok) throw new Error('Erro ao atualizar em ' + tabela);
-        return res.json();
-      });
-    }
-
-    function sbApagarPorId(tabela, id) {
-      var url = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/' + tabela + '?id=eq.' + encodeURIComponent(id);
-      return fetch(url, {
-        method: 'DELETE',
-        headers: sbHeaders()
-      }).then(function (res) {
-        if (!res.ok) throw new Error('Erro ao apagar em ' + tabela);
-        return res.text();
-      });
-    }
-
-    function sbApagarTodos(tabela) {
-      var url = SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/' + tabela + '?id=not.is.null';
-      return fetch(url, {
-        method: 'DELETE',
-        headers: sbHeaders()
-      }).then(function (res) {
-        if (!res.ok) throw new Error('Erro ao limpar ' + tabela);
-        return res.text();
-      });
-    }
-
-    /* === 2. AS 55 ASSINATURAS INICIAIS IMPORTADAS === */
+    /* =====================================================================
+       2. ABAIXO-ASSINADO (COM AS 55 ASSINATURAS INICIAIS DO GITHUB)
+       ===================================================================== */
     var dadosIniciais = [
       { id: "inicial_1", nome: "ANTONIO CARLOS DOS SANTOS", bairro: "Sobradinho dos Melos", coment: "" },
       { id: "inicial_2", nome: "SILVIA HELENA ALVES DE OLIVEIRA", bairro: "Sobradinho dos Melos chácara Brachot Éden", coment: "Muito entulho, carcaças de animais mortos, muitas águas paradas..." },
@@ -901,39 +1750,21 @@
       { id: "inicial_55", nome: "Manoel Lisboa dos Santos", bairro: "Del Lago I (Itapoã)", coment: "" }
     ];
 
-    /* === ESTADO LOCAL === */
-    var dados = [];
-    var videos = [];
-    var fotoAtualDataUrl = '';
-    var config = null;
-
-    // Carrega as 55 assinaturas iniciais apenas se não existir chave salva no localStorage
-    var rawAssinaturas = localStorage.getItem('umaVozAssinaturas');
-    if (rawAssinaturas === null) {
+    var dados = lerLS('unnoAssinaturas', null);
+    if (dados === null) {
       dados = dadosIniciais.slice();
-      localStorage.setItem('umaVozAssinaturas', JSON.stringify(dados));
-    } else {
-      try {
-        dados = JSON.parse(rawAssinaturas);
-        if (!Array.isArray(dados)) dados = [];
-      } catch (e) {
-        dados = dadosIniciais.slice();
-      }
+      gravarLS('unnoAssinaturas', dados);
     }
+    var videos = lerLS('unnoVideos', []);
+    var config = lerLS('unnoConfig', null);
+    var fotoAtualDataUrl = '';
+    var listaRecolhida = false;
 
-    try {
-      videos = JSON.parse(localStorage.getItem('umaVozVideos') || '[]');
-      if (!Array.isArray(videos)) videos = [];
-    } catch (e) { videos = []; }
-
-    try {
-      config = JSON.parse(localStorage.getItem('umaVozConfig') || 'null');
-    } catch (e) { config = null; }
-
-    var linkSalvo = localStorage.getItem('umaVozLink') || '';
-    if (linkSalvo) {
-      document.getElementById('linkOficial').value = linkSalvo;
-    }
+    var linkSalvo = localStorage.getItem('unnoLinkOficial') || 'https://newcinechat-bot.github.io/Uma-Voz/';
+    if (linkSalvo) document.getElementById('linkOficial').value = linkSalvo;
+    document.getElementById('linkOficial').addEventListener('change', function () {
+      localStorage.setItem('unnoLinkOficial', this.value.trim());
+    });
 
     if (config) {
       if (config.t) { document.getElementById('titulo').innerText = config.t; document.getElementById('cTitulo').value = config.t; }
@@ -944,157 +1775,25 @@
       if (config.x) { document.getElementById('desc').innerText = config.x; document.getElementById('cTexto').value = config.x; }
     }
 
-    /* === 3. UTILITÁRIOS === */
-    function escapeHtml(texto) {
-      return String(texto || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function mostrarAviso(mensagem) {
-      var ok = document.getElementById('ok');
-      ok.style.display = 'block';
-      ok.innerText = mensagem;
-    }
-
-    function salvarLocal() {
-      localStorage.setItem('umaVozAssinaturas', JSON.stringify(dados));
-      localStorage.setItem('umaVozVideos', JSON.stringify(videos));
-    }
-
-    /* === 4. CANVAS DE ASSINATURA === */
-    var cv = document.getElementById('canvas');
-    var ctx = cv.getContext('2d');
-    var desenhando = false;
-    var temAssinatura = false;
-
-    function ajustarResolucaoCanvas() {
-      var r = cv.getBoundingClientRect();
-      if (r.width > 0 && r.height > 0) {
-        var novaLargura = Math.round(r.width);
-        var novaAltura = Math.round(r.height);
-        if (cv.width !== novaLargura || cv.height !== novaAltura) {
-          cv.width = novaLargura;
-          cv.height = novaAltura;
-          temAssinatura = false;
-        }
-      }
-    }
-
-    function pegaPos(e) {
-      var r = cv.getBoundingClientRect();
-      var ponto = e;
-      if (e.touches && e.touches.length > 0) ponto = e.touches[0];
-      else if (e.changedTouches && e.changedTouches.length > 0) ponto = e.changedTouches[0];
-      return {
-        x: (ponto.clientX - r.left) * (cv.width / (r.width || 1)),
-        y: (ponto.clientY - r.top) * (cv.height / (r.height || 1))
-      };
-    }
-
-    function comecar(e) {
-      if (e.cancelable) e.preventDefault();
-      ajustarResolucaoCanvas();
-      desenhando = true;
-      var p = pegaPos(e);
-      ctx.beginPath();
-      ctx.moveTo(p.x, p.y);
-    }
-
-    function mover(e) {
-      if (!desenhando) return;
-      if (e.cancelable) e.preventDefault();
-      var p = pegaPos(e);
-      temAssinatura = true;
-      ctx.lineWidth = 2.5;
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = '#0f172a';
-      ctx.lineTo(p.x, p.y);
-      ctx.stroke();
-    }
-
-    function parar() { desenhando = false; }
-
-    cv.addEventListener('touchstart', comecar, { passive: false });
-    cv.addEventListener('touchmove', mover, { passive: false });
-    cv.addEventListener('touchend', parar);
-    cv.addEventListener('mousedown', comecar);
-    cv.addEventListener('mousemove', mover);
-    window.addEventListener('mouseup', parar);
-    window.addEventListener('resize', ajustarResolucaoCanvas);
-
-    function limparAssinatura() {
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      temAssinatura = false;
-    }
-
-    /* === 5. COMPRESSÃO LEVE DE FOTO === */
     function processarFoto(event) {
       var arquivo = event.target.files && event.target.files[0];
       var prev = document.getElementById('previewFoto');
       fotoAtualDataUrl = '';
       prev.style.display = 'none';
       if (!arquivo) return;
-
-      var leitor = new FileReader();
-      leitor.onload = function (e) {
-        var img = new Image();
-        img.onload = function () {
-          var maxLado = 640;
-          var w = img.width;
-          var h = img.height;
-          if (w > maxLado || h > maxLado) {
-            if (w > h) { h = Math.round((h * maxLado) / w); w = maxLado; }
-            else { w = Math.round((w * maxLado) / h); h = maxLado; }
-          }
-          var tela = document.createElement('canvas');
-          tela.width = w;
-          tela.height = h;
-          tela.getContext('2d').drawImage(img, 0, 0, w, h);
-          fotoAtualDataUrl = tela.toDataURL('image/jpeg', 0.6);
-          prev.src = fotoAtualDataUrl;
-          prev.style.display = 'block';
-        };
-        img.src = e.target.result;
-      };
-      leitor.readAsDataURL(arquivo);
+      comprimirImagem(arquivo, function (url) {
+        fotoAtualDataUrl = url;
+        prev.src = url;
+        prev.style.display = 'block';
+      });
     }
 
-    /* === 6. ASSINATURA, EDIÇÃO, EXCLUSÃO E SINCRONIZAÇÃO === */
-    function sincronizarNuvem() {
-      if (!usandoSupabase) return;
-      sbBuscarTabela('assinaturas', 'criado_em.asc')
-        .then(function (linhas) {
-          dados = linhas.map(function (r) {
-            return {
-              id: r.id,
-              nome: r.nome,
-              bairro: r.bairro,
-              doc: r.doc,
-              zap: r.zap,
-              coment: r.coment,
-              assinaturaImg: r.assinatura_img,
-              fotoImg: r.foto_img,
-              data: r.data
-            };
-          });
-          salvarLocal();
-          render();
-        })
-        .catch(function () {});
-
-      sbBuscarTabela('videos', 'criado_em.desc')
-        .then(function (linhas) {
-          videos = linhas.map(function (v) {
-            return { id: v.id, titulo: v.titulo, link: v.link };
-          });
-          salvarLocal();
-          renderVideos();
-        })
-        .catch(function () {});
+    function alternarListaAssinaturas() {
+      listaRecolhida = !listaRecolhida;
+      var btn = document.getElementById('btnToggleLista');
+      btn.innerText = listaRecolhida ? '▴' : '▾';
+      btn.setAttribute('aria-expanded', listaRecolhida ? 'false' : 'true');
+      render();
     }
 
     function assinar() {
@@ -1104,53 +1803,25 @@
       var zap = document.getElementById('zap').value.trim();
       var coment = document.getElementById('coment').value.trim();
 
-      if (!n) { mostrarAlerta('Escreva seu Nome Completo.'); return; }
-      if (!b) { mostrarAlerta('Escreva sua Cidade / Bairro.'); return; }
-      if (!temAssinatura) { mostrarAlerta('Assine na caixinha amarela antes de enviar!'); return; }
+      if (!n) { mostrarAlerta('Informe seu Nome Completo.'); return; }
+      if (!b) { mostrarAlerta('Informe sua Cidade / Bairro.'); return; }
+      if (!padPrincipal.temAssinatura()) { mostrarAlerta('Assine no campo de assinatura digital.'); return; }
       if (!document.getElementById('concordo').checked) { mostrarAlerta('Marque a caixa de concordância.'); return; }
 
-      var itemLocal = {
-        id: 'local_' + Date.now(),
+      dados.push({
+        id: 'ass_' + Date.now(),
         nome: n,
         bairro: b,
         doc: doc,
         zap: zap,
         coment: coment,
-        assinaturaImg: cv.toDataURL('image/png'),
+        assinaturaImg: padPrincipal.dataUrl(),
         fotoImg: fotoAtualDataUrl,
         data: new Date().toLocaleString('pt-BR')
-      };
-
-      var payloadSupabase = {
-        nome: itemLocal.nome,
-        bairro: itemLocal.bairro,
-        doc: itemLocal.doc,
-        zap: itemLocal.zap,
-        coment: itemLocal.coment,
-        assinatura_img: itemLocal.assinaturaImg,
-        foto_img: itemLocal.fotoImg,
-        data: itemLocal.data,
-        criado_em: Date.now()
-      };
-
-      if (usandoSupabase) {
-        sbInserir('assinaturas', payloadSupabase)
-          .then(function () {
-            sincronizarNuvem();
-            mostrarAviso('Obrigado, ' + n + '! Sua assinatura foi registrada.');
-          })
-          .catch(function () {
-            dados.push(itemLocal);
-            salvarLocal();
-            render();
-            mostrarAviso('Obrigado, ' + n + '! Sua assinatura foi registrada.');
-          });
-      } else {
-        dados.push(itemLocal);
-        salvarLocal();
-        render();
-        mostrarAviso('Obrigado, ' + n + '! Sua assinatura foi registrada.');
-      }
+      });
+      gravarLS('unnoAssinaturas', dados);
+      render();
+      mostrarAviso('Assinatura de ' + n + ' registrada com sucesso.');
 
       document.getElementById('nome').value = '';
       document.getElementById('bairro').value = '';
@@ -1160,183 +1831,146 @@
       document.getElementById('fotoInput').value = '';
       document.getElementById('previewFoto').style.display = 'none';
       fotoAtualDataUrl = '';
-      limparAssinatura();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      padPrincipal.limpar();
+    }
+
+    var editIndexAtual = -1;
+    function abrirModalEditar(index) {
+      var item = dados[index];
+      if (!item) return;
+      editIndexAtual = index;
+      document.getElementById('editNome').value = item.nome || '';
+      document.getElementById('editBairro').value = item.bairro || '';
+      document.getElementById('editComent').value = item.coment || '';
+      document.getElementById('editErro').style.display = 'none';
+      document.getElementById('modalEditarOverlay').classList.add('aberto');
+      setTimeout(function () { padEdicao.ajustar(); padEdicao.limpar(); }, 60);
+    }
+    function fecharModalEditar() {
+      document.getElementById('modalEditarOverlay').classList.remove('aberto');
+      padEdicao.limpar();
+      editIndexAtual = -1;
+    }
+    function salvarEdicaoAssinatura() {
+      if (editIndexAtual < 0 || !dados[editIndexAtual]) return;
+      var novoNome = document.getElementById('editNome').value.trim();
+      var novoBairro = document.getElementById('editBairro').value.trim();
+      var novoComent = document.getElementById('editComent').value.trim();
+      if (!novoNome || !novoBairro) {
+        document.getElementById('editErro').innerText = 'Preencha Nome Completo e Cidade / Bairro.';
+        document.getElementById('editErro').style.display = 'block';
+        return;
+      }
+      dados[editIndexAtual].nome = novoNome;
+      dados[editIndexAtual].bairro = novoBairro;
+      dados[editIndexAtual].coment = novoComent;
+      if (padEdicao.temAssinatura()) dados[editIndexAtual].assinaturaImg = padEdicao.dataUrl();
+      gravarLS('unnoAssinaturas', dados);
+      render();
+      fecharModalEditar();
+      mostrarAviso('Assinatura atualizada.');
     }
 
     function apagarAssinatura(index) {
       var item = dados[index];
       if (!item) return;
-
-      exigirSenhaAdmin(
-        'Para apagar a assinatura de "' + item.nome + '", digite a senha do administrador:',
-        function () {
-          mostrarConfirmacao(
-            'Tem certeza que deseja apagar a assinatura de "' + item.nome + '"?',
-            function () {
-              var removerLocal = function () {
-                dados.splice(index, 1);
-                salvarLocal();
-                render();
-                mostrarAviso('Assinatura removida com sucesso.');
-              };
-
-              if (usandoSupabase && item.id && String(item.id).indexOf('local_') !== 0 && String(item.id).indexOf('inicial_') !== 0) {
-                sbApagarPorId('assinaturas', item.id)
-                  .then(function () {
-                    sincronizarNuvem();
-                    mostrarAviso('Assinatura removida com sucesso.');
-                  })
-                  .catch(function () {
-                    removerLocal();
-                  });
-              } else {
-                removerLocal();
-              }
-            },
-            'Apagar'
-          );
-        }
-      );
+      exigirSenhaAdmin('Digite a senha do administrador para apagar a assinatura de "' + item.nome + '":', function () {
+        dados.splice(index, 1);
+        gravarLS('unnoAssinaturas', dados);
+        render();
+        mostrarAviso('Assinatura removida.');
+      });
     }
 
     function render() {
       document.getElementById('total').innerText = dados.length;
-      var m = parseInt(document.getElementById('metaTxt').innerText, 10) || 60;
-      document.getElementById('barra').style.width = Math.min(100, (dados.length / m) * 100) + '%';
+      document.getElementById('totalLista').innerText = dados.length;
+      var m = parseInt(document.getElementById('metaTxt').innerText, 10) || 0;
+      document.getElementById('barra').style.width = m > 0 ? Math.min(100, (dados.length / m) * 100) + '%' : '0%';
 
+      var el = document.getElementById('lista');
+      if (listaRecolhida) {
+        el.innerHTML = '<div class="vazio-box">Lista recolhida (' + dados.length + ' registro(s)). Toque em ▴ para expandir.</div>';
+        return;
+      }
+      if (!dados.length) {
+        el.innerHTML = '<div class="vazio-box">Nenhum registro ainda.</div>';
+        return;
+      }
+      var termo = (document.getElementById('buscaAssinatura').value || '').toLowerCase().trim();
       var h = '';
       for (var i = 0; i < dados.length; i++) {
-        var item = dados[i];
+        var it = dados[i];
+        if (termo && (it.nome + ' ' + it.bairro).toLowerCase().indexOf(termo) === -1) continue;
         h += '<div class="assinatura-item">';
         h += '<div class="assinatura-topo">';
-        h += '<div><b>' + (i + 1) + '. ' + escapeHtml(item.nome) + '</b> - ' + escapeHtml(item.bairro) + '</div>';
+        h += '<div><b>' + (i + 1) + '. ' + escapeHtml(it.nome) + '</b> - ' + escapeHtml(it.bairro) + '</div>';
         h += '<div class="acoes-item">';
-        h += '<button type="button" class="btn-editar-mini" onclick="abrirModalEditar(' + i + ')">✏️ Editar</button>';
-        h += '<button type="button" class="btn-apagar-mini" onclick="apagarAssinatura(' + i + ')">🗑️ Apagar</button>';
-        h += '</div>';
-        h += '</div>';
-        if (item.coment) h += '<div style="font-size:13px;color:#334155;margin-top:4px;">“' + escapeHtml(item.coment) + '”</div>';
-        if (item.assinaturaImg) h += '<img class="assinatura-thumb" src="' + item.assinaturaImg + '" alt="Assinatura">';
-        if (item.fotoImg) h += '<img class="foto-anexo-thumb" src="' + item.fotoImg + '" alt="Foto anexada">';
+        h += '<button type="button" class="btn-editar-mini" onclick="abrirModalEditar(' + i + ')">Editar</button>';
+        h += '<button type="button" class="btn-apagar-mini" onclick="apagarAssinatura(' + i + ')">Apagar</button>';
+        h += '</div></div>';
+        if (it.coment) h += '<div style="font-size:13px;color:#334155;margin-top:4px">' + escapeHtml(it.coment) + '</div>';
+        if (it.assinaturaImg) h += '<img class="assinatura-thumb" src="' + it.assinaturaImg + '" alt="Assinatura">';
+        if (it.fotoImg) h += '<img class="foto-anexo-thumb" src="' + it.fotoImg + '" alt="Foto" onclick="abrirModalFoto(\'' + it.fotoImg + '\', \'Foto anexada\')">';
         h += '</div>';
       }
-      document.getElementById('lista').innerHTML = h || 'Nenhuma ainda.';
+      el.innerHTML = h || '<div class="vazio-box">Nenhum registro encontrado.</div>';
     }
 
-    /* === 7. MURAL DE VÍDEOS === */
+    /* === VÍDEOS === */
     function converterLinkVideo(url) {
       try {
         var u = new URL(url);
-        if (u.hostname.includes('youtu.be')) {
-          return { tipo: 'iframe', src: 'https://www.youtube.com/embed/' + u.pathname.replace('/', '') };
-        }
-        if (u.hostname.includes('youtube.com')) {
+        if (u.hostname.indexOf('youtu.be') !== -1) return { tipo: 'iframe', src: 'https://www.youtube.com/embed/' + u.pathname.replace('/', '') };
+        if (u.hostname.indexOf('youtube.com') !== -1) {
           var v = u.searchParams.get('v');
           if (v) return { tipo: 'iframe', src: 'https://www.youtube.com/embed/' + v };
         }
-        if (u.hostname.includes('drive.google.com')) {
+        if (u.hostname.indexOf('drive.google.com') !== -1) {
           var match = u.pathname.match(/\/d\/([^/]+)/);
           if (match && match[1]) return { tipo: 'iframe', src: 'https://drive.google.com/file/d/' + match[1] + '/preview' };
         }
-        if (u.pathname.toLowerCase().endsWith('.mp4')) {
-          return { tipo: 'video', src: url };
-        }
+        if (u.pathname.toLowerCase().endsWith('.mp4')) return { tipo: 'video', src: url };
       } catch (e) {}
       return { tipo: 'link', src: url };
     }
-
     function adicionarVideo() {
       var tituloV = document.getElementById('vTitulo').value.trim();
       var linkV = document.getElementById('vLink').value.trim();
-      if (!tituloV || !linkV) { mostrarAlerta('Preencha o título e o link do vídeo!'); return; }
-
-      var novoVideo = { id: 'local_' + Date.now(), titulo: tituloV, link: linkV };
-      if (usandoSupabase) {
-        sbInserir('videos', { titulo: tituloV, link: linkV, criado_em: Date.now() })
-          .then(function () {
-            sincronizarNuvem();
-            mostrarAviso('Vídeo publicado no mural!');
-          })
-          .catch(function () {
-            videos.unshift(novoVideo);
-            salvarLocal();
-            renderVideos();
-            mostrarAviso('Vídeo publicado no mural!');
-          });
-      } else {
-        videos.unshift(novoVideo);
-        salvarLocal();
-        renderVideos();
-        mostrarAviso('Vídeo publicado no mural!');
-      }
-
+      if (!tituloV || !linkV) { mostrarAlerta('Preencha o título e o link do vídeo.'); return; }
+      videos.unshift({ id: 'vid_' + Date.now(), titulo: tituloV, link: linkV });
+      gravarLS('unnoVideos', videos);
+      renderVideos();
+      mostrarAviso('Vídeo publicado.');
       document.getElementById('vTitulo').value = '';
       document.getElementById('vLink').value = '';
     }
-
-    function apagarVideo(index) {
-      var v = videos[index];
-      if (!v) return;
-
-      exigirSenhaAdmin(
-        'Para apagar o vídeo "' + v.titulo + '", digite a senha do administrador:',
-        function () {
-          mostrarConfirmacao(
-            'Tem certeza que deseja apagar o vídeo "' + v.titulo + '"?',
-            function () {
-              var removerLocal = function () {
-                videos.splice(index, 1);
-                salvarLocal();
-                renderVideos();
-                mostrarAviso('Vídeo removido do mural.');
-              };
-
-              if (usandoSupabase && v.id && String(v.id).indexOf('local_') !== 0) {
-                sbApagarPorId('videos', v.id)
-                  .then(function () {
-                    sincronizarNuvem();
-                    mostrarAviso('Vídeo removido do mural.');
-                  })
-                  .catch(function () {
-                    removerLocal();
-                  });
-              } else {
-                removerLocal();
-              }
-            },
-            'Apagar'
-          );
-        }
-      );
+    function apagarVideo(idx) {
+      exigirSenhaAdmin('Digite a senha do administrador para apagar este vídeo:', function () {
+        videos.splice(idx, 1);
+        gravarLS('unnoVideos', videos);
+        renderVideos();
+        mostrarAviso('Vídeo removido.');
+      });
     }
-
     function renderVideos() {
       var box = document.getElementById('listaVideos');
-      if (!videos.length) { box.innerHTML = 'Nenhum vídeo publicado ainda.'; return; }
-
+      if (!box) return;
+      if (!videos.length) { box.innerHTML = '<div class="vazio-box" style="margin-top:8px">Nenhum registro ainda.</div>'; return; }
       var html = '';
       for (var i = 0; i < videos.length; i++) {
         var v = videos[i];
         var emb = converterLinkVideo(v.link);
-        html += '<div class="video-card">';
-        html += '<div class="video-topo">';
-        html += '<b>' + escapeHtml(v.titulo) + '</b>';
-        html += '<button type="button" class="btn-apagar-mini" onclick="apagarVideo(' + i + ')">🗑️ Apagar</button>';
-        html += '</div>';
-        if (emb.tipo === 'iframe') {
-          html += '<iframe class="video-frame" style="margin-top:8px" src="' + escapeHtml(emb.src) + '" allowfullscreen></iframe>';
-        } else if (emb.tipo === 'video') {
-          html += '<video class="video-frame" style="margin-top:8px" controls src="' + escapeHtml(emb.src) + '"></video>';
-        } else {
-          html += '<div style="margin-top:6px"><a href="' + escapeHtml(v.link) + '" target="_blank" rel="noopener noreferrer">Abrir vídeo externo</a></div>';
-        }
+        html += '<div class="video-card"><div class="video-topo"><b>' + escapeHtml(v.titulo) + '</b>';
+        html += '<button type="button" class="btn-apagar-mini" onclick="apagarVideo(' + i + ')">Apagar</button></div>';
+        if (emb.tipo === 'iframe') html += '<iframe class="video-frame" style="margin-top:8px" src="' + escapeHtml(emb.src) + '" allowfullscreen></iframe>';
+        else if (emb.tipo === 'video') html += '<video class="video-frame" style="margin-top:8px" controls src="' + escapeHtml(emb.src) + '"></video>';
+        else html += '<div style="margin-top:6px"><a href="' + escapeHtml(v.link) + '" target="_blank" rel="noopener noreferrer">Abrir link do vídeo</a></div>';
         html += '</div>';
       }
       box.innerHTML = html;
     }
 
-    /* === 8. CONFIGURAÇÃO, RELATÓRIO, PDF OFICIAL E REINICIAR === */
     function criar() {
       var t = document.getElementById('cTitulo').value.trim();
       var d = document.getElementById('cDestino').value.trim();
@@ -1344,38 +1978,31 @@
       var r = document.getElementById('cRep').value.trim();
       var m = document.getElementById('cMeta').value.trim();
       var x = document.getElementById('cTexto').value.trim();
-
-      if (!t || !d || !c || !m || !x) { mostrarAlerta('Preencha Título, Destino, Cidade, Meta e Texto!'); return; }
-
+      if (!t || !d || !c || !m || !x) { mostrarAlerta('Preencha Título, Destinatário, Cidade, Meta e Texto.'); return; }
       config = { t: t, d: d, c: c, r: r, m: m, x: x };
-      localStorage.setItem('umaVozConfig', JSON.stringify(config));
-
+      gravarLS('unnoConfig', config);
       document.getElementById('titulo').innerText = t;
       document.getElementById('destinoTxt').innerText = d;
       document.getElementById('cidadeTxt').innerText = c;
       document.getElementById('metaTxt').innerText = m;
       document.getElementById('desc').innerText = x;
-
-      mostrarAviso('Abaixo-assinado atualizado!');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
       render();
+      mostrarAviso('Configuração salva.');
     }
 
     function gerarRelatorio() {
       var rep = document.getElementById('cRep').value.trim();
-      var txt = 'ABAIXO-ASSINADO - ' + document.getElementById('titulo').innerText + '\n';
+      var txt = 'UNNO - ' + document.getElementById('titulo').innerText + '\n';
       txt += 'Para: ' + document.getElementById('destinoTxt').innerText + '\n';
       txt += 'Cidade: ' + document.getElementById('cidadeTxt').innerText + '\n';
       if (rep) txt += 'Representante: ' + rep + '\n';
       txt += 'Total de assinaturas: ' + dados.length + '\n\n';
-
       for (var i = 0; i < dados.length; i++) {
         txt += (i + 1) + '. ' + dados[i].nome + ' - ' + dados[i].bairro;
         if (dados[i].doc) txt += ' (Doc: ' + dados[i].doc + ')';
         if (dados[i].coment) txt += ' — "' + dados[i].coment + '"';
         txt += '\n';
       }
-
       var rel = document.getElementById('relatorio');
       rel.style.display = 'block';
       rel.innerText = txt;
@@ -1384,118 +2011,798 @@
     function imprimirPDF() {
       var rep = document.getElementById('cRep').value.trim();
       var area = document.getElementById('areaImpressao');
+      var apenasEvidencias = Boolean(document.getElementById('filtroPdfEvidencias') && document.getElementById('filtroPdfEvidencias').checked);
+      var registrosPdf = apenasEvidencias
+        ? dados.filter(function (x) { return Boolean(x.fotoImg); })
+        : dados.slice();
+      var emitidoEm = new Date().toLocaleString('pt-BR');
 
-      var html = '<h2>' + escapeHtml(document.getElementById('titulo').innerText) + '</h2>';
+      var html = '<h2>UNNO - ' + escapeHtml(document.getElementById('titulo').innerText) + '</h2>';
       html += '<p><b>Destinatário:</b> ' + escapeHtml(document.getElementById('destinoTxt').innerText) + '<br>';
-      html += '<b>Localidade:</b> ' + escapeHtml(document.getElementById('cidadeTxt').innerText) + '<br>';
+      html += '<b>Cidade:</b> ' + escapeHtml(document.getElementById('cidadeTxt').innerText) + '<br>';
       if (rep) html += '<b>Representante:</b> ' + escapeHtml(rep) + '<br>';
-      html += '<b>Total de apoiadores:</b> ' + dados.length + ' / ' + escapeHtml(document.getElementById('metaTxt').innerText) + '</p>';
+      html += '<b>Emitido em:</b> ' + escapeHtml(emitidoEm) + '<br>';
+      html += '<b>Assinaturas no documento:</b> ' + registrosPdf.length + ' (Total geral: ' + dados.length + ' / ' + escapeHtml(document.getElementById('metaTxt').innerText) + ')';
+      if (apenasEvidencias) html += ' <em>(Filtro: apenas registros com foto)</em>';
+      html += '</p>';
       html += '<p>' + escapeHtml(document.getElementById('desc').innerText) + '</p>';
-
-      html += '<table class="print-tabela"><thead><tr>';
-      html += '<th>#</th><th>Nome Completo</th><th>Bairro / Cidade</th><th>Final Doc.</th><th>Assinatura</th>';
-      html += '</tr></thead><tbody>';
-
-      for (var i = 0; i < dados.length; i++) {
-        var dItem = dados[i];
-        html += '<tr>';
-        html += '<td>' + (i + 1) + '</td>';
-        html += '<td>' + escapeHtml(dItem.nome) + '</td>';
-        html += '<td>' + escapeHtml(dItem.bairro) + '</td>';
-        html += '<td>' + escapeHtml(dItem.doc || '-') + '</td>';
-        html += '<td>' + (dItem.assinaturaImg ? '<img class="print-assinatura-img" src="' + dItem.assinaturaImg + '" alt="Assinatura">' : '') + '</td>';
-        html += '</tr>';
+      html += '<table class="print-tabela"><thead><tr><th>#</th><th>Nome Completo</th><th>Cidade / Bairro</th><th>Doc.</th><th>Assinatura</th></tr></thead><tbody>';
+      for (var i = 0; i < registrosPdf.length; i++) {
+        var dItem = registrosPdf[i];
+        html += '<tr><td>' + (i + 1) + '</td><td>' + escapeHtml(dItem.nome) + '</td><td>' + escapeHtml(dItem.bairro) + '</td><td>' + escapeHtml(dItem.doc || '-') + '</td>';
+        html += '<td>' + (dItem.assinaturaImg ? '<img class="print-assinatura-img" src="' + dItem.assinaturaImg + '" alt="Assinatura">' : '') + '</td></tr>';
       }
       html += '</tbody></table>';
-
-      var fotos = dados.filter(function (item) { return Boolean(item.fotoImg); });
-      if (fotos.length > 0) {
-        html += '<h3 style="margin-top:18px">Registros Fotográficos Anexados (' + fotos.length + ')</h3><div class="print-fotos-grid">';
-        for (var f = 0; f < fotos.length; f++) {
-          html += '<div><img src="' + fotos[f].fotoImg + '" alt="Foto"><div style="font-size:11px">' + escapeHtml(fotos[f].nome) + ' - ' + escapeHtml(fotos[f].bairro) + '</div></div>';
-        }
+      var fotos = registrosPdf.filter(function (x) { return Boolean(x.fotoImg); });
+      if (fotos.length) {
+        html += '<h3 style="margin-top:16px">Fotos Anexadas (' + fotos.length + ')</h3><div class="print-fotos-grid">';
+        for (var f = 0; f < fotos.length; f++) html += '<div><img src="' + fotos[f].fotoImg + '" alt="Foto"><div style="font-size:11px">' + escapeHtml(fotos[f].nome) + '</div></div>';
         html += '</div>';
       }
-
       area.innerHTML = html;
       window.print();
     }
 
+    function exportarBackupJSON() {
+      var snapshot = {
+        app: 'UNNO',
+        versao: 1,
+        exportadoEm: new Date().toISOString(),
+        linkOficial: localStorage.getItem('unnoLinkOficial') || '',
+        config: config,
+        assinaturas: dados,
+        videos: videos,
+        metaConfig: metaAtual,
+        metaPagantes: pagantesMeta,
+        metaIdeias: ideiasMeta,
+        servicos: servicos,
+        chatUser: meuNomeChat,
+        chatMsgs: mensagensChat
+      };
+      var blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      var stamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = 'unno_backup_' + stamp + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      mostrarAviso('Backup JSON exportado.');
+    }
+
+    function importarBackupJSON(event) {
+      var file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+
+      var leitor = new FileReader();
+      leitor.onload = function (e) {
+        try {
+          var data = JSON.parse(e.target.result);
+          if (!data || typeof data !== 'object') {
+            mostrarAlerta('Arquivo de backup inválido.');
+            return;
+          }
+          mostrarConfirmacao(
+            'Restaurar este backup substituirá os dados atuais de assinaturas, metas, serviços e bate-papo. Deseja continuar?',
+            function () {
+              dados = Array.isArray(data.assinaturas) ? data.assinaturas : [];
+              videos = Array.isArray(data.videos) ? data.videos : [];
+              config = data.config || null;
+              metaAtual = data.metaConfig || { nome: '', total: 0, parcela: 0, obs: '' };
+              pagantesMeta = Array.isArray(data.metaPagantes) ? data.metaPagantes : [];
+              ideiasMeta = Array.isArray(data.metaIdeias) ? data.metaIdeias : [];
+              servicos = Array.isArray(data.servicos) ? data.servicos : [];
+              mensagensChat = Array.isArray(data.chatMsgs) ? data.chatMsgs : [];
+
+              if (data.chatUser) {
+                meuNomeChat = String(data.chatUser);
+                localStorage.setItem('unnoChatUser', meuNomeChat);
+                document.getElementById('chatUserTxt').innerText = 'Usuário: ' + meuNomeChat;
+              }
+              if (typeof data.linkOficial === 'string') {
+                localStorage.setItem('unnoLinkOficial', data.linkOficial);
+                document.getElementById('linkOficial').value = data.linkOficial;
+              }
+
+              gravarLS('unnoAssinaturas', dados);
+              gravarLS('unnoVideos', videos);
+              if (config) gravarLS('unnoConfig', config);
+              else localStorage.removeItem('unnoConfig');
+              gravarLS('unnoMetaConfig', metaAtual);
+              gravarLS('unnoMetaPagantes', pagantesMeta);
+              gravarLS('unnoMetaIdeias', ideiasMeta);
+              gravarLS('unnoServicos', servicos);
+              gravarLS('unnoChatMsgs', mensagensChat);
+
+              if (config) {
+                document.getElementById('titulo').innerText = config.t || 'Abaixo-Assinado Oficial';
+                document.getElementById('desc').innerText = config.x || '';
+                document.getElementById('destinoTxt').innerText = config.d || 'Não definido';
+                document.getElementById('cidadeTxt').innerText = config.c || 'Não definida';
+                document.getElementById('metaTxt').innerText = config.m || '0';
+                document.getElementById('cTitulo').value = config.t || '';
+                document.getElementById('cDestino').value = config.d || '';
+                document.getElementById('cCidade').value = config.c || '';
+                document.getElementById('cRep').value = config.r || '';
+                document.getElementById('cMeta').value = config.m || '';
+                document.getElementById('cTexto').value = config.x || '';
+              }
+
+              render();
+              renderVideos();
+              renderMetas();
+              renderServicos();
+              renderTicker();
+              renderChat();
+              mostrarAviso('Backup restaurado com sucesso.');
+            },
+            'Restaurar'
+          );
+        } catch (err) {
+          mostrarAlerta('Não foi possível ler o arquivo JSON.');
+        }
+      };
+      leitor.readAsText(file);
+    }
+
     function copiarLink() {
       var l = document.getElementById('linkOficial').value.trim() || location.href;
-      localStorage.setItem('umaVozLink', l);
+      localStorage.setItem('unnoLinkOficial', l);
       var inputTemp = document.createElement('input');
       inputTemp.value = l;
       document.body.appendChild(inputTemp);
       inputTemp.select();
-      try {
-        document.execCommand('copy');
-        mostrarAviso('Link copiado: ' + l);
-      } catch (e) {
-        mostrarAlerta('Copie o link manualmente: ' + l);
-      }
+      try { document.execCommand('copy'); mostrarAviso('Link copiado: ' + l); }
+      catch (e) { mostrarAlerta('Copie o link manualmente: ' + l); }
       document.body.removeChild(inputTemp);
     }
 
     function mandarZap() {
       var l = document.getElementById('linkOficial').value.trim() || location.href;
-      var msg = 'ASSINE AGORA! ' + document.getElementById('titulo').innerText +
-                ' | Para: ' + document.getElementById('destinoTxt').innerText +
-                ' 👉 ' + l;
-      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+      window.open('https://wa.me/?text=' + encodeURIComponent(document.getElementById('titulo').innerText + ' - ' + l), '_blank');
     }
 
     function apagarAbaixoAssinadoCompleto() {
-      exigirSenhaAdmin(
-        'Somente o administrador pode apagar o abaixo-assinado completo e começar um novo. Digite a senha:',
-        function () {
-          mostrarConfirmacao(
-            'Isso vai apagar TODAS as assinaturas, vídeos e configurações atuais para começar um novo abaixo-assinado do zero. Deseja continuar?',
-            function () {
-              var finalizarLimpeza = function () {
-                dados = [];
-                videos = [];
-                config = null;
-                // Grava array vazio [] para não recarregar as 55 antigas após apagar
-                localStorage.setItem('umaVozAssinaturas', '[]');
-                localStorage.setItem('umaVozVideos', '[]');
-                localStorage.removeItem('umaVozConfig');
-                document.getElementById('titulo').innerText = 'NOVO ABAIXO-ASSINADO';
-                document.getElementById('desc').innerText = 'Preencha os campos de configuração para iniciar.';
-                document.getElementById('cTitulo').value = '';
-                document.getElementById('cTexto').value = '';
-                document.getElementById('relatorio').style.display = 'none';
-                render();
-                renderVideos();
-                mostrarAviso('Abaixo-assinado apagado! Preencha os dados para começar um novo.');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              };
-
-              if (usandoSupabase) {
-                Promise.all([
-                  sbApagarTodos('assinaturas'),
-                  sbApagarTodos('videos')
-                ])
-                  .then(finalizarLimpeza)
-                  .catch(finalizarLimpeza);
-              } else {
-                finalizarLimpeza();
-              }
-            },
-            'Apagar Tudo'
-          );
-        }
-      );
+      exigirSenhaAdmin('Digite a senha do administrador para apagar todo o abaixo-assinado e vídeos:', function () {
+        mostrarConfirmacao('Esta ação remove todas as assinaturas, vídeos e configurações atuais. Continuar?', function () {
+          dados = [];
+          videos = [];
+          config = null;
+          gravarLS('unnoAssinaturas', []);
+          gravarLS('unnoVideos', []);
+          localStorage.removeItem('unnoConfig');
+          document.getElementById('titulo').innerText = 'Abaixo-Assinado Oficial';
+          document.getElementById('desc').innerText = 'Configure o título, texto e destinatário na seção de edição abaixo.';
+          document.getElementById('destinoTxt').innerText = 'Não definido';
+          document.getElementById('cidadeTxt').innerText = 'Não definida';
+          document.getElementById('metaTxt').innerText = '0';
+          document.getElementById('cTitulo').value = '';
+          document.getElementById('cDestino').value = '';
+          document.getElementById('cCidade').value = '';
+          document.getElementById('cRep').value = '';
+          document.getElementById('cMeta').value = '';
+          document.getElementById('cTexto').value = '';
+          document.getElementById('relatorio').style.display = 'none';
+          render();
+          renderVideos();
+          mostrarAviso('Abaixo-assinado zerado.');
+        }, 'Apagar Tudo');
+      });
     }
 
-    document.getElementById('linkOficial').addEventListener('change', function () {
-      localStorage.setItem('umaVozLink', this.value.trim());
-    });
+    /* =====================================================================
+       3. METAS A CUMPRIR (INICIA COMPLETAMENTE LIMPO)
+       ===================================================================== */
+    var metaAtual = lerLS('unnoMetaConfig', { nome: '', total: 0, parcela: 0, obs: '' });
+    var pagantesMeta = lerLS('unnoMetaPagantes', []);
+    var ideiasMeta = lerLS('unnoMetaIdeias', []);
+    var comprovanteTemp = '';
 
-    ajustarResolucaoCanvas();
+    function abrirConfigMeta() {
+      document.getElementById('cfgMetaNome').value = metaAtual.nome || '';
+      document.getElementById('cfgMetaTotal').value = metaAtual.total || '';
+      document.getElementById('cfgMetaParcela').value = metaAtual.parcela || '';
+      document.getElementById('cfgMetaObs').value = metaAtual.obs || '';
+      document.getElementById('modalMetaConfig').classList.add('aberto');
+    }
+    function fecharConfigMeta() { document.getElementById('modalMetaConfig').classList.remove('aberto'); }
+    function salvarConfigMeta() {
+      var nm = document.getElementById('cfgMetaNome').value.trim();
+      var tot = parseFloat(document.getElementById('cfgMetaTotal').value) || 0;
+      var parc = parseFloat(document.getElementById('cfgMetaParcela').value) || 0;
+      var obs = document.getElementById('cfgMetaObs').value.trim();
+      if (!nm || tot <= 0) { mostrarAlerta('Informe o nome e o valor total da meta.'); return; }
+      metaAtual = { nome: nm, total: tot, parcela: parc, obs: obs };
+      gravarLS('unnoMetaConfig', metaAtual);
+      renderMetas();
+      fecharConfigMeta();
+      mostrarAviso('Meta salva.');
+    }
+
+    function processarComprovante(event) {
+      var file = event.target.files && event.target.files[0];
+      var prev = document.getElementById('previewComprovante');
+      comprovanteTemp = '';
+      prev.style.display = 'none';
+      if (!file) return;
+      comprimirImagem(file, function (url) {
+        comprovanteTemp = url;
+        prev.src = url;
+        prev.style.display = 'block';
+      });
+    }
+
+    function registrarPagamentoMeta() {
+      var nome = document.getElementById('mNome').value.trim();
+      var tel = document.getElementById('mTel').value.trim();
+      var valor = parseFloat(document.getElementById('mValorPago').value) || 0;
+      var statusParcela = document.getElementById('mStatusParcela').value.trim();
+      if (!nome || !tel || valor <= 0) { mostrarAlerta('Preencha Nome, Telefone e Valor pago.'); return; }
+      if (!padMeta.temAssinatura()) { mostrarAlerta('Assine no campo de assinatura digital.'); return; }
+
+      pagantesMeta.unshift({
+        id: 'pg_' + Date.now(),
+        nome: nome,
+        tel: tel,
+        valor: valor,
+        statusParcela: statusParcela,
+        comprovante: comprovanteTemp,
+        assinatura: padMeta.dataUrl(),
+        data: new Date().toLocaleString('pt-BR')
+      });
+      gravarLS('unnoMetaPagantes', pagantesMeta);
+      renderMetas();
+      mostrarAviso('Pagamento registrado.');
+
+      document.getElementById('mNome').value = '';
+      document.getElementById('mTel').value = '';
+      document.getElementById('mValorPago').value = '';
+      document.getElementById('mStatusParcela').value = '';
+      document.getElementById('mComprovante').value = '';
+      document.getElementById('previewComprovante').style.display = 'none';
+      comprovanteTemp = '';
+      padMeta.limpar();
+    }
+
+    function copiarResumoMeta() {
+      var arrecadado = 0;
+      for (var i = 0; i < pagantesMeta.length; i++) arrecadado += (parseFloat(pagantesMeta[i].valor) || 0);
+      var nomeMeta = metaAtual.nome || 'Meta';
+      var resumo = 'Meta: ' + nomeMeta + ' (' + formatarMoeda(metaAtual.total) + ') | Arrecadado: ' + formatarMoeda(arrecadado) + ' | Pagantes: ' + pagantesMeta.length;
+      var inputTemp = document.createElement('input');
+      inputTemp.value = resumo;
+      document.body.appendChild(inputTemp);
+      inputTemp.select();
+      try {
+        document.execCommand('copy');
+        mostrarAviso('Resumo da meta copiado: ' + resumo);
+      } catch (e) {
+        mostrarAlerta('Resumo: ' + resumo);
+      }
+      document.body.removeChild(inputTemp);
+    }
+
+    function apagarPagamentoMeta(idx) {
+      var p = pagantesMeta[idx];
+      if (!p) return;
+      exigirSenhaAdmin('Digite a senha do administrador para remover "' + p.nome + '" da lista de metas:', function () {
+        pagantesMeta.splice(idx, 1);
+        gravarLS('unnoMetaPagantes', pagantesMeta);
+        renderMetas();
+        mostrarAviso('Pagante removido da lista.');
+      });
+    }
+
+    function apagarTodaListaMetas() {
+      exigirSenhaAdmin('Digite a senha do administrador para apagar toda a lista de metas:', function () {
+        mostrarConfirmacao('Isso vai apagar a meta atual, todos os pagantes e todas as ideias. Deseja continuar?', function () {
+          metaAtual = { nome: '', total: 0, parcela: 0, obs: '' };
+          pagantesMeta = [];
+          ideiasMeta = [];
+          gravarLS('unnoMetaConfig', metaAtual);
+          gravarLS('unnoMetaPagantes', []);
+          gravarLS('unnoMetaIdeias', []);
+          renderMetas();
+          mostrarAviso('Lista de metas apagada.');
+        }, 'Apagar Lista');
+      });
+    }
+
+    function baixarComprovante(idx) {
+      var p = pagantesMeta[idx];
+      if (!p || !p.comprovante) return;
+      var a = document.createElement('a');
+      a.href = p.comprovante;
+      a.download = 'comprovante_' + p.nome.replace(/\s+/g, '_') + '.jpg';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function adicionarIdeiaMeta() {
+      var autor = document.getElementById('ideiaAutor').value.trim();
+      var texto = document.getElementById('ideiaTexto').value.trim();
+      if (!autor || !texto) { mostrarAlerta('Preencha seu nome e sua ideia.'); return; }
+      ideiasMeta.unshift({ autor: autor, texto: texto, data: new Date().toLocaleDateString('pt-BR') });
+      gravarLS('unnoMetaIdeias', ideiasMeta);
+      renderMetas();
+      document.getElementById('ideiaAutor').value = '';
+      document.getElementById('ideiaTexto').value = '';
+      mostrarAviso('Ideia registrada.');
+    }
+
+    function apagarIdeiaMeta(idx) {
+      exigirSenhaAdmin('Digite a senha do administrador para apagar esta ideia:', function () {
+        ideiasMeta.splice(idx, 1);
+        gravarLS('unnoMetaIdeias', ideiasMeta);
+        renderMetas();
+        mostrarAviso('Ideia removida.');
+      });
+    }
+
+    function renderMetas() {
+      var arrecadado = 0;
+      for (var i = 0; i < pagantesMeta.length; i++) arrecadado += (parseFloat(pagantesMeta[i].valor) || 0);
+
+      document.getElementById('metaNomeAtualTxt').innerText = metaAtual.nome || 'Nenhuma meta definida';
+      document.getElementById('metaObsAtualTxt').innerText = metaAtual.obs || 'Configure a meta compartilhada acima.';
+      document.getElementById('metaValorTotalTxt').innerText = formatarMoeda(metaAtual.total);
+      document.getElementById('metaValorParcelaTxt').innerText = formatarMoeda(metaAtual.parcela);
+      document.getElementById('metaQtdPagantesTxt').innerText = pagantesMeta.length;
+      document.getElementById('metaArrecadadoTxt').innerText = formatarMoeda(arrecadado);
+      document.getElementById('metaListaCount').innerText = pagantesMeta.length;
+      document.getElementById('metaBarra').style.width = metaAtual.total > 0 ? Math.min(100, (arrecadado / metaAtual.total) * 100) + '%' : '0%';
+
+      var lp = document.getElementById('listaPagantes');
+      if (!pagantesMeta.length) {
+        lp.innerHTML = '<div class="vazio-box">Nenhum registro ainda.</div>';
+      } else {
+        var h = '';
+        for (var j = 0; j < pagantesMeta.length; j++) {
+          var p = pagantesMeta[j];
+          h += '<div class="pagador-item"><div class="pagador-topo">';
+          h += '<div><b>' + escapeHtml(p.nome) + '</b> <span class="badge-pago tabular-nums">' + formatarMoeda(p.valor) + '</span>';
+          if (p.statusParcela) h += ' <span class="badge-parcela">' + escapeHtml(p.statusParcela) + '</span>';
+          h += '<br><small style="color:#475569">' + escapeHtml(p.tel) + ' • ' + escapeHtml(p.data) + '</small></div>';
+          h += '<div class="acoes-item">';
+          if (p.comprovante) h += '<button type="button" class="btn-info-mini" onclick="baixarComprovante(' + j + ')">Baixar</button>';
+          h += '<button type="button" class="btn-apagar-mini" onclick="apagarPagamentoMeta(' + j + ')">Apagar</button>';
+          h += '</div></div>';
+          if (p.assinatura) h += '<img class="assinatura-thumb" src="' + p.assinatura + '" alt="Assinatura">';
+          if (p.comprovante) h += '<img class="foto-anexo-thumb" src="' + p.comprovante + '" alt="Comprovante" onclick="abrirModalFoto(\'' + p.comprovante + '\', \'Comprovante\')">';
+          h += '</div>';
+        }
+        lp.innerHTML = h;
+      }
+
+      var li = document.getElementById('listaIdeias');
+      if (!ideiasMeta.length) {
+        li.innerHTML = '<div class="vazio-box">Nenhum registro ainda.</div>';
+      } else {
+        var hi = '';
+        for (var k = 0; k < ideiasMeta.length; k++) {
+          var it = ideiasMeta[k];
+          hi += '<div class="ideia-item"><div><b>' + escapeHtml(it.autor) + '</b> <small style="color:#64748b">(' + escapeHtml(it.data) + ')</small><div>' + escapeHtml(it.texto) + '</div></div>';
+          hi += '<button type="button" class="btn-apagar-mini" onclick="apagarIdeiaMeta(' + k + ')">Apagar</button></div>';
+        }
+        li.innerHTML = hi;
+      }
+    }
+
+    /* =====================================================================
+       4. SERVIÇOS (CADASTRO DE PROFISSIONAIS + FAIXA ROLANTE)
+       ===================================================================== */
+    var servicos = lerLS('unnoServicos', []);
+    var fotoServicoTemp = '';
+
+    function processarFotoServico(event) {
+      var file = event.target.files && event.target.files[0];
+      var prev = document.getElementById('previewFotoServico');
+      fotoServicoTemp = '';
+      prev.style.display = 'none';
+      if (!file) return;
+      comprimirImagem(file, function (url) {
+        fotoServicoTemp = url;
+        prev.src = url;
+        prev.style.display = 'block';
+      });
+    }
+
+    function cadastrarServico() {
+      var nome = document.getElementById('sNome').value.trim();
+      var tel = document.getElementById('sTel').value.trim();
+      var email = document.getElementById('sEmail').value.trim();
+      var prof = document.getElementById('sProf').value.trim();
+
+      if (!nome || !tel || !email || !prof) {
+        mostrarAlerta('Preencha Nome completo, Telefone, E-mail e Profissão.');
+        return;
+      }
+
+      servicos.unshift({
+        id: 'srv_' + Date.now(),
+        nome: nome,
+        tel: tel,
+        email: email,
+        prof: prof,
+        foto: fotoServicoTemp
+      });
+      gravarLS('unnoServicos', servicos);
+      renderServicos();
+      renderTicker();
+      mostrarAviso('Serviço cadastrado e divulgado na faixa rolante.');
+
+      document.getElementById('sNome').value = '';
+      document.getElementById('sTel').value = '';
+      document.getElementById('sEmail').value = '';
+      document.getElementById('sProf').value = '';
+      document.getElementById('sFoto').value = '';
+      document.getElementById('previewFotoServico').style.display = 'none';
+      fotoServicoTemp = '';
+    }
+
+    function apagarServico(idx) {
+      var s = servicos[idx];
+      if (!s) return;
+      exigirSenhaAdmin('Digite a senha do administrador para remover "' + s.nome + '" da lista de serviços:', function () {
+        servicos.splice(idx, 1);
+        gravarLS('unnoServicos', servicos);
+        renderServicos();
+        renderTicker();
+        mostrarAviso('Profissional removido.');
+      });
+    }
+
+    function apagarTodosServicos() {
+      exigirSenhaAdmin('Digite a senha do administrador para apagar toda a lista de profissionais:', function () {
+        mostrarConfirmacao('Tem certeza que deseja apagar todos os serviços cadastrados?', function () {
+          servicos = [];
+          gravarLS('unnoServicos', []);
+          renderServicos();
+          renderTicker();
+          mostrarAviso('Lista de serviços apagada.');
+        }, 'Apagar Lista');
+      });
+    }
+
+    function renderTicker() {
+      var track = document.getElementById('tickerTrack');
+      if (!servicos.length) {
+        track.innerHTML = '<span class="ticker-item" onclick="trocarAba(\'abaServicos\', \'navServicos\')">Cadastre seu serviço na aba <b>Serviços</b> para aparecer aqui.</span>';
+        return;
+      }
+      var h = '';
+      for (var i = 0; i < servicos.length; i++) {
+        var s = servicos[i];
+        h += '<span class="ticker-item" onclick="trocarAba(\'abaServicos\', \'navServicos\')">';
+        h += '<b>' + escapeHtml(s.nome) + '</b> — <span>' + escapeHtml(s.prof) + '</span> • Clique em Serviços';
+        h += '</span>';
+      }
+      track.innerHTML = h;
+    }
+
+    function renderServicos() {
+      document.getElementById('totalServicos').innerText = servicos.length;
+      var box = document.getElementById('listaServicos');
+      if (!servicos.length) {
+        box.innerHTML = '<div class="vazio-box">Nenhum registro ainda.</div>';
+        return;
+      }
+      var busca = (document.getElementById('buscaServico').value || '').toLowerCase().trim();
+      var h = '';
+      for (var i = 0; i < servicos.length; i++) {
+        var s = servicos[i];
+        if (busca && (s.nome + ' ' + s.prof).toLowerCase().indexOf(busca) === -1) continue;
+        var telLimpo = String(s.tel || '').replace(/\D/g, '');
+        var zapUrl = 'https://wa.me/55' + telLimpo + '?text=' + encodeURIComponent('Olá ' + s.nome + ', encontrei seu contato na aba Serviços do UNNO.');
+        h += '<div class="prof-card">';
+        if (s.foto) {
+          h += '<img class="prof-foto" src="' + s.foto + '" alt="Foto do trabalho" onclick="abrirModalFoto(\'' + s.foto + '\', \'' + escapeHtml(s.nome) + '\')">';
+        } else {
+          h += '<div class="prof-foto-placeholder">Sem foto</div>';
+        }
+        h += '<div class="prof-info">';
+        h += '<div><b>' + escapeHtml(s.nome) + '</b></div>';
+        h += '<span class="prof-badge">' + escapeHtml(s.prof) + '</span>';
+        h += '<div class="prof-detalhes">Tel: ' + escapeHtml(s.tel) + '<br>E-mail: ' + escapeHtml(s.email) + '</div>';
+        h += '<div class="acoes-item" style="margin-top:8px">';
+        h += '<a class="btn-zap-mini" href="' + zapUrl + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>';
+        h += '<button type="button" class="btn-apagar-mini" onclick="apagarServico(' + i + ')">Apagar</button>';
+        h += '</div></div></div>';
+      }
+      box.innerHTML = h || '<div class="vazio-box">Nenhum profissional encontrado.</div>';
+    }
+
+    /* =====================================================================
+       5. BATE-PAPO ESTILO WHATSAPP (INICIA COMPLETAMENTE LIMPO)
+       ===================================================================== */
+    var meuNomeChat = localStorage.getItem('unnoChatUser') || 'Morador';
+    var mensagensChat = lerLS('unnoChatMsgs', []);
+    var emojisDisponiveis = ['😀','😂','👍','👏','❤️','🔥','🙏','😡','⚠️','✅','🎯','📢','🤝','📷','🏠'];
+    var respostaAtual = null;
+    var anexoChatTemp = '';
+    var gravandoAudio = false;
+    var timerAudio = null;
+    var segundosAudio = 0;
+
+    document.getElementById('chatUserTxt').innerText = 'Usuário: ' + meuNomeChat;
+    if (localStorage.getItem('unnoChatRulesHidden') === '1') {
+      document.getElementById('chatRulesBar').style.display = 'none';
+    }
+    function ocultarRegrasChat() {
+      document.getElementById('chatRulesBar').style.display = 'none';
+      localStorage.setItem('unnoChatRulesHidden', '1');
+    }
+
+    function alterarNomeChat() {
+      modalTitulo.innerText = 'Seu Nome no Chat';
+      modalMensagem.innerText = 'Digite o nome que aparecerá nas suas mensagens:';
+      modalInput.style.display = 'block';
+      modalInput.type = 'text';
+      modalInput.placeholder = 'Seu nome';
+      modalInput.value = meuNomeChat;
+      modalErro.style.display = 'none';
+      modalBtnCancelar.style.display = 'block';
+      modalBtnConfirmar.className = 'green';
+      modalBtnConfirmar.innerText = 'Salvar';
+      modalOverlay.classList.add('aberto');
+      modalBtnCancelar.onclick = fecharModal;
+      modalBtnConfirmar.onclick = function () {
+        var val = modalInput.value.trim();
+        if (val) {
+          meuNomeChat = val;
+          localStorage.setItem('unnoChatUser', meuNomeChat);
+          document.getElementById('chatUserTxt').innerText = 'Usuário: ' + meuNomeChat;
+        }
+        fecharModal();
+      };
+    }
+
+    function toggleBuscaChat() {
+      var bar = document.getElementById('chatSearchBar');
+      bar.classList.toggle('aberto');
+      if (bar.classList.contains('aberto')) document.getElementById('chatSearchInput').focus();
+      else { document.getElementById('chatSearchInput').value = ''; renderChat(); }
+    }
+
+    function toggleEmojiPicker() {
+      var ep = document.getElementById('chatEmojiPicker');
+      if (!ep.innerHTML) {
+        var h = '';
+        for (var i = 0; i < emojisDisponiveis.length; i++) {
+          h += '<button type="button" class="emoji-btn" onclick="inserirEmoji(\'' + emojisDisponiveis[i] + '\')">' + emojisDisponiveis[i] + '</button>';
+        }
+        ep.innerHTML = h;
+      }
+      ep.classList.toggle('aberto');
+    }
+    function inserirEmoji(emoji) {
+      var inp = document.getElementById('chatInput');
+      inp.value += emoji;
+      inp.focus();
+    }
+
+    function checarMencaoChat() {
+      var val = document.getElementById('chatInput').value;
+      var popup = document.getElementById('chatMentionPopup');
+      var idx = val.lastIndexOf('@');
+      if (idx !== -1 && idx === val.length - 1) {
+        var nomesUnicos = {};
+        for (var i = 0; i < mensagensChat.length; i++) nomesUnicos[mensagensChat[i].autor.replace(/\s+/g, '')] = true;
+        for (var j = 0; j < servicos.length; j++) nomesUnicos[servicos[j].nome.replace(/\s+/g, '')] = true;
+        var listaNomes = Object.keys(nomesUnicos);
+        if (!listaNomes.length) {
+          popup.innerHTML = '<small style="color:#64748b">Digite o nome após @ para mencionar.</small>';
+        } else {
+          var h = '<small style="color:#475569;display:block;margin-bottom:3px">Mencionar:</small>';
+          for (var k = 0; k < listaNomes.length; k++) {
+            h += '<span class="mention-chip" onclick="inserirMencao(\'' + escapeHtml(listaNomes[k]) + '\')">@' + escapeHtml(listaNomes[k]) + '</span>';
+          }
+          popup.innerHTML = h;
+        }
+        popup.classList.add('aberto');
+      } else if (idx === -1) {
+        popup.classList.remove('aberto');
+      }
+    }
+    function inserirMencao(nome) {
+      var inp = document.getElementById('chatInput');
+      inp.value += nome + ' ';
+      document.getElementById('chatMentionPopup').classList.remove('aberto');
+      inp.focus();
+    }
+
+    function anexarImagemChat(event) {
+      var file = event.target.files && event.target.files[0];
+      if (!file) return;
+      comprimirImagem(file, function (url) {
+        anexoChatTemp = url;
+        document.getElementById('chatAttachName').innerText = 'Imagem pronta para enviar';
+        document.getElementById('chatAttachPreview').classList.add('aberto');
+      });
+    }
+    function cancelarAnexoChat() {
+      anexoChatTemp = '';
+      document.getElementById('chatFileInput').value = '';
+      document.getElementById('chatAttachPreview').classList.remove('aberto');
+    }
+
+    function alternarAudioChat() {
+      var btn = document.getElementById('btnAudioChat');
+      if (!gravandoAudio) {
+        gravandoAudio = true;
+        segundosAudio = 0;
+        btn.classList.add('gravando');
+        timerAudio = setInterval(function () { segundosAudio++; }, 1000);
+        mostrarAviso('Gravando áudio... toque no microfone para enviar.');
+      } else {
+        gravandoAudio = false;
+        clearInterval(timerAudio);
+        btn.classList.remove('gravando');
+        mensagensChat.push({
+          id: 'c_' + Date.now(),
+          autor: meuNomeChat,
+          texto: '',
+          audioDuracao: Math.max(1, segundosAudio) + 's',
+          hora: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+          eu: true,
+          reacoes: {}
+        });
+        gravarLS('unnoChatMsgs', mensagensChat);
+        renderChat();
+      }
+    }
+
+    function responderMensagem(id) {
+      var m = mensagensChat.find(function (x) { return x.id === id; });
+      if (!m) return;
+      respostaAtual = { autor: m.autor, texto: m.texto || (m.audioDuracao ? 'Áudio (' + m.audioDuracao + ')' : 'Foto') };
+      document.getElementById('chatReplyTxt').innerText = 'Respondendo a ' + respostaAtual.autor + ': ' + respostaAtual.texto.slice(0, 40);
+      document.getElementById('chatReplyPreview').classList.add('aberto');
+      document.getElementById('chatInput').focus();
+    }
+    function cancelarResposta() {
+      respostaAtual = null;
+      document.getElementById('chatReplyPreview').classList.remove('aberto');
+    }
+    function reagirMensagem(id, emoji) {
+      var m = mensagensChat.find(function (x) { return x.id === id; });
+      if (!m) return;
+      if (!m.reacoes) m.reacoes = {};
+      m.reacoes[emoji] = (m.reacoes[emoji] || 0) + 1;
+      gravarLS('unnoChatMsgs', mensagensChat);
+      renderChat();
+    }
+    function fixarMensagem(id) {
+      for (var i = 0; i < mensagensChat.length; i++) mensagensChat[i].fixada = (mensagensChat[i].id === id);
+      gravarLS('unnoChatMsgs', mensagensChat);
+      renderChat();
+    }
+    function desafixarMensagem() {
+      for (var i = 0; i < mensagensChat.length; i++) mensagensChat[i].fixada = false;
+      gravarLS('unnoChatMsgs', mensagensChat);
+      renderChat();
+    }
+    function editarMensagemChat(id) {
+      var m = mensagensChat.find(function (x) { return x.id === id; });
+      if (!m || !m.eu) return;
+      modalTitulo.innerText = 'Editar Mensagem';
+      modalMensagem.innerText = 'Altere o texto da mensagem:';
+      modalInput.style.display = 'block';
+      modalInput.type = 'text';
+      modalInput.value = m.texto || '';
+      modalErro.style.display = 'none';
+      modalBtnCancelar.style.display = 'block';
+      modalBtnConfirmar.className = 'green';
+      modalBtnConfirmar.innerText = 'Salvar';
+      modalOverlay.classList.add('aberto');
+      modalBtnCancelar.onclick = fecharModal;
+      modalBtnConfirmar.onclick = function () {
+        var novo = modalInput.value.trim();
+        if (novo) { m.texto = novo; m.editada = true; gravarLS('unnoChatMsgs', mensagensChat); renderChat(); }
+        fecharModal();
+      };
+    }
+    function apagarMensagemChat(id) {
+      mostrarConfirmacao('Apagar esta mensagem?', function () {
+        mensagensChat = mensagensChat.filter(function (x) { return x.id !== id; });
+        gravarLS('unnoChatMsgs', mensagensChat);
+        renderChat();
+      }, 'Apagar');
+    }
+    function enviarMensagemChat() {
+      var inp = document.getElementById('chatInput');
+      var txt = inp.value.trim();
+      if (!txt && !anexoChatTemp) return;
+      mensagensChat.push({
+        id: 'c_' + Date.now(),
+        autor: meuNomeChat,
+        texto: txt,
+        imagem: anexoChatTemp || '',
+        quote: respostaAtual,
+        hora: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+        eu: true,
+        reacoes: {}
+      });
+      inp.value = '';
+      cancelarResposta();
+      cancelarAnexoChat();
+      document.getElementById('chatEmojiPicker').classList.remove('aberto');
+      document.getElementById('chatMentionPopup').classList.remove('aberto');
+      gravarLS('unnoChatMsgs', mensagensChat);
+      renderChat();
+      var cm = document.getElementById('chatMessages');
+      cm.scrollTop = cm.scrollHeight;
+    }
+
+    function formatarTextoComMencoes(txt) {
+      return escapeHtml(txt).replace(/(@[A-Za-zÀ-ÿ0-9_]+)/g, '<span class="msg-mention">$1</span>');
+    }
+    function renderChat() {
+      var box = document.getElementById('chatMessages');
+      var busca = (document.getElementById('chatSearchInput').value || '').toLowerCase().trim();
+      var fixada = mensagensChat.find(function (x) { return x.fixada; });
+      var pinnedBar = document.getElementById('chatPinnedBar');
+      if (fixada) {
+        document.getElementById('chatPinnedTxt').innerText = '📌 ' + fixada.autor + ': ' + (fixada.texto || 'Anexo');
+        pinnedBar.classList.add('ativo');
+      } else {
+        pinnedBar.classList.remove('ativo');
+      }
+      if (!mensagensChat.length) {
+        box.innerHTML = '<div class="vazio-box" style="margin:auto">Nenhum registro ainda.</div>';
+        return;
+      }
+      var h = '';
+      for (var i = 0; i < mensagensChat.length; i++) {
+        var m = mensagensChat[i];
+        if (busca && (m.texto || '').toLowerCase().indexOf(busca) === -1 && (m.autor || '').toLowerCase().indexOf(busca) === -1) continue;
+        h += '<div class="msg-row ' + (m.eu ? 'eu' : 'outro') + '"><div class="msg-bubble">';
+        if (!m.eu) h += '<div class="msg-author">' + escapeHtml(m.autor) + '</div>';
+        if (m.quote) h += '<div class="msg-quote"><b>' + escapeHtml(m.quote.autor) + ':</b> ' + escapeHtml(m.quote.texto) + '</div>';
+        if (m.texto) h += '<div>' + formatarTextoComMencoes(m.texto) + '</div>';
+        if (m.imagem) h += '<img class="msg-img" src="' + m.imagem + '" alt="Imagem" onclick="abrirModalFoto(\'' + m.imagem + '\', \'Imagem\')">';
+        if (m.audioDuracao) h += '<div class="msg-audio-box">▶️ ━━━━━━━ Áudio ' + escapeHtml(m.audioDuracao) + '</div>';
+        h += '<div class="msg-meta">' + (m.editada ? 'editada • ' : '') + escapeHtml(m.hora) + (m.eu ? ' <span class="msg-ticks">✓✓</span>' : '') + '</div></div>';
+        if (m.reacoes && Object.keys(m.reacoes).length > 0) {
+          h += '<div class="msg-reactions">';
+          for (var em in m.reacoes) {
+            if (Object.prototype.hasOwnProperty.call(m.reacoes, em)) {
+              h += '<span class="reaction-pill" onclick="reagirMensagem(\'' + m.id + '\',\'' + em + '\')">' + em + ' ' + m.reacoes[em] + '</span>';
+            }
+          }
+          h += '</div>';
+        }
+        h += '<div class="msg-tools">';
+        h += '<button type="button" class="msg-tool-btn" onclick="responderMensagem(\'' + m.id + '\')">Responder</button>';
+        h += '<button type="button" class="msg-tool-btn" onclick="reagirMensagem(\'' + m.id + '\',\'👍\')">👍</button>';
+        h += '<button type="button" class="msg-tool-btn" onclick="reagirMensagem(\'' + m.id + '\',\'❤️\')">❤️</button>';
+        h += '<button type="button" class="msg-tool-btn" onclick="fixarMensagem(\'' + m.id + '\')">📌</button>';
+        if (m.eu) {
+          if (m.texto) h += '<button type="button" class="msg-tool-btn" onclick="editarMensagemChat(\'' + m.id + '\')">Editar</button>';
+          h += '<button type="button" class="msg-tool-btn" onclick="apagarMensagemChat(\'' + m.id + '\')">Apagar</button>';
+        }
+        h += '</div></div>';
+      }
+      box.innerHTML = h || '<div class="vazio-box" style="margin:auto">Nenhuma mensagem encontrada.</div>';
+    }
+
+    /* INICIALIZAÇÃO */
+    window.addEventListener('resize', function () {
+      padPrincipal.ajustar();
+      padMeta.ajustar();
+      padEdicao.ajustar();
+    });
+    padPrincipal.ajustar();
     render();
     renderVideos();
-    sincronizarNuvem();
+    renderMetas();
+    renderServicos();
+    renderTicker();
+    renderChat();
   </script>
 </body>
 </html>
